@@ -146,3 +146,70 @@ The following technologies are being considered for implementation:
 
 Final technology choices will follow the approved system architecture.
 
+
+---
+
+## Continuous Integration
+
+GitHub Actions checks the Android app and the Laravel backend separately. Nothing is deployed, and no secrets or production credentials are needed.
+
+| Workflow | Checks |
+|---|---|
+| Backend CI (`.github/workflows/backend-ci.yml`) | `composer.json` and lockfile validation, dependency install, Laravel Pint, migrations on in-memory SQLite, tests (PHP 8.4) |
+| Android CI (`.github/workflows/android-ci.yml`) | Debug unit tests, Android lint, debug APK build (JDK 17) |
+
+The Android project has not been added yet. Until `android/` exists, the Android build job shows as **Skipped** with a warning. Skipped means nothing was verified. After `android/` is added, an incomplete Gradle wrapper fails the check.
+
+### When they run
+
+Each workflow runs on pull requests targeting `main` and on pushes to `main`, only when its own directory (`backend/` or `android/`) or its own workflow file changes.
+
+Because of these path filters, do not mark either workflow as a **required** status check in branch protection. A pull request that does not trigger a required workflow stays blocked waiting for it.
+
+### Reading a failed check
+
+Open the pull request, select **Details** next to the failed check, and expand the first red step.
+
+| Failed step | Likely cause |
+|---|---|
+| Validate / Install dependencies | `composer.lock` is out of date with `composer.json`, or a PHP version or extension does not match |
+| Check code style | Run Pint locally (without `--test`) to fix formatting |
+| Check migrations | A migration does not run on SQLite |
+| Run tests / Run unit tests | A test failed; the log names it |
+| Run Android lint / Build debug APK | Lint errors or compile errors; download `android-reports` from the run summary |
+
+### Running the checks locally
+
+Backend (requires PHP 8.4.1 or newer with `pdo_sqlite`, and Composer). Windows `cmd.exe`:
+
+```bat
+cd backend
+composer validate --strict --no-check-publish
+composer install
+if not exist .env copy .env.example .env
+rem Only for a new .env without an APP_KEY:
+php artisan key:generate
+vendor\bin\pint --test
+composer test
+```
+
+On macOS or Linux, use `cp` instead of `copy`, and `vendor/bin/pint --test`.
+
+To check migrations without touching your MySQL database:
+
+```bat
+set "DB_CONNECTION=sqlite"
+set "DB_DATABASE=:memory:"
+php artisan migrate
+set "DB_CONNECTION="
+set "DB_DATABASE="
+```
+
+Android (once `android/` exists, with JDK 17 and the Android SDK):
+
+```bat
+cd android
+gradlew.bat testDebugUnitTest lintDebug assembleDebug
+```
+
+On macOS or Linux, use `./gradlew`.

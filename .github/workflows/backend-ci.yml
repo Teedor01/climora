@@ -1,0 +1,84 @@
+name: Backend CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-ci.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  backend:
+    name: Laravel lint and tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # composer.lock contains Symfony 8 packages that require PHP >= 8.4.1,
+      # so PHP 8.3 cannot install this lockfile.
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: ctype, curl, dom, fileinfo, filter, mbstring, openssl, pdo_sqlite, tokenizer, xml
+          coverage: none
+
+      - name: Find Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer downloads
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('backend/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      - name: Validate composer.json and composer.lock
+        run: composer validate --strict --no-check-publish
+
+      - name: Install dependencies from lockfile
+        id: install
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      # Throwaway key for this run only. No repository secrets are used.
+      - name: Prepare test environment
+        id: env
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Check code style (Laravel Pint)
+        run: vendor/bin/pint --test
+
+      # The next two steps still run if Pint fails, so one run reports everything.
+      - name: Check migrations on in-memory SQLite
+        if: ${{ !cancelled() && steps.env.outcome == 'success' }}
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ':memory:'
+        run: php artisan migrate --force
+
+      - name: Run tests
+        if: ${{ !cancelled() && steps.env.outcome == 'success' }}
+        run: composer test
