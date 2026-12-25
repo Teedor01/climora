@@ -1,0 +1,68 @@
+# Deployment
+
+The backend needs a host that can run PHP, MySQL, a cron entry and a persistent queue worker. A single Linux server meets all of that at low cost. Platforms that cannot keep a worker and a scheduler running are not suitable. The Android app is built and signed separately and distributed as an APK. Diagram: [Deployment architecture](../diagrams/11-deployment-architecture.md).
+
+## Server requirements
+
+| Finding | Source and consequence |
+|---|---|
+| Laravel 13 needs PHP 8.3 or higher and the Ctype, cURL, DOM, Fileinfo, Filter, Hash, Mbstring, OpenSSL, PCRE, PDO, Session, Tokenizer and XML extensions | Laravel 13 deployment documentation. The server image must include them |
+| The web server sends every request to `public/index.php`, and only `public/` is exposed. `storage` and `bootstrap/cache` must be writable | Same source. The Nginx configuration follows it |
+| Deployments run `php artisan optimize` to cache configuration, routes, views and events. `config:cache` is safe only if `env()` is called only inside configuration files | Same source |
+| Long-running services such as queue workers must be restarted after a deploy | Same source. Each deployment runs `queue:restart` |
+| Laravel 13 ships a built-in health route at `/up` that reports the application booted | Same source. It is kept for liveness. Climora's richer `/health` is separate |
+| Vercel can run Laravel in a container-backed function, but its own guide says queue workers and the in-process scheduler assume a container that stays active, and the filesystem is not durable | Vercel guide dated 3 September 2026. The design relies on a persistent worker and a minute-by-minute scheduler, so Vercel is not selected |
+
+## Hosting decision (ADR-11)
+
+| Option | Runs PHP, MySQL, cron and persistent workers | Verdict |
+|---|---|---|
+| One self-managed Linux VPS (Ubuntu LTS) with Nginx, PHP-FPM, MySQL, Supervisor and cron | Yes, with full control | Selected |
+| The same VPS provisioned through a Laravel server management service | Yes. Adds a paid service. Price UNVERIFIED | Optional aid |
+| A managed Laravel platform with native queue and scheduler support | Yes, per vendor documentation. Price UNVERIFIED | Viable if budget allows |
+| Vercel | Not as a persistent worker model | Rejected |
+| Typical shared hosting | Cron yes. Persistent workers uncertain | Rejected unless the provider confirms workers in writing |
+| An institutional server | Depends on institutional policy | Unknown, to be asked |
+
+Initial sizing is an ASSUMPTION of 2 vCPU, 2 GB RAM and 40 GB disk for the pilot, to be checked by the load test. Provider, region and budget are open (OD-01). Selection criteria are monthly cost, a region with good latency to Nigeria, snapshot or backup support, and whether hosting abroad is acceptable under the privacy review.
+
+## Server stack
+
+| Layer | Choice |
+|---|---|
+| Operating system | Ubuntu LTS with automatic security updates |
+| Web server | Nginx with HTTPS only and a redirect from HTTP |
+| Runtime | PHP-FPM with the required extensions and OPcache |
+| Database | MySQL 8.4 on the same host, listening on localhost only |
+| Process manager | Supervisor for the queue workers |
+| Scheduler | One cron entry for the application user running `schedule:run` every minute |
+| TLS | A free certificate with automatic renewal (Let's Encrypt with certbot, UNVERIFIED here) |
+| Firewall | Only ports 80, 443 and SSH. SSH by key only |
+
+## Domain, TLS and email
+
+A domain name is required for the API's HTTPS certificate and for the verification and reset links (OD-02). DNS points the domain at the server. Certificate renewal is automatic and verified in staging before HSTS is switched on. Account email needs a transactional email provider or an institutional mail server (OD-03).
+
+## Backend CI/CD
+
+| Stage | Steps |
+|---|---|
+| Every pull request | Install PHP and a MySQL service. `composer install`. Run the full test suite. `composer audit`. Code style check. Secret scan |
+| Merge to the main branch | Package the release and deploy to staging |
+| Production release | After approval, copy the release to a new directory on the server and then: `composer install --no-dev --optimize-autoloader`, `php artisan migrate --force`, `php artisan optimize`, switch the `current` link to the new release, `php artisan queue:restart`, then run the smoke checks |
+| Rollback | Switch the link back to the previous release, which is kept. Migrations are written to be compatible with the previous release for one version, so a rollback does not need a database restore |
+
+## Android build and signing pipeline
+
+| Stage | Steps |
+|---|---|
+| Every pull request | Build the `debug` and `staging` variants, run unit tests and static checks. Instrumented tests run where an emulator or device farm is available (OD-18 and tooling to be chosen) |
+| Release candidate | Build the `release` variant, sign it in CI with the release key from the secret store, produce a SHA-256 checksum, store the artifact |
+| Verification | Install on a clean device, install as an upgrade over the previous release, confirm the signature and version, run the release checklist |
+| Distribution | Through the channel chosen in ADR-13 (open) |
+
+The backend keeps serving older API behaviour until the minimum supported app version moves. A backend release never requires every phone to update at once, because installed apps are not updated automatically.
+
+## Logging, monitoring and backups
+
+See [Operational requirements](operational-requirements.md) and [Data architecture](../02-architecture/data-architecture.md#6-backup-and-recovery).
