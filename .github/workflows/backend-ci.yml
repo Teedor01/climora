@@ -6,11 +6,13 @@ on:
     paths:
       - 'backend/**'
       - '.github/workflows/backend-ci.yml'
+      - '.gitattributes'
   push:
     branches: [main]
     paths:
       - 'backend/**'
       - '.github/workflows/backend-ci.yml'
+      - '.gitattributes'
 
 permissions:
   contents: read
@@ -21,7 +23,7 @@ concurrency:
 
 jobs:
   backend:
-    name: Laravel lint and tests
+    name: Laravel lint, audit and tests (SQLite)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
@@ -71,14 +73,63 @@ jobs:
       - name: Check code style (Laravel Pint)
         run: vendor/bin/pint --test
 
-      # The next two steps still run if Pint fails, so one run reports everything.
-      - name: Check migrations on in-memory SQLite
-        if: ${{ !cancelled() && steps.env.outcome == 'success' }}
-        env:
-          DB_CONNECTION: sqlite
-          DB_DATABASE: ':memory:'
-        run: php artisan migrate --force
-
+      # phpunit.xml forces SQLite in-memory, and RefreshDatabase runs the migrations
+      # inside the test process. Still runs if Pint fails, so one run reports both.
       - name: Run tests
         if: ${{ !cancelled() && steps.env.outcome == 'success' }}
         run: composer test
+
+      - name: Audit dependencies for known vulnerabilities
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: composer audit
+
+  mysql:
+    name: Laravel tests (MySQL 8.4)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          # Throwaway database that exists only for this job.
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_DATABASE: climora_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USERNAME: root
+      DB_PASSWORD: ''
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: ctype, curl, dom, fileinfo, filter, mbstring, openssl, pdo_mysql, tokenizer, xml
+          coverage: none
+
+      - name: Install dependencies from lockfile
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Prepare test environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Run tests on MySQL
+        run: composer test:mysql
