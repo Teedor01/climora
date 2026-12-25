@@ -41,3 +41,28 @@ Thumbs.db
 
 # Private runtime uploads
 /storage/app/private/*
+
+
+# Backend environment and secrets
+/backend/.env
+/backend/.env.*
+!/backend/.env.example
+
+# Backend dependencies
+/backend/vendor/
+/backend/node_modules/
+
+# Backend generated files
+/backend/public/build/
+/backend/public/hot
+/backend/public/fonts-manifest.dev.json
+/backend/bootstrap/cache/*.php
+/backend/.phpunit.result.cache
+
+# Backend runtime files
+/backend/storage/framework/cache/data/*
+/backend/storage/framework/sessions/*
+/backend/storage/framework/testing/*
+/backend/storage/framework/views/*
+/backend/storage/logs/*.log
+/backend/storage/app/private/*
