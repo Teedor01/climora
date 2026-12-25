@@ -73,7 +73,7 @@ The API contract is owned by the Backend Developer role. The Android Developer r
 
 | Item | Decision |
 |---|---|
-| Repository layout | Separate repositories for the backend, the Android app and this documentation, because the toolchains differ (OD-25) |
+| Repository layout | One repository with `android/`, `backend/` and `docs/`. CI path filters keep the two toolchains independent (OD-25) |
 | Branching | Feature branches, pull requests with review and passing checks, merge to the main branch |
 | Deployment trigger | A merge deploys the backend to staging. A tagged release deploys to production on approval. Android release candidates are built from tags |
 | Code review | Every pull request has at least one reviewer who is not the author. Security-sensitive changes (authentication, token handling, permissions, push) also need the Security Engineer |
