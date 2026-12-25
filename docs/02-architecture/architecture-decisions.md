@@ -23,6 +23,7 @@ The architecture recorded here is approved by the project team.
 | ADR-11 | Single VPS hosting for the backend | Accepted |
 | ADR-12 | Native Android client technology | Accepted |
 | ADR-13 | APK distribution and update channel | Deferred |
+| ADR-14 | PHP 8.4.1 minimum | Accepted |
 
 ## ADR-01 Modular monolith instead of microservices
 
@@ -166,6 +167,18 @@ The architecture recorded here is approved by the project team.
 | Decision | The client is distributed as a signed APK. The channel is selected during delivery. Whichever channel is chosen, the app includes the forced-update check described in [Application architecture](application-architecture.md#forced-update) |
 | Needs | Distribution owner, hosting of the APK, signing key custody, update announcement method |
 
+## ADR-14 PHP 8.4.1 minimum
+
+| Field | Content |
+|---|---|
+| Status | Accepted |
+| Context | The baseline allowed PHP 8.3 (OD-08). The committed lock file holds Symfony 8 packages that require PHP 8.4.1 |
+| Options | Require PHP 8.4.1. Re-resolve dependencies to versions that support 8.3 |
+| Decision | Require PHP 8.4.1 or later in development, CI, staging and production |
+| Reasoning | Keeps the tested lock file and avoids downgrading dependencies |
+| Consequences | The server image must provide PHP 8.4.1 or later. OD-08 is replaced by this record |
+| Revisit when | The chosen operating system cannot provide it |
+
 ## Implementation decisions
 
 These are selections and verifications made during delivery. They do not reopen architecture approval.
@@ -179,7 +192,7 @@ These are selections and verifications made during delivery. They do not reopen 
 | OD-05 | Confirm Open-Meteo fits (non-commercial) and check Nigerian accuracy | Compare with reference observations if available | Data Analyst | Start of Phase 1 |
 | OD-06 | Firebase spike: current Android registration API (token or installation identifier), server request format (including the Android configuration for timely user-visible messages), data message limits, priority behaviour, registration refresh interval | Spike report | Android Developer, Backend Developer | Phase 1 |
 | OD-07 | Package compatibility with Laravel 13: Firebase server library, MySQL minimum version, others | Confirm on project creation. Fall back to direct HTTP calls | System Architect | Phase 1 |
-| OD-08 | PHP version available from the chosen operating system | 8.4 if packaged by the OS, otherwise 8.3. Both are inside Laravel 13's supported range | System Architect | Phase 1 |
+| OD-08 | PHP version available from the chosen operating system | Must provide 8.4.1 or later (ADR-14) | System Architect | Phase 1 |
 | OD-09 | Air-quality display scale and wording | US AQI by default (ASSUMPTION) | Data Analyst | Phase 6 |
 | OD-10 | Sign-off on band edges and alert thresholds | Review against authoritative sources | Data Analyst, AI/ML Engineer | Phase 6 |
 | OD-11 | Privacy: registration and impact assessment thresholds, cross-border transfer rules, breach deadline, minimum account age | Counsel or supervisor review | Business Analyst, Project Lead | Phase 2, before launch |
@@ -195,4 +208,4 @@ These are selections and verifications made during delivery. They do not reopen 
 | OD-22 | Fallback for devices without push (periodic fetch) | FUTURE. Not in the MVP | System Architect | After Phase 7 |
 | OD-23 | Languages | English only is assumed | Business Analyst | Phase 1 |
 | OD-24 | Whether cached data may be shown after the token expires | Default: no. The cache is cleared with the token | Security Engineer | Phase 2 |
-| OD-25 | Repository layout for backend, Android app and documentation | Separate repositories | System Architect | Phase 1 |
+| OD-25 | Repository layout for backend, Android app and documentation | One repository with `android/`, `backend/` and `docs/` | System Architect | Phase 1 |
