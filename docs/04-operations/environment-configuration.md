@@ -4,7 +4,7 @@
 
 | Environment | Backend | Android build | Firebase project |
 |---|---|---|---|
-| Development | Each developer's machine: PHP 8.4 or 8.3, MySQL 8.4. A container setup may be provided. Mail goes to the log. The database queue runs with a local worker so behaviour matches production | `debug` variant pointing at the local or staging backend | A separate development project |
+| Development | Each developer's machine: PHP 8.4.1 or later, MySQL 8.4. A container setup may be provided. Mail goes to the log. The database queue runs with a local worker so behaviour matches production | `debug` variant pointing at the local or staging backend | A separate development project |
 | Staging | A smaller server, or a separate virtual host and database on the same server (ASSUMPTION to save cost). Own environment file and keys | `staging` variant | A separate staging project |
 | Production | The server described in [Deployment](deployment.md). Deploys only after staging passes and approval | `release` variant, signed with the release key | The production project |
 

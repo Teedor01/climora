@@ -115,7 +115,7 @@ See the [System overview](02-architecture/system-overview.md).
 
 ## Repository structure
 
-This documentation set is organised as follows. The layout of the source code repositories is recorded when they are created.
+This documentation set is organised as follows. Source code and documentation share one repository: `android/` (not yet added), `backend/` and `docs/`.
 
 | Path | Purpose |
 |---|---|
@@ -131,7 +131,7 @@ This documentation set is organised as follows. The layout of the source code re
 
 ## Getting started
 
-The application source code has not yet been implemented. Installation and run commands are added with the project skeletons in [Phase 1](06-delivery/implementation-phases.md).
+The backend skeleton is in `backend/`; see [Local setup](../backend/LOCAL_SETUP.md). The Android project has not been added yet. See [Phase 1](06-delivery/implementation-phases.md).
 
 ## Environment configuration
 
