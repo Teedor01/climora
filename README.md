@@ -155,7 +155,7 @@ GitHub Actions checks the Android app and the Laravel backend separately. Nothin
 
 | Workflow | Checks |
 |---|---|
-| Backend CI (`.github/workflows/backend-ci.yml`) | `composer.json` and lockfile validation, dependency install, Laravel Pint, migrations on in-memory SQLite, tests (PHP 8.4) |
+| Backend CI (`.github/workflows/backend-ci.yml`) | `composer.json` and lockfile validation, dependency install, Laravel Pint, `composer audit`, tests on in-memory SQLite and, in a second job, on MySQL 8.4 (PHP 8.4). The tests run the migrations |
 | Android CI (`.github/workflows/android-ci.yml`) | Debug unit tests, Android lint, debug APK build (JDK 17) |
 
 The Android project has not been added yet. Until `android/` exists, the Android build job shows as **Skipped** with a warning. Skipped means nothing was verified. After `android/` is added, an incomplete Gradle wrapper fails the check.
@@ -166,17 +166,6 @@ Each workflow runs on pull requests targeting `main` and on pushes to `main`, on
 
 Because of these path filters, do not mark either workflow as a **required** status check in branch protection. A pull request that does not trigger a required workflow stays blocked waiting for it.
 
-### Reading a failed check
-
-Open the pull request, select **Details** next to the failed check, and expand the first red step.
-
-| Failed step | Likely cause |
-|---|---|
-| Validate / Install dependencies | `composer.lock` is out of date with `composer.json`, or a PHP version or extension does not match |
-| Check code style | Run Pint locally (without `--test`) to fix formatting |
-| Check migrations | A migration does not run on SQLite |
-| Run tests / Run unit tests | A test failed; the log names it |
-| Run Android lint / Build debug APK | Lint errors or compile errors; download `android-reports` from the run summary |
 
 ### Running the checks locally
 
