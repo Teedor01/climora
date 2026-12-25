@@ -7,7 +7,7 @@ Status tags are defined in the [root README](../README.md#status-tags). Versions
 | Component | Choice and version | Why | Alternatives not chosen | Dependencies |
 |---|---|---|---|---|
 | Framework | Laravel ^13.0 | One framework gives routing, Eloquent, scheduler, queues, validation, policies and test tooling | Laravel 12: bug fixes ended 13 Aug 2026. Django or Express: no benefit, adds a stack | PHP, Composer 2 |
-| Language | PHP 8.4 where the operating system packages it, otherwise 8.3 (OD-08) | Both are inside Laravel 13's supported range of 8.3 to 8.5 | 8.5: newest, package support UNVERIFIED | Extensions listed in [Deployment](../04-operations/deployment.md#server-requirements) |
+| Language | PHP 8.4.1 or later ([ADR-14](../02-architecture/architecture-decisions.md#adr-14-php-841-minimum)) | The locked dependencies require it. Inside Laravel 13's supported range | 8.5: newest, package support UNVERIFIED | Extensions listed in [Deployment](../04-operations/deployment.md#server-requirements) |
 | API style | JSON over HTTPS, REST conventions, versioned under `/api/v1` | Native to Laravel and simple for a mobile client | GraphQL: unnecessary | HTTPS |
 | Authentication | Laravel Sanctum personal access tokens, one per installation | Documented mobile pattern, revocable, hashed at rest | JWT, OAuth: not needed. Cookie sessions: not suited to a mobile client | Sanctum |
 | Account flows | Laravel primitives: hasher, password broker, email verification, throttling | Avoids a package whose Laravel 13 compatibility is UNVERIFIED | Headless auth package, hand-rolled crypto | Mail provider |
@@ -19,7 +19,7 @@ Status tags are defined in the [root README](../README.md#status-tags). Versions
 | Push sender | FCM HTTP v1 from the backend. Library: a Firebase server library for Laravel, or direct HTTP calls (compatibility UNVERIFIED) | Preferred provider | Self-hosted push | Firebase project, service account |
 | Weather | Open-Meteo Forecast API | See [External services](external-services.md) | See there | Internet egress |
 | Air quality | Open-Meteo Air Quality API, optional | Same provider, separate endpoint and model | n/a | Same |
-| Testing | PHPUnit through Laravel's test tooling, MySQL in CI | Built in | Pest: preference only | PHPUnit |
+| Testing | PHPUnit through Laravel's test tooling. In CI on MySQL, plus a fast SQLite in-memory run | Built in | Pest: preference only | PHPUnit |
 | Web server | Nginx with PHP-FPM | Standard for Laravel | Apache | Linux |
 | Utility pages | Minimal server-rendered pages for email verification result, password reset form and privacy notice (OD-20) | Needed by emailed links | In-app one-time codes or Android app links | Blade views |
 
