@@ -127,7 +127,25 @@ git switch <assigned-branch>
 
 The branch name should be confirmed with the project manager before switching. Do not assume that a particular development branch already exists.
 
+### 4.1 Navigate to the Backend Directory
+
+The Climora repository contains shared project documentation at its root, while the Laravel application is located inside the `backend/` directory.
+
+After cloning the repository and switching to the assigned branch, navigate into the backend directory:
+
+**Windows PowerShell, macOS and Ubuntu:**
+
+```bash
+cd backend
+```
+
+All subsequent Composer, Artisan and npm commands in this guide must be executed from the `backend/` directory unless otherwise specified.
+
+The `LOCAL_SETUP.md` file is also located inside this directory.
+
 ## 5. Dependency Installation
+
+Ensure that the terminal is currently inside the `backend/` directory.
 
 Install the backend dependencies using Composer:
 
@@ -156,6 +174,8 @@ The dependencies should be installed successfully before attempting to start the
 ## 6. Application Environment Configuration
 
 Laravel uses the `.env` file to load environment-specific configuration.
+
+Ensure that you are inside the `backend/` directory before creating the environment file.
 
 Create the file from the example configuration:
 
@@ -249,7 +269,7 @@ The application user is intended for local application access to the Climora dat
 
 ## 8. Database Initialization
 
-After configuring the database connection, run the Laravel migrations:
+After configuring the database connection, run the Laravel migrations from the `backend/` directory:
 
 ```bash
 php artisan migrate
@@ -271,9 +291,11 @@ Do not use the `--force` option for ordinary local development migrations.
 
 The backend application and frontend asset development server run as separate processes.
 
+Both processes must be started from the `backend/` directory.
+
 ### 9.1 Start the Laravel Development Server
 
-From the project directory, run:
+From the `backend/` directory, run:
 
 ```bash
 php artisan serve
@@ -289,7 +311,17 @@ Keep this terminal open while using the application.
 
 ### 9.2 Start the Vite Development Server
 
-Open a second terminal in the same project directory.
+Open a second terminal and navigate into the backend directory if necessary:
+
+```bash
+cd climora/backend
+```
+
+If the terminal is already inside the repository root, use:
+
+```bash
+cd backend
+```
 
 On Windows PowerShell:
 
@@ -329,7 +361,7 @@ A successful response should return HTTP status code `200` and JSON similar to:
 
 The endpoint confirms that the Laravel application is responding. It is a basic application health check and does not independently verify database availability, queue processing, scheduled tasks or environmental data freshness.
 
-To verify the database connection, use the migration status command:
+To verify the database connection, use the migration status command from the `backend/` directory:
 
 ```bash
 php artisan migrate:status
@@ -353,8 +385,6 @@ Check that PHP is installed and its executable directory has been added to the s
 
 Confirm that the installed PHP version satisfies the project requirements and that the required PHP extensions are enabled.
 
-
-
 ### MySQL connection refused
 
 Confirm that the MySQL service is running and listening on port `3306`. Verify the database host, port, database name, username and password in `.env`.
@@ -365,7 +395,7 @@ Check that the application user exists and has the required privileges on the `c
 
 ### Application key missing
 
-Run:
+Run the following command from the `backend/` directory:
 
 ```bash
 php artisan key:generate
@@ -379,6 +409,10 @@ Confirm that the JavaScript dependencies have been installed and that the Vite d
 
 Another process may already be using the required port. Stop the conflicting development process or configure the application to use an available port.
 
+### Laravel command or dependency file not found
+
+Confirm that the terminal is inside the `backend/` directory before running Composer, Artisan or npm commands.
+
 ## 12. Development Notes
 
 - The `.env` file contains local environment configuration and must not be committed.
@@ -391,7 +425,14 @@ Another process may already be using the required port. Stop the conflicting dev
 
 ---
 
+---
+
 **Document:** Climora Backend Local Development Setup
+
 **Framework:** Laravel 13
+
 **Database:** MySQL 8.4
+
+**Application Directory:** `backend/`
+
 **Purpose:** Local development and verification
