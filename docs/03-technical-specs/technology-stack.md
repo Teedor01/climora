@@ -7,7 +7,7 @@ Status tags are defined in the [root README](../README.md#status-tags). Versions
 | Component | Choice and version | Why | Alternatives not chosen | Dependencies |
 |---|---|---|---|---|
 | Framework | Laravel ^13.0 | One framework gives routing, Eloquent, scheduler, queues, validation, policies and test tooling | Laravel 12: bug fixes ended 13 Aug 2026. Django or Express: no benefit, adds a stack | PHP, Composer 2 |
-| Language | PHP 8.4 where the operating system packages it, otherwise 8.3 (OD-08) | Both are inside Laravel 13's supported range of 8.3 to 8.5 | 8.5: newest, package support UNVERIFIED | Extensions listed in [Deployment](../04-operations/deployment.md#server-requirements) |
+| Language | PHP 8.4.1 or later on the 8.4 series (OD-08) | Required by the locked dependencies, and inside Laravel 13's supported range of 8.3 to 8.5 | 8.5: newest, package support UNVERIFIED | Extensions listed in [Deployment](../04-operations/deployment.md#server-requirements) |
 | API style | JSON over HTTPS, REST conventions, versioned under `/api/v1` | Native to Laravel and simple for a mobile client | GraphQL: unnecessary | HTTPS |
 | Authentication | Laravel Sanctum personal access tokens, one per installation | Documented mobile pattern, revocable, hashed at rest | JWT, OAuth: not needed. Cookie sessions: not suited to a mobile client | Sanctum |
 | Account flows | Laravel primitives: hasher, password broker, email verification, throttling | Avoids a package whose Laravel 13 compatibility is UNVERIFIED | Headless auth package, hand-rolled crypto | Mail provider |

@@ -13,14 +13,21 @@ abstract class TestCase extends BaseTestCase
     protected function setUpTraits()
     {
         $connection = config('database.default');
-        $database = config("database.connections.{$connection}.database");
+        $settings = config("database.connections.{$connection}", []);
+        $database = $settings['database'] ?? null;
+        $host = $settings['host'] ?? null;
 
-        // Either SQLite in-memory (default) or a throwaway MySQL database ending in "_test".
-        $disposable = ($connection === 'sqlite' && $database === ':memory:')
-            || ($connection === 'mysql' && str_ends_with((string) $database, '_test'));
+        // Either SQLite in-memory (default) or the local "climora_test" MySQL database.
+        // A connection URL would override these settings, so it must be empty.
+        $disposable = empty($settings['url']) && (
+            ($connection === 'sqlite' && $database === ':memory:')
+            || ($connection === 'mysql'
+                && $database === 'climora_test'
+                && in_array($host, ['127.0.0.1', 'localhost', '::1'], true))
+        );
 
         if (! $disposable) {
-            throw new RuntimeException("Refusing to run tests against [{$connection}: {$database}]. Expected SQLite in-memory or a MySQL *_test database.");
+            throw new RuntimeException("Refusing to run tests against [{$connection}: {$database}".($host ? " on {$host}" : '').']. Expected SQLite in-memory or the climora_test MySQL database on a local host, with no DB_URL.');
         }
 
         return parent::setUpTraits();

@@ -162,7 +162,7 @@ The Android project has not been added yet. Until `android/` exists, the Android
 
 ### When they run
 
-Each workflow runs on pull requests targeting `main` and on pushes to `main`, only when its own directory (`backend/` or `android/`) or its own workflow file changes.
+Each workflow runs on pull requests targeting `main` and on pushes to `main`, only when its own directory (`backend/` or `android/`), its own workflow file or the root `.gitattributes` changes.
 
 Because of these path filters, do not mark either workflow as a **required** status check in branch protection. A pull request that does not trigger a required workflow stays blocked waiting for it.
 
