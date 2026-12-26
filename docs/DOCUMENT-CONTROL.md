@@ -3,11 +3,11 @@
 | Item | Value |
 |---|---|
 | Title | Climora System Architecture Document |
-| Version | 1.1 |
+| Version | 3.0 |
 | Status | **Approved architectural baseline** |
 | Approved by | Climora project team |
-| Approval date | 24 December 2026 (version 1.0), 25 December 2026 (version 1.1) |
-| Revision date | 25 December 2026 |
+| Approval date | 1.0 not recorded. 2.0 and 3.0 recorded 26 December 2026. Approver names to be entered by the Project Lead |
+| Revision date | 26 December 2026 |
 | Document owner | System Architect |
 
 ## Version history
@@ -15,7 +15,8 @@
 | Version | Summary |
 |---|---|
 | 1.0 | Approved architectural baseline |
-| 1.1 | PHP 8.4.1 minimum (ADR-14), single repository layout (OD-25), test database wording |
+| 2.0 | Trained ML model as primary recommendation engine (ADR-14 supersedes ADR-09) |
+| 3.0 | Proactive Smart Alerts (ADR-15), model outputs kept in the backend and failure responses (ADR-16), single repository (OD-25) |
 
 ## Change control
 

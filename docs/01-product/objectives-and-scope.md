@@ -4,7 +4,7 @@
 
 1. Provide users with accessible, location-specific weather information.
 2. Translate environmental conditions into practical daily recommendations.
-3. Deliver timely notifications based on changing weather conditions.
+3. Deliver proactive, actionable notifications that help users prepare for and respond to weather conditions.
 4. Help users make informed clothing, hydration and outdoor activity decisions.
 
 ## Target users
@@ -36,7 +36,7 @@ These targets are validated by tests.
 | Modules | Home Dashboard, Daily Briefing, Smart Alerts, My Environment, Settings, and sign-in |
 | Backend | Laravel API, scheduler, queue workers and MySQL database |
 | Data | Weather and optional air-quality data from an external provider |
-| Intelligence | Deterministic recommendation and alert rules |
+| Intelligence | Model-based briefing recommendations; proactive threshold and forecast based alerts |
 | Notifications | Android push through Firebase Cloud Messaging, with an in-app inbox |
 | Account | Registration, email verification, sign-in, password reset, data export and deletion |
 | Delivery | Testing, deployment, release process and documentation |
@@ -53,7 +53,8 @@ These targets are validated by tests.
 
 | Item | Note |
 |---|---|
-| Optional language-model layer that rephrases computed briefing items | FUTURE. It never produces measurements or safety decisions |
+| Optional language-model layer that explains model predictions, and a possible conversational feature | FUTURE. Never decides risk or overrides predictions |
+| Physical sensors and indoor environment monitoring | Deferred. Not part of the software-only MVP |
 | Paid or additional weather providers | Only if the free tier or terms stop being suitable |
 | Redis for cache, queue and sessions, and a multi-server deployment | Only when measured triggers are met (see [Operational requirements](../04-operations/operational-requirements.md)) |
 | Google Play distribution | Distribution channel is an implementation decision |
@@ -66,4 +67,4 @@ These targets are validated by tests.
 | Laravel 13 on PHP | Approved architecture (ADR-02) |
 | Open-Meteo, under its non-commercial free-tier licence | Approved architecture (ADR-10) |
 | The simplest architecture that meets the requirements is preferred. No microservices, no unnecessary abstraction | Architectural principle |
-| Recommendations are rule-based. Machine learning is not used where rules are more reliable | Project direction |
+| Recommendations come primarily from a trained ML model, not manually coded weather rules | [ADR-14](../02-architecture/architecture-decisions.md#adr-14-trained-machine-learning-model-for-recommendations) |

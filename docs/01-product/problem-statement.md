@@ -28,8 +28,8 @@ People may forget to take appropriate precautions as conditions change during th
 
 | Problem | Climora response |
 |---|---|
-| Limited actionable weather information | Climora Daily Intelligence: daily briefing of prioritised, rule-based recommendations |
-| Lack of timely, condition-dependent reminders | Climora Smart Alerts: threshold-based notifications with quiet hours and cooldown |
+| Limited actionable weather information | Climora Daily Intelligence: daily briefing of prioritised, model-generated recommendations |
+| Lack of timely, condition-dependent reminders | Climora Smart Alerts: proactive, actionable notifications with quiet hours and cooldown |
 
 See [Product overview](product-overview.md).
 
