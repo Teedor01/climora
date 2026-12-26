@@ -6,7 +6,7 @@
 | Version | 3.0 |
 | Status | **Approved architectural baseline** |
 | Approved by | Climora project team |
-| Approval date | 1.0 not recorded. 2.0 and 3.0 recorded 26 December 2026. Approver names to be entered by the Project Lead |
+| Approval date | 1.0 not recorded. 2.0 and 3.0 recorded 26 December 2026. |
 | Revision date | 26 December 2026 |
 | Document owner | System Architect |
 
