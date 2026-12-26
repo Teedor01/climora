@@ -146,3 +146,59 @@ The following technologies are being considered for implementation:
 
 Final technology choices will follow the approved system architecture.
 
+
+---
+
+## Continuous Integration
+
+GitHub Actions checks the Android app and the Laravel backend separately. Nothing is deployed, and no secrets or production credentials are needed.
+
+| Workflow | Checks |
+|---|---|
+| Backend CI (`.github/workflows/backend-ci.yml`) | `composer.json` and lockfile validation, dependency install, Laravel Pint, `composer audit`, tests on in-memory SQLite and, in a second job, on MySQL 8.4 (PHP 8.4). The tests run the migrations |
+| Android CI (`.github/workflows/android-ci.yml`) | Debug unit tests, Android lint, debug APK build (JDK 17) |
+
+The Android project has not been added yet. Until `android/` exists, the Android build job shows as **Skipped** with a warning. Skipped means nothing was verified. After `android/` is added, an incomplete Gradle wrapper fails the check.
+
+### When they run
+
+Each workflow runs on pull requests targeting `main` and on pushes to `main`, only when its own directory (`backend/` or `android/`) or its own workflow file changes.
+
+Because of these path filters, do not mark either workflow as a **required** status check in branch protection. A pull request that does not trigger a required workflow stays blocked waiting for it.
+
+
+### Running the checks locally
+
+Backend (requires PHP 8.4.1 or newer with `pdo_sqlite`, and Composer). Windows `cmd.exe`:
+
+```bat
+cd backend
+composer validate --strict --no-check-publish
+composer install
+if not exist .env copy .env.example .env
+rem Only for a new .env without an APP_KEY:
+php artisan key:generate
+vendor\bin\pint --test
+composer test
+```
+
+On macOS or Linux, use `cp` instead of `copy`, and `vendor/bin/pint --test`.
+
+To check migrations without touching your MySQL database:
+
+```bat
+set "DB_CONNECTION=sqlite"
+set "DB_DATABASE=:memory:"
+php artisan migrate
+set "DB_CONNECTION="
+set "DB_DATABASE="
+```
+
+Android (once `android/` exists, with JDK 17 and the Android SDK):
+
+```bat
+cd android
+gradlew.bat testDebugUnitTest lintDebug assembleDebug
+```
+
+On macOS or Linux, use `./gradlew`.

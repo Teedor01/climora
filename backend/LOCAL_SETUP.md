@@ -17,7 +17,7 @@ The backend is built with the following technologies:
 | Component                  | Requirement    |
 | -------------------------- | -------------- |
 | Backend framework          | Laravel 13     |
-| PHP                        | 8.3 or later   |
+| PHP                        | 8.4.1 or later |
 | Dependency manager         | Composer       |
 | Database                   | MySQL 8.4      |
 | Frontend build tool        | Vite 8         |
@@ -26,7 +26,7 @@ The backend is built with the following technologies:
 | JavaScript package manager | npm            |
 | Version control            | Git            |
 
-The PHP installation must include the extensions required by Laravel and the project's Composer dependencies. These include, at minimum, PDO, PDO MySQL, OpenSSL, Mbstring, Tokenizer, XML, Ctype, JSON, Fileinfo and cURL.
+The PHP installation must include the extensions required by Laravel and the project's Composer dependencies. These include, at minimum, PDO, PDO MySQL, PDO SQLite (used by the tests), OpenSSL, Mbstring, Tokenizer, XML, Ctype, JSON, Fileinfo and cURL.
 
 ## 3. Development Environment Preparation
 
@@ -36,7 +36,7 @@ Install the required tools for the operating system being used.
 
 Install:
 
-- PHP 8.3 or later.
+- PHP 8.4.1 or later (the locked dependencies do not install on 8.3).
 - Composer.
 - MySQL Server 8.4.
 - Node.js 24, which includes npm.
@@ -371,6 +371,15 @@ To run the available automated tests:
 
 ```bash
 php artisan test
+```
+
+Tests always use an in-memory SQLite database, so they need the `pdo_sqlite` extension and do not touch your MySQL data.
+
+To run the same tests on MySQL, create a separate database for them and run `composer test:mysql`. The tests wipe it, so never use your development database.
+
+```sql
+CREATE DATABASE climora_test CHARACTER SET utf8mb4;
+GRANT ALL PRIVILEGES ON climora_test.* TO 'climora_app'@'127.0.0.1';
 ```
 
 A successful test run confirms that the tests currently included in the project have passed.
