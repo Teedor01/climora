@@ -17,6 +17,7 @@
 | Mail | Provider credentials | Server environment file |
 | Firebase server | Path to the service account file outside the web root | Server environment file and the file itself, permissions limited to the application user |
 | Open-Meteo | Base URLs, daily call cap | `config/services.php` from the environment file |
+| Recommendation model | Active model version and location; language layer switch, off by default. Names are set at implementation | `config/climora.php` from the environment file |
 | Climora tunables | Cell size, refresh intervals, freshness windows, default thresholds and bounds, retention, minimum supported app version | `config/climora.php` |
 | Deploy access | SSH deploy key | CI secret store |
 

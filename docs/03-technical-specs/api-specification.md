@@ -20,6 +20,7 @@ The JSON API under `/api/v1` is the only interface between the Android app and t
 | Idempotency | `PUT`, `PATCH` and `DELETE` are idempotent. Registering a push registration is an upsert |
 | Ownership | Resource ids belong to the signed-in user. Another user's id returns 404, so existence is not revealed |
 | Unknown fields | Clients ignore unknown response fields. The server ignores unknown request fields only where stated |
+| Model outputs | No score, probability, confidence, model version or evaluation value appears in any response. Responses are built from explicit field lists, never by serialising a database row |
 | Verified accounts | Data and settings endpoints require a verified email address and return `403 email_unverified` otherwise. These work while unverified: the authentication group, `app-config`, `GET /me`, `DELETE /me` and `DELETE /push-registration` |
 
 ## 2. Endpoints
@@ -46,8 +47,8 @@ Password reset completion and email verification confirmation use the signed uti
 | GET | `/api/v1/dashboard` | Home screen data | Token | none | 200 `data`: location, units, conditions, summary, indicators, briefing_preview, active_alerts, air_quality, freshness | 409 `location_required` | 60 |
 | GET | `/api/v1/weather` | Current conditions and next 24 hours | Token | none | 200 `data`: current, hourly, freshness | 409 `location_required`. 503 `weather_unavailable` when no snapshot exists | 60 |
 | GET | `/api/v1/environment` | My Environment | Token | none | 200 `data`: outdoor, air_quality (null unless enabled) | 409 `location_required` | 60 |
-| GET | `/api/v1/briefings/{date}` | Briefing for a local date. `today` is accepted | Token | Path: date | 200 `data`: briefing | 404. 422 on a bad date | 60 |
-| GET | `/api/v1/alerts` | Active alerts | Token | none | 200 `data`: active alert states with rule, severity, since, last value | none | 60 |
+| GET | `/api/v1/briefings/{date}` | Briefing for a local date. `today` is accepted | Token | Path: date | 200 `data`: briefing | 404 no briefing exists. 409 `location_required`. 422 bad date. 503 `briefing_unavailable` or `weather_unavailable` | 60 |
+| GET | `/api/v1/alerts` | Upcoming and active alerts | Token | none | 200 `data`: [alerts](#alerts-payload), `meta.freshness` | none | 60 |
 | GET | `/api/v1/alert-rules` | Rules and allowed bounds | Token | none | 200 `data`: rules with `min` and `max` for the threshold | none | 60 |
 | PATCH | `/api/v1/alert-rules/{id}` | Change a rule | Token | Body: enabled, threshold_value, cooldown_minutes (any subset) | 200 `data`: rule | 404. 422 outside bounds | 30 |
 
@@ -73,7 +74,7 @@ Password reset completion and email verification confirmation use the signed uti
 | PATCH | `/api/v1/me` | Change profile | Token | Body: name, timezone | 200 `data`: profile | 422 | 30 |
 | POST | `/api/v1/me/password` | Change password | Token | Body: current_password, password, password_confirmation | 204. Other installations' tokens are revoked | 422 | 5 |
 | DELETE | `/api/v1/me` | Request account deletion | Token | Body: password | 202, deletion queued | 422 on wrong password | 3 per hour |
-| GET | `/api/v1/me/export` | Download own data as JSON | Token | none | 200 JSON | none | 3 per hour |
+| GET | `/api/v1/me/export` | Download own data as JSON (no model outputs) | Token | none | 200 JSON | none | 3 per hour |
 | GET | `/api/v1/location` | Saved location | Token | none | 200 `data`: location, or `null` | none | 60 |
 | PUT | `/api/v1/location` | Set or replace the location | Token | Body: latitude, longitude, source (`phone` or `manual`), consent (true when source is `phone`), place_name (optional), timezone | 200 `data`: location | 422 for invalid coordinates, missing consent or unknown timezone | 10 |
 | DELETE | `/api/v1/location` | Remove the location and withdraw location consent | Token | none | 204. Alert states reset | none | 10 |
@@ -137,10 +138,55 @@ Present on every weather-derived response.
 | `conditions` | temperature, apparent_temperature, humidity, wind_speed, wind_gust, precipitation_probability, uv_index, condition class, is_day |
 | `summary` | Headline text, expected high and low for the local day, rain chance, computed from the stored hourly forecast |
 | `indicators` | Derived conditions with level and label |
-| `briefing_preview` | local_date and up to three top items |
-| `active_alerts` | id, type, severity, since |
+| `briefing_preview` | `state` (`available`, `not_yet_generated` or `unavailable`), local_date and up to three top items. A failure here does not fail the dashboard |
+| `active_alerts` | Upcoming and active alerts in the [alerts payload](#alerts-payload) shape |
 | `air_quality` | Summary with `model` and `grid_km`, or `null` when disabled or unavailable |
 | `freshness` | As above |
+
+### Briefing payload
+
+```json
+{ "data": { "local_date": "2026-12-26", "timezone": "Africa/Lagos", "status": "complete",
+            "generated_at": "2026-12-26T04:30:00Z",
+            "items": [ { "type": "recommendation", "label": "hydrate",
+                         "category": "hydration", "priority": 2,
+                         "text": "<approved template text>" } ],
+            "freshness": { "observed_at": "2026-12-26T04:00:00Z", "fetched_at": "2026-12-26T04:05:00Z",
+                           "age_minutes": 25, "state": "fresh" } } }
+```
+
+| Field | Meaning |
+|---|---|
+| `status` | `complete` or `partial` |
+| `items[].type` | `recommendation`, `summary` or `notice` |
+| `items[].label` | Recommendation label, `null` for system items. Clients accept unknown labels |
+| `items[].priority` | 1 high, 2 normal, 3 information. Fixed per label, not a model score |
+| `items[].category` | `summary`, `precaution`, `outdoor_activity`, `hydration`, `clothing` or `notice` |
+| `freshness` | The [freshness object](#freshness-object) |
+
+Items arrive in display order. When no label is selected, a `notice` says that no specific recommendation was produced and that this does not mean conditions are safe.
+
+| Situation | Response |
+|---|---|
+| Briefing exists | 200 |
+| No briefing for a past date (never due, or removed by retention), or a future date | 404 `not_found` |
+| Today's briefing missing | Generated on request; failure returns 503 |
+| Generation failed (today, or a recorded failure for a past date) | 503 `briefing_unavailable` |
+| Weather data expired or missing, so today's cannot be generated | 503 `weather_unavailable` |
+
+### Alerts payload
+
+```json
+{ "data": [ { "id": 42, "condition": "rain", "severity": "info", "phase": "prepare",
+              "status": "upcoming", "title": "Rain likely later today",
+              "message": "Carry an umbrella or raincoat if you go out.",
+              "valid_from": "2026-12-26T13:00:00Z", "valid_until": "2026-12-26T17:00:00Z",
+              "updated_at": "2026-12-26T06:05:00Z" } ],
+  "meta": { "freshness": { "observed_at": "2026-12-26T06:00:00Z", "fetched_at": "2026-12-26T06:05:00Z",
+                           "age_minutes": 3, "state": "fresh" } } }
+```
+
+An empty list means no alert is current, not that conditions are safe. When `freshness.state` is not `fresh`, the app shows that alerting is paused.
 
 ### Push registration request
 
@@ -170,7 +216,8 @@ Present on every weather-derived response.
 | 426 | `app_update_required` | The app version is below the minimum supported version |
 | 429 | `rate_limited` | Throttled. A `Retry-After` header is sent |
 | 500 | `server_error` | Unexpected failure. Only the `request_id` is returned |
-| 503 | `weather_unavailable` | No snapshot has ever been stored for the user's cell |
+| 503 | `weather_unavailable` | No usable weather data for the request |
+| 503 | `briefing_unavailable` | Model inference or another required service failed, so the briefing could not be generated |
 
 ## 5. Rate limits
 
@@ -181,8 +228,8 @@ Limits are in the endpoint tables and are ASSUMPTIONS. They are implemented as n
 | Endpoint group | Services called | Data read | Data written |
 |---|---|---|---|
 | dashboard, weather, environment | WeatherService, ConditionDeriver, BriefingBuilder (read), PreferenceService | Snapshots, briefings, alert states, preferences | none |
-| briefings | BriefingBuilder | `daily_briefings` | `daily_briefings` when generated on demand |
-| alerts, alert-rules | AlertEvaluator (rule bounds), PreferenceService | `alert_rules`, `alert_states` | `alert_rules` |
+| briefings | BriefingBuilder, RecommendationModel | `daily_briefings`, `weather_snapshots` | `daily_briefings` when generated on demand |
+| alerts, alert-rules | AlertEvaluator (rule bounds), PreferenceService | `alert_rules`, `alert_states`, `notifications` | `alert_rules` |
 | notifications, push-registration | NotificationService | `notifications`, `push_registrations` | Same |
 | preferences, me | PreferenceService, PrivacyService, Identity | `users`, `user_preferences` | Same |
 | location, places | LocationService | `user_locations` | `user_locations`. Raises `UserLocationChanged` |

@@ -13,8 +13,8 @@ This document describes engineering responsibilities by role. It names no indivi
 | Android Developer | The Android app: shell, screens, API client, token store, permissions, push client, build variants |
 | Backend Developer | The Laravel API, modules, jobs, adapters, scheduler and queue configuration, migrations for owned modules |
 | DevOps Engineer | Servers, CI/CD for both projects, backups, monitoring, signing pipeline |
-| Data Analyst | Threshold and band review, air-quality scale, validation bounds, data checks for Nigerian locations, test fixtures |
-| AI/ML Engineer | Recommendation rule specification and test dataset, and the optional language layer if adopted |
+| Data Analyst | [Data and ML deliverables](data-and-ml-responsibilities.md), alert threshold review, air-quality scale, validation bounds, data checks for Nigerian locations, test fixtures |
+| AI/ML Engineer | Features, model training and evaluation, uncertainty handling, model versioning, and the optional language layer if adopted |
 | QA Engineer | Test plan, device matrix, release and security checklists, release approval |
 | Security Engineer | Security review, token and key handling review, threat model upkeep |
 | Software Tester | Manual and exploratory testing, defect reports, retests |
@@ -37,8 +37,9 @@ Every component has one accountable role. Other roles contribute but do not own.
 | Identity (accounts, tokens, email flows) | Backend Developer | Security Engineer | Security Engineer |
 | Location and places source | Backend Developer | Data Analyst (places data) | System Architect |
 | Weather module, adapters, jobs | Backend Developer | Data Analyst | System Architect |
-| Briefing module and rule classes | Backend Developer | AI/ML Engineer (rule specification), Data Analyst (bands) | System Architect |
+| Briefing module and model serving | Backend Developer | AI/ML Engineer, Data Analyst | System Architect |
 | Smart Alerts module | Backend Developer | Data Analyst (thresholds) | System Architect |
+| Alert advice templates | Data Analyst | Business Analyst, UI/UX Designer | Project Lead |
 | Notifications module and `FcmSender` | Backend Developer | Android Developer | System Architect |
 | Scheduler, queue and Supervisor configuration | Backend Developer | DevOps Engineer | System Architect |
 | Database schema design | System Architect | Backend Developer (module migrations) | Backend Developer |
@@ -46,7 +47,7 @@ Every component has one accountable role. Other roles contribute but do not own.
 | Servers, CI/CD, backups, monitoring | DevOps Engineer | Backend Developer | Project Lead |
 | Android signing pipeline and release key custody | DevOps Engineer | Project Lead | Security Engineer |
 | Test plan, security checklist, release approval | QA Engineer | Software Tester, Security Engineer | Project Lead |
-| Rule test dataset | AI/ML Engineer | Data Analyst | Data Analyst |
+| Labelled dataset and splits | Data Analyst | AI/ML Engineer | AI/ML Engineer |
 | User guide, technical documentation, traceability matrix | Business Analyst | All owners | Project Lead |
 
 Implementation decision: infrastructure ownership needs a confirmed holder and capacity (OD-13).
@@ -59,7 +60,7 @@ Implementation decision: infrastructure ownership needs a confirmed holder and c
 | Design to build | UI/UX Designer | Android Developer | Wireframes and design tokens per screen | The screens are reviewed |
 | API contract | Backend Developer | Android Developer | [API specification](../03-technical-specs/api-specification.md) and fixture responses | Fixtures exist for every endpoint |
 | Schema | System Architect | Backend Developer | [Database schema](../03-technical-specs/database-schema.md) and migrations | Migrations run on staging |
-| Rule specification | AI/ML Engineer, Data Analyst | Backend Developer | Rule table with bands and test cases | Test cases are agreed |
+| Label definitions | Data Analyst, AI/ML Engineer | Backend Developer | Label definitions with sources | Guideline reviewed before labelling |
 | Threshold values | Data Analyst | Backend Developer | Defaults and ranges in configuration | Values signed off |
 | Provider integration | Backend Developer | Android Developer | Working weather endpoints on staging | Snapshots appear on staging |
 | Push client and server | Android Developer, Backend Developer | QA Engineer | Registration and send working on staging devices | Push test cases pass |
@@ -73,9 +74,9 @@ The API contract is owned by the Backend Developer role. The Android Developer r
 
 | Item | Decision |
 |---|---|
-| Repository layout | One repository with `android/`, `backend/` and `docs/`. CI path filters keep the two toolchains independent (OD-25) |
+| Repository layout | One GitHub repository containing `backend/`, `android/` (not yet added), `docs/` and `.github/workflows/`. CI workflows are path-filtered per application (OD-25) |
 | Branching | Feature branches, pull requests with review and passing checks, merge to the main branch |
-| Deployment trigger | A merge deploys the backend to staging. A tagged release deploys to production on approval. Android release candidates are built from tags |
+| Deployment trigger | Planned: a merge deploys the backend to staging and a tagged release goes to production on approval. Current CI only checks and deploys nothing. Tag naming for the two applications is open |
 | Code review | Every pull request has at least one reviewer who is not the author. Security-sensitive changes (authentication, token handling, permissions, push) also need the Security Engineer |
 
 ## Definition of done
