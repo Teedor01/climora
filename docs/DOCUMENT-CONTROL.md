@@ -3,11 +3,11 @@
 | Item | Value |
 |---|---|
 | Title | Climora System Architecture Document |
-| Version | 1.0 |
+| Version | 1.1 |
 | Status | **Approved architectural baseline** |
 | Approved by | Climora project team |
-| Approval date | Not recorded. To be entered by the Project Lead |
-| Revision date | 24 December 2026 |
+| Approval date | 24 December 2026 (version 1.0), 25 December 2026 (version 1.1) |
+| Revision date | 25 December 2026 |
 | Document owner | System Architect |
 
 ## Version history
@@ -15,6 +15,7 @@
 | Version | Summary |
 |---|---|
 | 1.0 | Approved architectural baseline |
+| 1.1 | PHP 8.4.1 minimum (ADR-14), single repository layout (OD-25), test database wording |
 
 ## Change control
 

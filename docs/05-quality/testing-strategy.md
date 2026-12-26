@@ -1,6 +1,6 @@
 # Testing strategy
 
-The design puts the rules in pure backend classes, so most behaviour can be tested quickly without a network or a phone. Backend tests run against MySQL in CI, because uniqueness, locking and cascade behaviour must match production. Android behaviour that depends on the operating system (permissions, notification channels, push) is tested on real devices.
+The design puts the rules in pure backend classes, so most behaviour can be tested quickly without a network or a phone. Backend tests run against MySQL in CI, because uniqueness, locking and cascade behaviour must match production. The same suite also runs on SQLite in-memory, which is the local default. Android behaviour that depends on the operating system (permissions, notification channels, push) is tested on real devices.
 
 ## 1. Test layers
 
