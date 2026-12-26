@@ -16,10 +16,11 @@ sequenceDiagram
     participant D as Android app
     S->>W: refresh cell
     W->>A: snapshot stored (event)
-    Note over A: Detect: derive cell metrics once
-    A->>P: compare metric with each user rule
-    Note over P: Create: open episode, apply cooldown and hysteresis
-    P->>N: episode opened
+    Note over A: Detect: current and forecast metrics
+    A->>P: compare with each user rule
+    Note over P: upcoming or active, material change, cooldown
+    P->>N: alert with phase
+    Note over N: AlertComposer writes time-appropriate guidance
     Note over N: inbox item written first
     N->>P: push eligible?
     P-->>N: yes, no or held
