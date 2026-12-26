@@ -6,7 +6,7 @@ The backend needs a host that can run PHP, MySQL, a cron entry and a persistent 
 
 | Finding | Source and consequence |
 |---|---|
-| Laravel 13 needs PHP 8.3 or higher and the Ctype, cURL, DOM, Fileinfo, Filter, Hash, Mbstring, OpenSSL, PCRE, PDO, Session, Tokenizer and XML extensions | Laravel 13 deployment documentation. The server image must include them |
+| Climora needs PHP 8.4.1 or higher (ADR-14). Laravel 13 itself needs the Ctype, cURL, DOM, Fileinfo, Filter, Hash, Mbstring, OpenSSL, PCRE, PDO, Session, Tokenizer and XML extensions | Laravel 13 deployment documentation. The server image must include them |
 | The web server sends every request to `public/index.php`, and only `public/` is exposed. `storage` and `bootstrap/cache` must be writable | Same source. The Nginx configuration follows it |
 | Deployments run `php artisan optimize` to cache configuration, routes, views and events. `config:cache` is safe only if `env()` is called only inside configuration files | Same source |
 | Long-running services such as queue workers must be restarted after a deploy | Same source. Each deployment runs `queue:restart` |
