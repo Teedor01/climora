@@ -1,0 +1,114 @@
+name: Android CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-ci.yml'
+      - '.gitattributes'
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-ci.yml'
+      - '.gitattributes'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  detect:
+    name: Detect Android project
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      present: ${{ steps.check.outputs.present }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Look for android/
+        id: check
+        run: |
+          if [ -d android ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Android not verified::There is no android/ directory yet, so no Android tests, lint or build ran."
+            echo "### Android checks did not run" >> "$GITHUB_STEP_SUMMARY"
+            echo "There is no \`android/\` directory. This run verified nothing about the Android app." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  build:
+    name: Unit tests, lint and debug APK
+    needs: detect
+    # Shown as "Skipped" (not passed) until android/ exists.
+    if: needs.detect.outputs.present == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: android
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # An incomplete project must fail, not be skipped.
+      - name: Check Gradle wrapper files
+        run: |
+          missing=0
+          for file in gradlew gradle/wrapper/gradle-wrapper.jar gradle/wrapper/gradle-wrapper.properties; do
+            if [ ! -f "$file" ]; then
+              echo "::error title=Gradle wrapper incomplete::android/$file is missing. Commit the full Gradle wrapper."
+              missing=1
+            fi
+          done
+          exit $missing
+
+      # JDK 17 is the minimum for current Android Gradle Plugin releases.
+      # Confirm it against the project's AGP and Gradle versions.
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+          cache-dependency-path: |
+            android/**/*.gradle*
+            android/**/gradle-wrapper.properties
+            android/gradle/libs.versions.toml
+
+      # Files committed from Windows often lose the executable bit.
+      - name: Make Gradle wrapper executable
+        id: wrapper
+        run: chmod +x gradlew
+
+      - name: Run unit tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+
+      - name: Run Android lint
+        if: ${{ !cancelled() && steps.wrapper.outcome == 'success' }}
+        run: ./gradlew lintDebug --stacktrace
+
+      - name: Build debug APK
+        if: ${{ !cancelled() && steps.wrapper.outcome == 'success' }}
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Upload test and lint reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-reports
+          path: android/**/build/reports/
+          if-no-files-found: ignore
+          retention-days: 7
