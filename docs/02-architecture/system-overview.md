@@ -2,11 +2,11 @@
 
 ## Purpose
 
-Climora is an Android app and a backend that turn weather and air-quality data into a dashboard, a daily briefing and background alerts. The backend refreshes data, evaluates deterministic rules and sends push notifications. The app displays results, asks for permissions and shows notifications. See [Product overview](../01-product/product-overview.md).
+Climora is an Android app and a backend that turn weather and air-quality data into a dashboard, a daily briefing and background alerts. The backend refreshes data, generates recommendations with a trained model ([ADR-14](architecture-decisions.md#adr-14-trained-machine-learning-model-for-recommendations)), evaluates current and forecast conditions for alerts and sends push notifications. The app displays results, asks for permissions and shows notifications. See [Product overview](../01-product/product-overview.md).
 
 ## Architecture in one paragraph
 
-A native Android app talks over HTTPS to one Laravel API, which is a modular monolith deployed as a single application with a scheduler and a queue worker, backed by one MySQL database. Weather is fetched by background jobs for each rounded location cell, never when a user opens the app. Alerts are evaluated in the background against shared snapshots and pass through a state machine (cooldown, hysteresis, quiet hours) before anything is pushed through Firebase Cloud Messaging. Recommendations are deterministic rules. The notification inbox in the database is the complete record, so a push that is delayed or lost never removes history.
+A native Android app talks over HTTPS to one Laravel API, which is a modular monolith deployed as a single application with a scheduler and a queue worker, backed by one MySQL database. Weather is fetched by background jobs for each rounded location cell, never when a user opens the app. Alerts are evaluated in the background against shared snapshots and pass through a state machine (cooldown, hysteresis, quiet hours) before anything is pushed through Firebase Cloud Messaging. Recommendations are predictions of a trained model, presented with templates; a language model is optional. Alerts give preventive and responsive guidance from reviewed templates. The notification inbox in the database is the complete record, so a push that is delayed or lost never removes history.
 
 See [Diagram 01](../diagrams/01-system-context.md) and [Diagram 02](../diagrams/02-logical-layers.md).
 
@@ -21,9 +21,9 @@ Technical statements carry one of the tags defined in the [root README](../READM
 | P1 | Simplest architecture that satisfies the requirements | One backend deployable, one database, no extra services in the MVP |
 | P2 | Shared work is done once | One weather fetch per location cell, evaluated for all users in that cell |
 | P3 | Detect, create, decide, send and record are separate steps | Each is independently testable and retryable |
-| P4 | Deterministic logic owns safety decisions | No machine learning or language model in alert or recommendation decisions |
+| P4 | A trained model generates recommendations; thresholds drive alerts | Safeguards are documented separately from the model. A language model never decides risk or overrides predictions |
 | P5 | Providers sit behind adapters | Open-Meteo and FCM can be replaced without touching business rules |
-| P6 | The app holds presentation logic only | Rules, thresholds and eligibility decisions live on the backend, so they can change without a new APK |
+| P6 | The app holds presentation logic only | Predictions, alert thresholds and eligibility decisions live on the backend, so they can change without a new APK |
 | P7 | Graceful degradation | Last-known data with its age, a stale state, and the inbox when push fails |
 | P8 | Privacy by default | Coarse stored location, explicit permissions, deletion path |
 | P9 | The client is untrusted | The backend authenticates, validates and authorises every request. No secret is shipped in the APK |
@@ -42,6 +42,9 @@ Technical statements carry one of the tags defined in the [root README](../READM
 | D7 | Business logic sits in services shared by every client of the API | One rule set | DECISION |
 | D8 | One access token and at most one push registration per app installation | Signing out cleanly removes both | DECISION |
 | D9 | The app caches the last successful responses in app-private storage | Offline viewing of last-known data. Cleared with the token | DECISION |
+| D10 | Recommendations come from a trained multi-label model (ADR-14) | Several recommendations can apply to one scenario | DECISION. Serving is open (OD-29) |
+| D11 | Smart Alerts are proactive and actionable, separate from the model (ADR-15) | Users need time to prepare | DECISION |
+| D12 | Model outputs never leave the backend (ADR-16) | They are not user information | DECISION |
 
 ## Glossary
 
@@ -69,6 +72,9 @@ Technical statements carry one of the tags defined in the [root README](../READM
 | Inbox | The stored list of notifications, independent of push delivery |
 | Install | One installation of the app on one phone. It has one access token |
 | Keystore | The Android Keystore system that holds cryptographic keys |
+| Label | One kind of recommendation the model can predict |
+| LLM | Large language model. Optional presentation layer only |
+| Model version | Identifier of the trained model that produced a briefing |
 | Modular monolith | One deployable application split into modules with dependency rules |
 | NDPA, NDPC | Nigeria Data Protection Act 2023, and the Nigeria Data Protection Commission |
 | Policy | A Laravel class that decides whether a user may act on a record |

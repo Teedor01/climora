@@ -15,7 +15,7 @@ flowchart TB
     end
     subgraph appt["Application tier: Laravel backend"]
         http["API routes, middleware, controllers"]
-        svc["Domain services and rule engines"]
+        svc["Domain services, model inference and alert evaluation"]
         adp["Integration adapters"]
         bg["Scheduler and queue workers"]
     end

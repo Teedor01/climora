@@ -47,16 +47,13 @@ Location-based daily weather information and practical recommendations, delivere
 
 ### 2. Climora Smart Alerts
 
-Timely notifications based on changing environmental conditions.
+Proactive notifications that help users prepare for the day and respond as conditions change.
 
-- Adaptive hydration reminders.
-- Heat-risk notifications.
-- Cooling and shade recommendations.
-- Weather-change alerts.
-- User-configurable notification thresholds, cooldown and quiet hours.
-- Condition-dependent recommendations.
+- Preparation advice from the forecast.
+- Advice during the day as heat, UV, humidity, rain or wind arrives.
+- User-configurable thresholds, cooldown, severity and quiet hours.
 
-**Design coverage.** The alert engine defines threshold alerts for heat, UV, heavy rain and strong wind. Hydration and shade advice is defined in the Daily Briefing rules (HYD-01, HYD-02). A separate recurring hydration reminder is not yet specified and is listed as an implementation dependency.
+**Design coverage.** See [Smart Alerts](02-architecture/smart-alerts.md). Alerts are separate from the [recommendation model](02-architecture/recommendation-model.md) used by the Daily Briefing.
 
 ## Project objectives
 
@@ -84,7 +81,7 @@ Climora is intended for individuals and organisations that require practical wea
 - Adaptive notification system.
 - Weather-based clothing and hydration recommendations.
 
-The system uses deterministic, rule-based recommendations. Advanced machine learning, additional communication channels and broader institutional capabilities may be considered in future development.
+Recommendations will be generated primarily by a trained machine learning model ([Recommendation model](02-architecture/recommendation-model.md), ADR-14). Alerts use thresholds and forecast conditions. Additional communication channels and broader institutional capabilities may be considered in future development.
 
 ## Technologies
 
@@ -99,7 +96,7 @@ The system uses deterministic, rule-based recommendations. Advanced machine lear
 
 ## System architecture
 
-The Android application calls a Laravel API over HTTPS. Scheduled and queued jobs retrieve weather data for each location cell, derive conditions, evaluate rules and send notifications. The application never calls the weather provider directly.
+The Android application calls a Laravel API over HTTPS. Scheduled and queued jobs retrieve weather data for each location cell, derive conditions, generate recommendations, evaluate current and forecast alert conditions and send notifications. The application never calls the weather provider directly.
 
 ```mermaid
 flowchart LR
@@ -115,7 +112,7 @@ See the [System overview](02-architecture/system-overview.md).
 
 ## Repository structure
 
-This documentation set is organised as follows. Source code and documentation share one repository: `android/` (not yet added), `backend/` and `docs/`.
+The project uses one GitHub repository: `backend/`, `android/` (not yet added), `docs/` and `.github/workflows/`. This documentation set is organised as follows.
 
 | Path | Purpose |
 |---|---|
@@ -131,7 +128,7 @@ This documentation set is organised as follows. Source code and documentation sh
 
 ## Getting started
 
-The backend skeleton is in `backend/`; see [Local setup](../backend/LOCAL_SETUP.md). The Android project has not been added yet. See [Phase 1](06-delivery/implementation-phases.md).
+The application source code has not yet been implemented. Installation and run commands are added with the project skeletons in [Phase 1](06-delivery/implementation-phases.md).
 
 ## Environment configuration
 
@@ -157,4 +154,4 @@ The architecture is **approved**. Climora is in development planning as part of 
 
 ## References
 
-Research and guidance on extreme heat, weather information and environmental safety: World Health Organization (WHO), Nigerian Meteorological Agency (NiMet), World Meteorological Organization (WMO), relevant Nigerian public-health and environmental agencies, and official weather API documentation. These bodies are sources for review; this documentation does not claim their endorsement of Climora's thresholds. Technical references are listed in [External services](03-technical-specs/external-services.md).
+Research and guidance on extreme heat, weather information and environmental safety: World Health Organization (WHO), Nigerian Meteorological Agency (NiMet), World Meteorological Organization (WMO), relevant Nigerian public-health and environmental agencies, and official weather API documentation. These bodies are sources for review; this documentation does not claim their endorsement of Climora's recommendations or thresholds. Technical references are listed in [External services](03-technical-specs/external-services.md).

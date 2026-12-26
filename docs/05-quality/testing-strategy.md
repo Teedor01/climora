@@ -1,6 +1,6 @@
 # Testing strategy
 
-The design puts the rules in pure backend classes, so most behaviour can be tested quickly without a network or a phone. Backend tests run against MySQL in CI, because uniqueness, locking and cascade behaviour must match production. The same suite also runs on SQLite in-memory, which is the local default. Android behaviour that depends on the operating system (permissions, notification channels, push) is tested on real devices.
+The design puts decision logic behind backend classes and a model interface, so most behaviour can be tested quickly without a network or a phone. Backend tests run against MySQL in CI, because uniqueness, locking and cascade behaviour must match production. Android behaviour that depends on the operating system (permissions, notification channels, push) is tested on real devices.
 
 ## 1. Test layers
 
@@ -8,7 +8,8 @@ The design puts the rules in pure backend classes, so most behaviour can be test
 
 | Layer | Tool | Covers | Runs |
 |---|---|---|---|
-| Unit | PHPUnit | `ConditionDeriver`, recommendation rules, `AlertEvaluator`, `AlertStateMachine`, `NotificationPolicy`, cell calculation, unit conversion, validation bounds | Every commit |
+| Unit | PHPUnit | `ConditionDeriver`, feature preparation, label selection, `AlertEvaluator`, `AlertStateMachine`, `NotificationPolicy`, cell calculation, unit conversion, validation bounds | Every commit |
+| Model evaluation | Held-out test set (tooling open) | Per-label precision, recall and F1, calibration, regional and seasonal results | Before each model release |
 | Feature (API) | Laravel HTTP tests with a MySQL service | Routes, controllers, Form Requests, middleware, policies, JSON structure and error format, token authentication, app-version gate | Every pull request |
 | Integration | Laravel HTTP fakes with recorded provider fixtures | Open-Meteo adapters, FCM sender, job-to-service wiring | Every pull request |
 | Provider contract check | One real Open-Meteo request, weekly | Detects a changed response format | Scheduled in CI (ASSUMPTION) |
@@ -70,11 +71,11 @@ After each backend deployment: `/health` returns 200, an API sign-in works, the 
 | Role | Testing responsibility |
 |---|---|
 | Android Developer, Backend Developer | Unit and feature tests for their own code in the same pull request. Fixing failures they cause |
-| System Architect | Reviews that tests exist for each rule in the architecture |
+| System Architect | Reviews that tests exist for each decision mechanism in the architecture |
 | QA Engineer | Owns the test plan, device matrix, release checklist and security checklist. Approves a release. A QA Engineer does not test components they own |
 | Software testers | Manual and exploratory tests, defect reports, retests |
 | UI/UX Designer | Usability, responsive and accessibility checks on real devices. Fix verification is by another tester, so a designer is not the only check on their own design |
-| Data Analyst, AI/ML Engineer | Supply and review the rule test cases |
+| Data Analyst, AI/ML Engineer | Supply test cases and the model evaluation report |
 | Project Lead | Confirms acceptance with the Business Analyst |
 
 ## 6. Critical test cases
@@ -85,11 +86,11 @@ After each backend deployment: `/health` returns 200, an API sign-in works, the 
 | TC-02 | Weather processing | Temperature outside range, or missing | Snapshot rejected. Previous snapshot still served |
 | TC-03 | Weather processing | Humidity outside range | Field stored as null. Warning logged |
 | TC-04 | Weather processing | Same observation fetched twice | One row. Job reports success |
-| TC-05 | Recommendations | Each band edge: 29.9, 30, 34.9, 35 and 40 degrees apparent temperature | Correct heat band and rule set |
-| TC-06 | Recommendations | UV missing | UV rules skipped, briefing partial, notice added |
+| TC-05 | Recommendations | Fixed synthetic scenarios, including several labels at once (behaviour test, not an accuracy measure) | Features prepared correctly; selected labels rendered; model version stored |
+| TC-06 | Recommendations | UV missing | No invented value; behaviour follows OD-30; briefing partial |
 | TC-07 | Recommendations | No snapshot, or expired snapshot | No briefing stored. Empty state shown |
 | TC-08 | Recommendations | No fabricated values | No item mentions a measurement absent from the snapshot |
-| TC-09 | Alert thresholds | Metric just below and exactly at the threshold | No alert, then alert |
+| TC-09 | Alert thresholds | Metric just below and exactly at a warning threshold | No warning, then warning. A preventive `info` message may already apply |
 | TC-10 | Alert thresholds | User threshold outside the allowed range | 422 and no change |
 | TC-11 | Deduplication | Same snapshot evaluated twice | One inbox item |
 | TC-12 | Deduplication | Two workers evaluate the same cell at once | One inbox item |
@@ -119,14 +120,26 @@ After each backend deployment: `/health` returns 200, an API sign-in works, the 
 | TC-36 | Location permission | Grant approximate location only | Location saved at the stored precision. No other location permission is requested |
 | TC-37 | Token expiry | Expired or revoked token | 401. Token and cache cleared. Sign-in shown |
 | TC-38 | Push in power-saving state | Send a critical alert to a dozing phone | The notification appears promptly on a real device (manual) |
+| TC-39 | Recommendations | Model fails or returns incomplete output | `503 briefing_unavailable`, failed record, no rule-generated advice |
+| TC-40 | Recommendations | Language layer off or failing | Briefing complete from templates |
+| TC-41 | Recommendations and alerts | Alert active while no related label is selected | Both shown; no text claims conditions are safe |
+| TC-42 | Recommendations | Valid prediction with no label | Notice states this is not an all-clear |
+| TC-43 | API | Missing past briefing versus recorded failure | 404 and 503 respectively |
+| TC-44 | Confidentiality | Inspect every response, the export and push payloads | No score, probability, confidence or model version |
+| TC-45 | Alerts | Morning forecast of afternoon heat or rain | One `prepare` message with hedged wording |
+| TC-46 | Alerts | Condition arrives | One `act` message suited to the time |
+| TC-47 | Alerts | Unchanged forecast over several snapshots | No repeat |
+| TC-48 | Alerts | Forecast changes materially, or condition withdrawn | Earlier item superseded; no all-clear |
+| TC-49 | Alerts | Held in quiet hours, then expired or time of day changed | Not sent, or re-composed |
+| TC-50 | Alerts | Stale data | Nothing new; app shows alerting paused |
 
 ## 7. Acceptance criteria by module
 
 | Module | Accepted when |
 |---|---|
 | Home Dashboard | HD-01 to HD-08 pass. It renders from stored data with no provider call. Freshness and every empty and error state display correctly. Works offline from cache |
-| Daily Briefing | DB-01 to DB-04 pass. Each rule has passing tests. A partial or empty briefing behaves as specified |
-| Smart Alerts | SA-01 to SA-07 pass. TC-09 to TC-22, TC-33, TC-34 and TC-38 pass. A 24 hour simulation shows no duplicate notification and no alert inside a cooldown |
+| Daily Briefing | DB-01 to DB-04, DB-06, DB-07 and TC-39 to TC-44 pass. The model evaluation report is approved against agreed criteria |
+| Smart Alerts | SA-01 to SA-11 pass. TC-09 to TC-22, TC-33, TC-34, TC-38 and TC-45 to TC-50 pass. Advice templates are reviewed. A 24 hour simulation shows no duplicates or cooldown violations |
 | My Environment | ME-01 and ME-02 pass. Air quality is labelled as modelled and never triggers an alert |
 | Settings | ST-01 to ST-06 pass. Export and deletion work and remove data as specified |
 | Android app | AP-01 to AP-04 pass on the device matrix. Permission flows behave as in [Notification system](../03-technical-specs/notification-system.md#9-behaviour-in-each-situation) |

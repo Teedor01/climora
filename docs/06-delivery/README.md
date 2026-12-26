@@ -8,3 +8,4 @@ How the work is planned, organised and released.
 | [Development workflow](development-workflow.md) | Roles, component ownership by role, handoffs, branching, review, change control |
 | [Milestones](milestones.md) | Milestones and their exit criteria. Dates are not yet defined |
 | [Release process](release-process.md) | Signing, versioning, distribution, updates, release checklist |
+| [Data analysis and ML responsibilities](data-and-ml-responsibilities.md) | Team work and deliverables for the recommendation model |

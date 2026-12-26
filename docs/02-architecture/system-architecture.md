@@ -6,7 +6,7 @@
 |---|---|---|---|
 | Client | Displays data, collects input, asks for permissions, registers for push, builds notifications, caches last responses | Android app | The API over HTTPS |
 | Application | Routing, middleware, authentication, validation, authorisation, response shaping | Laravel API layer and console commands | Business logic |
-| Business logic | All rules: derived conditions, recommendations, alert evaluation and state, notification eligibility | Module services in the Laravel app | Models and integration adapters |
+| Business logic | Derived conditions, recommendation prediction, alert evaluation and state, notification eligibility | Module services in the Laravel app (model serving open, OD-29) | Models and integration adapters |
 | Integration | Wraps each external system behind a small interface and returns plain data objects | Weather, air-quality and FCM adapters | Open-Meteo, FCM |
 | Data | Accounts, locations, snapshots, briefings, alert state, notifications, push registrations, cache and queue tables | MySQL through Eloquent and migrations | The application tier only |
 | Background processing | Runs scheduled tasks and queued jobs outside the request cycle | Scheduler (one cron entry) and Supervisor-managed queue workers, same codebase | Business logic and the data tier |
@@ -22,8 +22,8 @@ The five user-facing modules are built from these internal modules.
 | Identity | Accounts, access tokens, email verification, password reset | none |
 | Location | Saved location, cell calculation, timezone | Identity |
 | Weather | Provider adapters, snapshots, freshness, derived conditions | Location |
-| Briefing | Recommendation rules, daily briefings | Weather, Location, Identity |
-| Alerts | Alert rules, alert state, evaluation | Weather, Location, Notifications |
+| Briefing | Recommendation model inference, daily briefings | Weather, Location, Identity |
+| Alerts | Alert rules, alert state, current and forecast evaluation, alert guidance | Weather, Location, Notifications |
 | Notifications | Inbox, push registrations, delivery records, FCM sender | Identity |
 | Environment | My Environment data | Weather, Location |
 | Dashboard | Composes read-only views | Weather, Briefing, Alerts, Location |
@@ -67,9 +67,9 @@ Every component has one responsibility and a defined failure behaviour.
 | B04 | AirQualityProvider adapter | Separate call and model, labelled as a modelled estimate | Air quality is hidden. It never blocks weather |
 | B05 | WeatherService | Refresh cells, store snapshots, serve the latest snapshot with its age | Serves stale data with its age |
 | B06 | ConditionDeriver | Turn raw values into derived conditions. Pure function | Invalid inputs produce no condition |
-| B07 | BriefingBuilder | Apply rules to conditions and preferences, rank, store the briefing | Missing inputs omit the affected rule |
-| B08 | AlertEvaluator | Compare derived conditions with each user's thresholds. Pure logic | Invalid inputs produce no alert |
-| B09 | AlertStateMachine | Track each episode: open, cooldown, hysteresis, clear | Transitions are transactional and idempotent |
+| B07 | BriefingBuilder | Prepare features, obtain model predictions, render and store the briefing ([Recommendation model](recommendation-model.md)) | Model failure or missing inputs are reported, never filled with invented values |
+| B08 | AlertEvaluator | Compare current and forecast values with each user's rules. Pure logic | Invalid inputs produce no alert |
+| B09 | AlertStateMachine | Track upcoming and active episodes, changes, cooldown and hysteresis | Transitions are transactional and idempotent |
 | B10 | NotificationPolicy | Decide push eligibility from preferences, quiet hours, severity and registrations | Defaults to inbox only when preferences are missing |
 | B11 | NotificationService | Write inbox rows, dispatch delivery jobs, record results | The inbox row exists even when push fails |
 | B12 | FcmSender | Send one message through FCM and classify the error | Invalid registration is deactivated. Transient errors retry |
@@ -79,13 +79,15 @@ Every component has one responsibility and a defined failure behaviour.
 | B16 | Queue jobs | Weather refresh, alert evaluation, push delivery, briefing generation, account mail, deletion | Retries with backoff. Failed jobs are stored |
 | B17 | Health endpoint | Report database, scheduler, queue and weather freshness | Returns an error status for the uptime monitor |
 | B18 | AppVersionGate | Reject unsupported app versions and serve `GET /app-config` | Unknown version header is treated as supported |
+| B19 | RecommendationModel | Return per-label scores for a feature vector. Serving is open (OD-29) | Raises an error that BriefingBuilder handles (OD-30) |
+| B20 | AlertComposer | Build time-appropriate guidance from reviewed templates | A missing template is an error, never an empty or invented message |
 
 ### Modules mapped to components
 
 | Module | Android | Backend |
 |---|---|---|
 | Home Dashboard | A01 to A06 | B02, B05, B06, B07 (read), B08 and B09 (read) |
-| Daily Briefing | A01 to A06 | B05, B06, B07 |
-| Smart Alerts | A01 to A04, A07 to A09 | B08 to B12, B15, B16 |
+| Daily Briefing | A01 to A06 | B05, B06, B07, B19 |
+| Smart Alerts | A01 to A04, A07 to A09 | B08 to B12, B15, B16, B20 |
 | My Environment | A01 to A06 | B04, B05 |
 | Settings | A01 to A05, A09, A10 | B01, B02, B11, B13, B14 |

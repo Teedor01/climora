@@ -1,6 +1,6 @@
 # Backend architecture
 
-The backend is a Laravel 13 application that exposes a JSON API, runs a scheduler and queue workers, and uses MySQL. Controllers stay thin, services hold every rule, models describe data, and adapters hide the outside world. Diagrams: [backend components](../diagrams/04-backend-components.md), [briefing generation](../diagrams/07-briefing-generation-flow.md), [alert processing](../diagrams/08-alert-processing-sequence.md).
+The backend is a Laravel 13 application that exposes a JSON API, runs a scheduler and queue workers, and uses MySQL. Controllers stay thin, services hold the business logic, models describe data, and adapters hide the outside world. Diagrams: [backend components](../diagrams/04-backend-components.md), [briefing generation](../diagrams/07-briefing-generation-flow.md), [alert processing](../diagrams/08-alert-processing-sequence.md).
 
 Directory names follow the Laravel skeleton conventions and are **UNVERIFIED** for Laravel 13 until the project is generated.
 
@@ -15,9 +15,9 @@ app/
                      Providers (WeatherProvider, AirQualityProvider, OpenMeteoClient),
                      Data (plain value objects), Jobs, Events
     Briefing/        Models (DailyBriefing), Services (BriefingBuilder),
-                     Rules (one class per recommendation rule), Jobs, Http
+                     Inference (feature preparation, model interface), Jobs, Http
     Alerts/          Models (AlertRule, AlertState), Services (AlertEvaluator,
-                     AlertStateMachine), Listeners, Jobs, Http, Policies
+                     AlertStateMachine, AlertComposer), Listeners, Jobs, Http, Policies
     Notifications/   Models (Notification, PushRegistration), Services (NotificationService,
                      NotificationPolicy), Push (PushSender interface, FcmSender),
                      Jobs, Http, Policies
@@ -67,7 +67,7 @@ Every write endpoint has a Form Request. Every user-owned model has a policy: Lo
 
 ## 5. External integrations
 
-`WeatherProvider`, `AirQualityProvider` and `PushSender` are the only interfaces created for replacement. Each adapter makes exactly one attempt per call, validates the response and returns a plain object. Retries belong to the queued job. See [Integrations](integrations.md).
+`WeatherProvider`, `AirQualityProvider`, `PushSender` and `RecommendationModel` are the only interfaces created for replacement. `RecommendationModel` takes a feature vector and returns per-label scores, so the serving choice (OD-29) stays behind it. Each adapter makes exactly one attempt per call, validates the response and returns a plain object. Retries belong to the queued job. See [Integrations](integrations.md).
 
 ## 6. Events
 
@@ -92,6 +92,7 @@ Handling is configured centrally in `bootstrap/app.php`. API routes return the J
 | `InvalidProviderPayload` | Weather adapters | Snapshot not stored, warning logged, no retry of the same payload |
 | `RegistrationInvalid` | FcmSender | Push registration deactivated, inbox item stays |
 | `LocationInvalid` | LocationService | Request rejected with a validation error |
+| `ModelUnavailable` | RecommendationModel | OD-30 behaviour. Error logged, job retries |
 
 Logging uses daily files with an `integrations` channel for provider and FCM calls and a `security` channel for sign-in failures, password changes, deletion requests and registration changes. Entries carry a request or job identifier. Tokens, passwords, push registration identifiers and precise coordinates are never logged. Retention is 14 days (ASSUMPTION).
 
@@ -107,7 +108,7 @@ No repository layer, command bus, per-service interface, DTO for every array, or
 
 ## Recommendation engine (Daily Briefing)
 
-The briefing is produced by deterministic rules. No machine learning is involved and no language model touches a measurement or a safety decision.
+Recommendations are generated primarily by a trained multi-label model ([ADR-14](architecture-decisions.md#adr-14-trained-machine-learning-model-for-recommendations), [Recommendation model](recommendation-model.md)). No model exists yet, and the serving method is open (OD-29).
 
 ### Inputs and schedule
 
@@ -115,14 +116,14 @@ The briefing is produced by deterministic rules. No machine learning is involved
 |---|---|
 | Weather inputs | Current values and the 48 hour forecast from the user's cell snapshot, restricted to the user's local day |
 | User inputs | Units, air-quality switch and the location timezone |
-| Air quality | Informational input only, used only when the user enabled it and the data is not expired |
-| Scheduled generation | A task every 30 minutes finds verified users whose local time is past 05:30 and who have no briefing for their local date, then queues one `GenerateBriefing` job per user in chunks (ASSUMPTION) |
-| On-demand generation | If the app requests today's briefing and it is missing while a usable snapshot exists, the builder runs inside the request. This is computation on stored data with no external call |
+| Air quality | Shown as a notice without advice, only when enabled and not expired. Not a model input unless OD-35 decides so |
+| Scheduled generation | A task every 30 minutes finds verified users whose local time is past 05:30 and who have no briefing, or only a failed one, for their local date, then queues one `GenerateBriefing` job per user in chunks (ASSUMPTION) |
+| On-demand generation | If the app requests today's briefing and it is missing while a usable snapshot exists, the builder runs inside the request. No weather provider call is made. Whether inference can run inside the request depends on model serving (OD-29) |
 | Regeneration | On `UserLocationChanged`. Otherwise once per local day. Intraday updates are FUTURE |
 
 ### Derived conditions
 
-Band edges are held in `config/climora.php`. They are ASSUMPTIONS for the Data Analyst and AI/ML Engineer roles to review against authoritative sources before release. They are not medical guidance.
+Bands describe conditions for display and summaries. **They do not select recommendations.** Band edges are held in `config/climora.php` and are ASSUMPTIONS for review against authoritative sources (OD-10). They are not medical guidance.
 
 | Condition | Computed from | Bands |
 |---|---|---|
@@ -133,108 +134,95 @@ Band edges are held in `config/climora.php`. They are ASSUMPTIONS for the Data A
 | Wind | Highest gust | Calm below 30 km/h, breezy 30 to 49, strong 50 to 69, very strong 70 and above |
 | Air quality (informational) | Current AQI value | US AQI categories (display scale is OD-09) |
 
-### Rules
+### Prediction and selection
 
-Priority 1 is high, 2 normal, 3 information.
-
-| Rule | Category | Fires when | Priority |
-|---|---|---|---|
-| SUM-01 | Summary | Always, if a usable snapshot exists | 2 |
-| CLO-01 | Clothing | Heat is warm or hotter. Suggest light, breathable clothing | 2 |
-| CLO-02 | Clothing | Cool condition is true. Suggest a light jacket for cooler hours | 2 |
-| CLO-03 | Clothing | Rain risk moderate or high. Suggest rain protection | 2 |
-| HYD-01 | Hydration | Heat is warm. Suggest drinking water regularly | 3 |
-| HYD-02 | Hydration | Heat is hot or extreme. Suggest extra water and shade breaks | 1 |
-| ACT-01 | Outdoor activity | A window of at least 2 consecutive hours between 06:00 and 20:00 local time with apparent temperature below 32 degrees Celsius, rain probability below 40 percent, UV index 5 or below and gusts below 40 km/h. Suggest that window, or state that none is expected | 2 |
-| ACT-02 | Outdoor activity | UV is very high or extreme, or heat is hot or extreme, between 11:00 and 16:00. Suggest avoiding strenuous activity in those hours | 1 |
-| PRE-01 | Precaution | UV is high or above. Suggest sun protection. Priority 1 from very high | 2 or 1 |
-| PRE-02 | Precaution | Heavy rain total reached. Suggest planning travel with care | 1 |
-| PRE-03 | Precaution | Wind is strong or above. Suggest securing loose items and care outdoors | 2 |
-| PRE-04 | Precaution | Air quality enabled and AQI category above moderate. Worded as an estimate with its grid size | 2 |
-| LIM-01 | Notice | A rule was skipped for missing input, or the snapshot is stale. States what the briefing is based on | 3 |
-
-Items are ordered by priority, then by category: Summary, Precaution, Outdoor activity, Hydration, Clothing, Notice. When two rules cover the same ground the higher-priority one wins (HYD-02 replaces HYD-01). The home screen preview shows the first three items.
+`BriefingBuilder` prepares features from the snapshot, requests label scores through the `RecommendationModel` interface, selects labels using per-label score thresholds, and renders approved templates. Display order comes from each label's defined priority. Summary and data-limitation notices are added by the application, not predicted.
 
 ### Missing and invalid data
 
 | Situation | Behaviour |
 |---|---|
-| No snapshot, or snapshot expired | No briefing is generated. The app shows an empty state with the last update time |
-| Snapshot stale | A briefing is generated and LIM-01 states the data age |
-| Optional field null (missing, or nulled by validation) | Dependent rules are skipped. Status is `partial` and LIM-01 is added |
-| Forecast missing | ACT-01 and ACT-02 are skipped |
-| Air quality unavailable | PRE-04 is skipped without a notice |
-| A rule raises an error | The error is logged, the rule is skipped, status is `partial` |
+| No snapshot, or snapshot expired | No briefing is produced. The API returns `503 weather_unavailable` for today; a failed generation is recorded |
+| Snapshot stale | A briefing is generated and a limitation notice states the data age |
+| Optional field null (missing, or nulled by validation) | Never invented. Handling is OD-30. Status is `partial` and a limitation notice is added |
+| Model unavailable, prediction error or incomplete output | No recommendations are produced. A `failed` record is stored and the API returns `503 briefing_unavailable` |
+| No label selected | A notice says no specific recommendation was produced and that this does not mean conditions are safe |
+| Uncertain prediction | Handling is OD-28 |
 
-No value is ever estimated, interpolated or invented.
+No measurement shown to users is estimated, interpolated or invented.
 
 ### Storage
 
-One `daily_briefings` row per user per local date. `content` holds ordered items with rule id, category, priority, parameters and rendered text, so the app shows exactly what was generated. `weather_snapshot_id` records the source snapshot. Text comes from English templates with the user's units applied at generation time. Briefings are kept 30 days.
+One `daily_briefings` row per user per local date. `content` holds ordered user-facing items with type, label, category, priority, parameters and rendered text. `model_scores` and `model_version` are internal and never serialised to clients. `weather_snapshot_id` records the source snapshot. Text comes from English templates with the user's units applied at generation time. Briefings are kept 30 days.
 
 ### Optional language layer (FUTURE)
 
-A language model may later rephrase computed items. It is isolated from the decision logic: it receives only structured items (no names, email or coordinates), may not add, remove or reorder items, every number in its output must appear in the item's parameters or the output is discarded, template text is the fallback, it never touches alerts or measurements, and it runs as a separate queued job. Adopt only if template wording proves inadequate and a cost and privacy review passes.
+Not required for the MVP. It may rephrase or explain model predictions under the limits in [Recommendation model](recommendation-model.md#11-optional-language-layer). Template text is always generated and is the fallback.
 
 ### Role of AI/ML
 
-The MVP contains no trained model. The AI/ML Engineer role owns the rule specification and the rule test dataset, and the optional language layer if it is adopted. A learned model, for example personalised thresholds, is considered only if usage data later shows a gap that rules cannot close.
+The AI/ML Engineer owns features, training, evaluation and model versioning. Responsibilities and deliverables are in [Data analysis and ML responsibilities](../06-delivery/data-and-ml-responsibilities.md).
 
 ---
 
 ## Alert engine (Smart Alerts)
 
-Alerts are generated in the background whether or not the app is open. A new weather snapshot for a cell triggers one evaluation of that cell, and each user in the cell is checked against their own thresholds by in-memory comparison.
+Alerts are proactive, time-aware and actionable: see [Smart Alerts](smart-alerts.md) and [ADR-15](architecture-decisions.md#adr-15-proactive-and-actionable-smart-alerts). They are separate from the recommendation model. Each fresh snapshot for a cell triggers one evaluation of current and forecast values, checked against each user's rules.
 
 ### Five separate steps
 
 | Step | Question answered | Done by | Output |
 |---|---|---|---|
-| 1. Detect a condition | What is each alert metric for this cell right now? | `ConditionDeriver`, once per cell | Metric values shared by every user in the cell |
-| 2. Create an alert | Does a metric cross this user's rule, and is it a new episode? | `AlertStateMachine`, per user and rule | A state change and, for a new episode, an inbox notification |
+| 1. Detect a condition | What is each alert metric now and in the forecast for the rest of the local day? | `ConditionDeriver`, once per cell | Metric values and timings shared by users in the cell |
+| 2. Create an alert | Does a current or forecast value meet a rule, and is it new or materially changed? | `AlertStateMachine` decides; `AlertComposer` writes the guidance | A state change and an inbox notification |
 | 3. Decide whether to notify | May this user be pushed to now? | `NotificationPolicy` (see [Notification system](../03-technical-specs/notification-system.md#7-eligibility-policy)) | Push, hold or no push, with a reason |
 | 4. Send | Deliver one message to one installation | `SendPushNotification` job | An FCM request |
 | 5. Record | What happened to each attempt? | `NotificationService` | A `notification_deliveries` row per registration |
 
 ### Default rules and user bounds
 
-Each user receives these rules at registration, copied from `config/climora.php`. Values are ASSUMPTIONS for review by the Data Analyst and Business Analyst roles. The metric covers the current hour and the next 3 hours (ASSUMPTION).
+Each user receives these rules at registration, copied from `config/climora.php`. Values are ASSUMPTIONS for review by the Data Analyst and Business Analyst roles. Every condition also has an `info` rule for preventive advice, and `humidity` has no agreed values yet (OD-36).
 
 | Condition | Metric | Warning at | Critical at | Clears at or below | Adjustable range |
 |---|---|---|---|---|---|
 | `heat` | Highest apparent temperature, degrees Celsius | 35 | 40 | Threshold minus 2 | Warning 30 to 40, critical 36 to 46 |
 | `uv` | Highest UV index | 8 | 11 | Threshold minus 1 | Warning 6 to 10, critical 9 to 13 |
-| `heavy_rain` | Total precipitation over the window, millimetres | 10 | 30 | Half the threshold | Warning 5 to 30, critical 15 to 80 |
+| `rain` (warning and critical) | Total precipitation over 4 hours, millimetres | 10 | 30 | Half the threshold | Warning 5 to 30, critical 15 to 80 |
 | `strong_wind` | Highest gust, kilometres per hour | 50 | 70 | Threshold minus 10 | Warning 35 to 70, critical 55 to 100 |
 
-Users can enable or disable a rule, move its threshold within the range and change its cooldown (default 180 minutes, allowed 60 to 720). A critical threshold must stay above its warning threshold. Air quality has no alert rule in the MVP.
+Users can enable or disable a rule, move its threshold within the range and change its cooldown (default 180 minutes, allowed 60 to 720). A critical threshold must stay above its warning threshold. Air quality has no alert rule in the MVP. Preventive rain advice uses forecast precipitation probability and totals.
 
 ### State machine
 
-Each user and rule has one `alert_states` row with status `clear` or `active`.
+Each user and rule has one `alert_states` row with status `clear`, `upcoming` or `active`.
 
 | Current state | Event | Next state | Side effects |
 |---|---|---|---|
-| clear | Metric reaches the threshold, no cooldown running | active | Set `episode_started_at`, create the inbox notification with its dedupe key, set `last_notified_at` and `cooldown_until` |
-| clear | Metric reaches the threshold, cooldown still running | active | No notification. The episode is visible on the Alerts screen |
-| active | Metric stays above the clear value | active | Update `last_value` and `last_evaluated_at` only |
-| active | Metric falls to the clear value or below | clear | Clear `episode_started_at`. No notification |
-| active | Rule disabled, location changed, or account deleted | clear | Silent reset |
-| active | No evaluation for 12 hours | clear | Silent reset by `ExpireStaleAlerts` |
+| clear | Forecast meets the rule later today | upcoming | `prepare` notification |
+| clear or upcoming | Value meets the rule now or imminently | active | `act` notification unless cooldown is running |
+| upcoming | Material change in the forecast | upcoming | Superseding notification |
+| upcoming | No longer forecast | clear | Earlier item marked superseded |
+| active | Value stays above the clear value | active | Update only; supersede on material change |
+| active | Value falls to the clear value or below | clear | Episode ends. No all-clear message |
+| any | Rule disabled, location changed or account deleted | clear | Silent reset |
+| any | No evaluation for 12 hours | clear | Silent reset by `ExpireStaleAlerts` |
 
 Between the threshold and the clear value the state stays active. That gap is the hysteresis.
+
+Cooldown applies within one phase, so a `prepare` message does not block the later `act` message. Whether a superseding message may bypass cooldown is part of OD-36.
 
 Severity handling for one condition:
 
 1. Rules are evaluated from highest severity down. If the critical rule opens an episode, a warning episode opened in the same evaluation gets no notification.
 2. A critical episode is never held back by the warning rule's cooldown, because each rule has its own cooldown.
 3. A warning episode that opens while a critical episode for the same condition is active gets no notification.
+4. An `info` message is not sent while a warning or critical episode for the same condition is active.
 
 ### Deduplication and idempotency
 
 | Mechanism | Prevents |
 |---|---|
-| `dedupe_key` of rule id plus episode start, unique per user | Two inbox items for one episode, including after a retried job |
+| `dedupe_key` of rule id, local date, phase and revision (or episode start), unique per user | Two inbox items for the same message, including after a retried job |
 | One evaluation job per cell and snapshot with a unique job identifier | The same snapshot being evaluated twice at once |
 | Row lock on the alert state inside a transaction that also writes the notification | Two workers racing on the same state |
 | Cooldown | A new episode of the same rule notifying again too soon |
@@ -247,4 +235,4 @@ Weather is fetched once per cell. The cell's metrics are computed once per snaps
 
 ### Content and disclaimer
 
-Alert text comes from templates with parameters, in the user's units. Alerts are informational. The app states that Climora does not replace official warnings from the national meteorological agency.
+Alert text comes from reviewed templates chosen by condition, phase and time of day, in the user's units, with actionable guidance. Alerts are informational. The app states that Climora does not replace official warnings from the national meteorological agency.
