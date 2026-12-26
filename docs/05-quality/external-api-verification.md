@@ -183,7 +183,7 @@ The following weather information is specified for the integration:
 - Precipitation probability.
 - 48 hourly forecast entries.
 
-The backend must validate measurements before storing them.
+The backend must validate measurements before storing them. The current data-architecture specification identifies `observed_at` and `temperature_c` as required fields. Temperature must be within -60°C to 60°C; the observation timestamp must not be more than 15 minutes in the future or older than three hours. An invalid humidity value is stored as null and a warning is logged.
 
 A missing optional measurement may be stored as null. A missing or invalid required measurement must cause the affected snapshot to be rejected according to the project's validation rules.
 
@@ -201,7 +201,7 @@ The integration specification defines the following behaviour:
 | Missing optional fields        | Store null values and allow a partial briefing                                      |
 | All retry attempts exhausted   | Record the failed job and allow data to become stale or expired                     |
 
-The documented retry schedule is three attempts with backoff of 1, 5 and 15 minutes. This schedule is an implementation assumption and must be confirmed during testing.
+The integration specification does not define a single fixed retry count for every Open-Meteo failure. HTTP 429 responses use the provider's retry delay, or five minutes when no delay is supplied; HTTP 5xx responses use the configured backoff. Network and timeout failures retain the last valid snapshot and are retried. The configured backoff and the behaviour when attempts are exhausted must be confirmed in implementation tests.
 
 ### 6.6 Optional Air Quality Verification
 
@@ -288,30 +288,28 @@ Push delivery is best-effort. The notification inbox stored in the database rema
 | Registration storage   | Identifier stored using a hash                                 |
 | Notification record    | Database inbox remains authoritative                           |
 | Push delivery          | Best-effort                                                    |
-| Firebase environments  | Separate staging and production projects                       |
+| Firebase environments  | Separate development, staging and production projects          |
 | Server credentials     | Stored outside the web root                                    |
 | Android configuration  | Injected per build variant and kept out of public repositories |
 
 ### 7.3 Backend Verification Checklist
 
-| Test ID | Verification Activity                 | Expected Result                                                           | Status     |
-| ------- | ------------------------------------- | ------------------------------------------------------------------------- | ---------- |
-| FCM-01  | Verify Firebase project configuration | Separate staging and production projects are available                    | UNVERIFIED |
-| FCM-02  | Examine service account credentials   | Backend credentials are securely stored outside the web root              | UNVERIFIED |
-| FCM-03  | Verify service account authentication | Backend can authenticate with Firebase securely                           | UNVERIFIED |
-| FCM-04  | Verify FCM HTTP v1 communication      | Backend can submit a valid message request                                | UNVERIFIED |
-| FCM-05  | Verify notification payload structure | Required data message fields are included                                 | UNVERIFIED |
-| FCM-06  | Test successful message submission    | FCM accepts a valid message                                               | UNVERIFIED |
-| FCM-07  | Test invalid registration handling    | Invalid registrations are deactivated without retry                       | UNVERIFIED |
-| FCM-08  | Test temporary provider failures      | Transient failures follow the documented retry policy                     | UNVERIFIED |
-| FCM-09  | Verify delivery status recording      | Accepted, failed and invalid registration statuses are recorded correctly | UNVERIFIED |
-| FCM-10  | Verify message privacy                | Payload contains no coordinates, email addresses or place names           | UNVERIFIED |
+| Test ID | Verification Activity                 | Expected Result                                                                                    | Status     |
+| ------- | ------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------- |
+| FCM-01  | Verify Firebase project configuration | Separate development, staging and production projects are available                                | UNVERIFIED |
+| FCM-02  | Examine service account credentials   | Backend credentials are securely stored outside the web root                                       | UNVERIFIED |
+| FCM-03  | Verify service account authentication | Backend can authenticate with Firebase securely                                                    | UNVERIFIED |
+| FCM-04  | Verify FCM HTTP v1 communication      | Backend can submit a valid message request                                                         | UNVERIFIED |
+| FCM-05  | Verify notification payload structure | Required data message fields are included                                                          | UNVERIFIED |
+| FCM-06  | Test successful message submission    | FCM accepts a valid message                                                                        | UNVERIFIED |
+| FCM-07  | Test invalid registration handling    | Invalid registrations are deactivated without retry                                                | UNVERIFIED |
+| FCM-08  | Test temporary provider failures      | Initial send plus up to three retries at 1, 5 and 15 minutes, bounded by 30 minutes after creation | UNVERIFIED |
+| FCM-09  | Verify delivery status recording      | Pending, accepted, failed, invalid registration and skipped statuses are recorded correctly        | UNVERIFIED |
+| FCM-10  | Verify message privacy                | Payload contains no coordinates, email addresses or place names                                    | UNVERIFIED |
 
 ### 7.4 Push Registration Verification
 
-Climora uses the term push registration to describe the identifier returned by the Firebase SDK for an app installation.
-
-The exact Firebase registration method and request fields remain subject to the Phase 1 investigation identified in ADR-06.
+Climora uses the term push registration to describe the Firebase installation identifier used to identify an app installation. The Android verification must cover the Firebase registration flow, including the SDK's `register` and `onRegistered` handling, and confirm how the current installation identifier is obtained and delivered to the backend. The exact calls and fields remain subject to the Phase 1 Firebase investigation identified in OD-06; this report does not treat the SDK flow as implemented or verified.
 
 The documented registration endpoint is:
 
@@ -319,17 +317,17 @@ PUT /api/v1/push-registration
 
 The verification will examine the following behaviour:
 
-| Test ID | Verification Activity                    | Expected Result                                                             | Status     |
-| ------- | ---------------------------------------- | --------------------------------------------------------------------------- | ---------- |
-| REG-01  | Obtain the current Firebase registration | A valid installation identifier is obtained                                 | UNVERIFIED |
-| REG-02  | Submit registration to the backend       | Backend receives the identifier, app version and notification-enabled state | UNVERIFIED |
-| REG-03  | Verify registration storage              | Registration is upserted using the identifier hash                          | UNVERIFIED |
-| REG-04  | Test repeated registration               | Existing registration is updated rather than duplicated                     | UNVERIFIED |
-| REG-05  | Test registration refresh                | Changed or outdated registrations are submitted again                       | UNVERIFIED |
-| REG-06  | Test sign-out behaviour                  | Registration is deleted from the server before local data is cleared        | UNVERIFIED |
-| REG-07  | Test invalid registration response       | Registration is deactivated and delivery is not retried                     | UNVERIFIED |
+| Test ID | Verification Activity                     | Expected Result                                                                  | Status     |
+| ------- | ----------------------------------------- | -------------------------------------------------------------------------------- | ---------- |
+| REG-01  | Verify Firebase installation registration | The `register` / `onRegistered` flow obtains the current installation identifier | UNVERIFIED |
+| REG-02  | Submit registration to the backend        | Backend receives the identifier, app version and notification-enabled state      | UNVERIFIED |
+| REG-03  | Verify registration storage               | Registration is upserted using the identifier hash                               | UNVERIFIED |
+| REG-04  | Test repeated registration                | Existing registration is updated rather than duplicated                          | UNVERIFIED |
+| REG-05  | Test registration refresh                 | Changed or outdated registrations are submitted again                            | UNVERIFIED |
+| REG-06  | Test sign-out behaviour                   | Registration is deleted from the server before local data is cleared             | UNVERIFIED |
+| REG-07  | Test invalid registration response        | Registration is deactivated and delivery is not retried                          | UNVERIFIED |
 
-The backend must also verify that registration and removal requests belong to the authenticated user and installation.
+The backend must also verify that registration and removal requests belong to the authenticated user and installation. The app should obtain the current Firebase installation identifier on launch and submit it when it has changed or its last confirmation is old. The Android verification must cover the documented `register` / `onRegistered` registration-change flow; the exact SDK calls remain subject to the Phase 1 Firebase investigation and must not be treated as verified in advance. The registration request includes the identifier, app version and current notification-enabled state. Registration is an upsert keyed by a hash of the identifier. Sign-out removes the server-side registration before local data is cleared, and the API specification defines `DELETE /api/v1/push-registration` for removal. The specification also distinguishes Firebase's 270-day inactive-registration expiry from the application's own cleanup rule: registrations inactive for 30 days are removed by the pruning command. These lifecycle rules require implementation and scheduled-job verification.
 
 ### 7.5 Notification Message Format
 
@@ -337,19 +335,20 @@ Climora specifies high-priority data messages. The Android application construct
 
 The documented message fields are:
 
-| Field           | Description                              |
-| --------------- | ---------------------------------------- |
-| type            | Notification type, currently alert       |
-| notification_id | Identifier of the inbox notification     |
-| severity        | info, warning or critical                |
-| title           | Notification title                       |
-| body            | Notification message in the user's units |
-| tag             | Deduplication key                        |
-| route           | Internal application destination         |
+| Field             | Description                                                                               |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| `type`            | Notification type, currently `alert`                                                      |
+| `notification_id` | Identifier of the inbox notification                                                      |
+| `severity`        | `info`, `warning` or `critical`                                                           |
+| `title`, `body`   | Text already rendered in the user's units; must not contain a place name or personal data |
+| `tag`             | Stable replacement tag used to replace an earlier notification with newer advice          |
+| `phase`           | `prepare` or `act`                                                                        |
+| `valid_until`     | Time at which the message expires                                                         |
+| `route`           | Internal application destination, such as `alerts/42`; unknown routes are ignored         |
 
-The payload must not contain the user's coordinates, email address or place name.
+The message is a high-priority data message. The Android application constructs the visible notification itself and selects the channel from the severity. The documented TTL is two hours or until `valid_until`, whichever is sooner; the two-hour value is an assumption in the notification specification and must be confirmed during implementation and testing. The inbox remains the authoritative record even after the push message expires.
 
-The Android application must ignore unknown message types and unknown navigation routes must not open arbitrary destinations.
+The payload must not contain the user's coordinates, email address or place name. The Android application must ignore unknown message types, and unknown navigation routes must not open arbitrary destinations.
 
 ### 7.6 Android Verification Checklist
 
@@ -385,9 +384,9 @@ The following behaviour is specified by Climora:
 | App is force-stopped through Android settings | Push delivery is not assumed to work until the app is manually reopened; behaviour requires verification |
 | App is reopened after force-stop              | Registration and notification reception are checked again                                                |
 
-The documented retry schedule and 30-minute stopping period are implementation assumptions that must be confirmed during testing.
+The documented schedule means one initial send followed by up to three retry attempts, after 1, 5 and 15 minutes respectively. The retry window ends 30 minutes after the notification was created; a retry is not sent if it would fall outside that window. This count and stopping rule are implementation assumptions in the notification specification and must be confirmed during testing.
 
-The notification time-to-live is two hours, also recorded as an assumption in the existing specification.
+The notification time-to-live is two hours or until `valid_until`, whichever occurs first. The two-hour duration is recorded as an assumption in the existing specification.
 
 An accepted FCM response does not prove that the Android device displayed the notification.
 
@@ -446,7 +445,7 @@ The supplied backend configuration specifies the following requirements:
 | Development environment | Windows 10/11, macOS or Ubuntu Linux       |
 | API architecture        | JSON over HTTPS, versioned under `/api/v1` |
 
-The PHP requirement is based on ADR-14, which replaces the earlier PHP 8.3 baseline because the locked dependencies require PHP 8.4.1 or later.
+OD-08 records the operating-system PHP availability decision: PHP 8.4 if packaged by the chosen operating system, otherwise PHP 8.3, both described there as being within Laravel 13's supported range. However, the current backend Composer configuration and lock file specify PHP ^8.4.1 as the platform requirement. The current dependency set should therefore be installed and tested with PHP 8.4.1 or later. The difference between OD-08 and the locked Composer requirement remains an item for the team to reconcile; ADR-14 is unrelated to the PHP version.
 
 ### 8.3 Composer Dependency Review
 
@@ -671,7 +670,7 @@ At the time of preparing this report, the verification checklist contains 60 che
 
 ### 10.2 Backend Snapshot Findings
 
-The supplied `climora-backend.zip` was inspected to establish the implementation baseline.
+The supplied `climora-main (2).zip` was inspected to establish the implementation baseline.
 
 | Component                      | Finding from Supplied Snapshot                                                                        |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------- |
@@ -745,7 +744,7 @@ No test should be marked PASS based only on documentation or an expected result.
 | EV-01       | Open-Meteo API                 | Successful forecast API response and field validation results             | Pending            | PENDING |
 | EV-02       | Open-Meteo error handling      | Timeout, HTTP error and retry test results                                | Pending            | PENDING |
 | EV-03       | Weather data storage           | Evidence of valid weather data being stored and duplicate handling tested | Pending            | PENDING |
-| EV-04       | Firebase configuration         | Staging and production Firebase project configuration checks              | Pending            | PENDING |
+| EV-04       | Firebase configuration         | Development, staging and production Firebase project configuration checks | Pending            | PENDING |
 | EV-05       | Firebase authentication        | Backend service account authentication test results                       | Pending            | PENDING |
 | EV-06       | FCM HTTP v1                    | Message submission response and provider error test results               | Pending            | PENDING |
 | EV-07       | Push registration              | Registration API requests, responses and database verification            | Pending            | PENDING |
@@ -825,10 +824,4 @@ At this stage, no external integration is declared fully verified based solely o
 | ------- | ---------------- | ------------------------------------------------------------------------------------------------------------ | ------ |
 | 1.0     | 26 December 2026 | Initial verification report structure, documentation review and verification checklist prepared for Issue #4 | Reborn |
 
-### Document Maintenance
-
-This report is a shared team document.
-
-Each team member should update the relevant verification sections with actual findings, test results and supporting evidence.
-
-Changes should be reviewed before being merged into the shared backend branch. The revision history should be updated whenever a significant change is made to the report.
+---
