@@ -375,7 +375,7 @@ php artisan test
 
 Tests always use an in-memory SQLite database, so they need the `pdo_sqlite` extension and do not touch your MySQL data.
 
-To run the same tests on MySQL, create a separate database for them and run `composer test:mysql`. The tests wipe it, so never use your development database.
+To run the same tests on MySQL, create a separate database for them and run `composer test:mysql`. The tests wipe it, so never use your development database. They only run against `climora_test` on `127.0.0.1`, `localhost` or `::1`.
 
 ```sql
 CREATE DATABASE climora_test CHARACTER SET utf8mb4;
