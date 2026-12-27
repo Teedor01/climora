@@ -36,6 +36,8 @@ Each label needs a definition, when it does and does not apply, sources, priorit
 
 A feature is used only if it exists both in training data and at prediction time, with the same units and processing. Historical availability of UV and precipitation probability must be confirmed. Raw coordinates and personal data are not inputs.
 
+**Hours behind each daily feature (proposed):** every briefing uses the full local day, 00:00 to 23:59, including a briefing generated late in the day. Temperature, feels-like, rain probability, total rain and gusts use all those hours; UV uses daylight hours. Earlier hours come from the stored weather data and later hours from the forecast. Training rows and labels use the same window. Backend must confirm that earlier hours are available; if they are not, the briefing is partial. Limitation: a late briefing may include advice for conditions that have already passed.
+
 ## 4. Data requirements (OD-26)
 
 - Pilot of about 100 location-days across climate zones and seasons, one row per location per day.
@@ -45,6 +47,8 @@ A feature is used only if it exists both in training data and at prediction time
 - Synthetic data is never used in validation or test results.
 - No training until the labels are reviewed and validated.
 - The dataset is versioned. Modelled or reanalysis weather is used only if approved, and is reported separately from observations.
+
+**Disagreements:** agreement is measured on the two independent answers first. The annotators then discuss each disagreement against the guideline. If they still disagree, a third reviewer decides. Original answers are kept in `labels_raw.csv`. Unresolved rows are left out of training and counted.
 
 ## 5. Models
 
@@ -69,6 +73,7 @@ A rule-based comparison may be used offline only. It is not part of the product.
 - For safety-related labels, list the missed cases.
 - Pass marks are agreed with QA before testing.
 - Before release, the evaluation report is reviewed and the model version, dataset version and known limitations are recorded.
+- Model versus Smart Alert disagreement: on the same test days, count where a default alert threshold is met but the matching label is not predicted, and the reverse (heat with `heat_precaution`, UV with `sun_protection`, rain and wind with `rain_wind_precaution`). This is evaluation only. Alerts are not used as labels, and the two stay independent.
 
 ## 8. Historical weather versus forecasts
 
@@ -81,6 +86,7 @@ Train on historical weather. Test the same days twice, once with historical weat
 - Missing or incomplete model output is an inference failure: no briefing, a `failed` record, and `503 briefing_unavailable`.
 - Missing inputs are never invented. There is no rule-based substitute.
 - Stale data: the briefing states the data age. Expired or no usable data: no briefing, `503 weather_unavailable`.
+- A partial briefing always shows a notice stating its limitation.
 
 ## 10. Fit with the backend architecture
 
@@ -132,3 +138,5 @@ Depends on validated labelled data, past forecasts, an expert reviewer and backe
 - How the model is served behind the Laravel backend (OD-29).
 - Where training runs and model files are stored (OD-33).
 - Expert reviewer for labels (OD-27).
+
+Not covered by this design: suggested activity times (OD-32) and air-quality advice (OD-35).
