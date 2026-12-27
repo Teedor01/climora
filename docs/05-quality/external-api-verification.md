@@ -149,18 +149,20 @@ The exact provider parameter names must be confirmed against the Open-Meteo docu
 
 ### 6.3 Forecast API Verification Checklist
 
-| Test ID | Verification Activity                          | Expected Result                                                | Status     |
-| ------- | ---------------------------------------------- | -------------------------------------------------------------- | ---------- |
-| OM-01   | Verify Forecast API accessibility              | A valid request receives a successful response                 | UNVERIFIED |
-| OM-02   | Send a request using location-cell coordinates | Weather data corresponds to the requested cell                 | UNVERIFIED |
-| OM-03   | Verify current weather fields                  | Required current weather measurements are returned             | UNVERIFIED |
-| OM-04   | Verify the hourly forecast                     | 48 hourly forecast entries are available                       | UNVERIFIED |
-| OM-05   | Verify metric units and UTC timestamps         | Returned data follows the approved format                      | UNVERIFIED |
-| OM-06   | Verify provider response validation            | Invalid or implausible measurements are rejected appropriately | UNVERIFIED |
-| OM-07   | Test incomplete provider responses             | Missing optional measurements are handled as specified         | UNVERIFIED |
-| OM-08   | Test provider timeout and network failure      | The last valid snapshot remains available                      | UNVERIFIED |
-| OM-09   | Test HTTP 429 and server errors                | Provider failures follow the documented retry strategy         | UNVERIFIED |
-| OM-10   | Verify weather data storage                    | Valid readings are stored without creating duplicate snapshots | UNVERIFIED |
+| Test ID | Verification Activity                          | Expected Result                                                | Status     | Observation                                                                                                                                                          |
+| ------- | ---------------------------------------------- | -------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| OM-01   | Verify Forecast API accessibility              | A valid request receives a successful response                 | PASS       | All 11 direct API requests returned usable JSON responses.                                                                                                           |
+| OM-02   | Send a request using location-cell coordinates | Weather data corresponds to the requested cell                 | PARTIAL    | All 11 coordinate requests returned weather data. Exact location-cell mapping and village coordinate accuracy remain unverified.                                     |
+| OM-03   | Verify current weather fields                  | Required current weather measurements are returned             | PARTIAL    | Temperature, apparent temperature, humidity, precipitation, wind speed and weather code were returned. Wind gusts, UV index and day/night indicator were not tested. |
+| OM-04   | Verify the hourly forecast                     | 48 hourly forecast entries are available                       | PASS       | Each of the 11 responses contained 48 hourly records. Only temperature and precipitation probability were requested for the hourly data.                             |
+| OM-05   | Verify metric units and UTC timestamps         | Returned data follows the approved format                      | PARTIAL    | Metric units were returned. Africa/Lagos local timestamps were observed; UTC timestamp handling remains unverified.                                                  |
+| OM-06   | Verify provider response validation            | Invalid or implausible measurements are rejected appropriately | NOT TESTED | Backend response validation was not tested.                                                                                                                          |
+| OM-07   | Test incomplete provider responses             | Missing optional measurements are handled as specified         | NOT TESTED | Application handling of missing provider fields was not tested.                                                                                                      |
+| OM-08   | Test provider timeout and network failure      | The last valid snapshot remains available                      | NOT TESTED | Timeout and network failure scenarios were not tested.                                                                                                               |
+| OM-09   | Test HTTP 429 and server errors                | Provider failures follow the documented retry strategy         | NOT TESTED | Rate-limit and server-error handling were not tested.                                                                                                                |
+| OM-10   | Verify weather data storage                    | Valid readings are stored without creating duplicate snapshots | NOT TESTED | Database storage through the Laravel backend was not tested.                                                                                                         |
+
+**Verification scope:** The PASS results above relate only to direct Open-Meteo API requests made using PowerShell. They do not establish successful integration with the Climora Laravel backend.
 
 ### 6.4 Weather Data Requirements
 
@@ -239,32 +241,54 @@ These provider terms and limits are documented as verified in the existing exter
 
 ### 6.8 Findings
 
-| Item                             | Findings                     |
-| -------------------------------- | ---------------------------- |
-| Provider accessibility           | Pending runtime verification |
-| Current weather retrieval        | Pending verification         |
-| 48-hour forecast retrieval       | Pending verification         |
-| Metric units and UTC timestamps  | Pending verification         |
-| Backend response validation      | Pending verification         |
-| Snapshot storage                 | Pending verification         |
-| Provider failure handling        | Pending verification         |
-| Nigerian forecast accuracy       | UNVERIFIED                   |
-| Optional air-quality integration | Pending verification         |
+| Item                             | Findings                                                                                                                                    |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Provider accessibility           | Direct API requests returned usable JSON responses for all 11 tested locations.                                                             |
+| Current weather retrieval        | Six requested current weather measurements were returned across the test locations. Full required field coverage remains incomplete.        |
+| 48-hour forecast retrieval       | Each response contained 48 hourly forecast records.                                                                                         |
+| Metric units and UTC timestamps  | Metric units were confirmed. Responses used Africa/Lagos local timestamps; UTC handling remains unverified.                                 |
+| Backend response validation      | Not tested.                                                                                                                                 |
+| Snapshot storage                 | Not tested.                                                                                                                                 |
+| Provider failure handling        | Not tested.                                                                                                                                 |
+| Location coordinate accuracy     | Returned forecast coordinates were available, but the accuracy of supplied village and community coordinates requires further verification. |
+| Nigerian forecast accuracy       | UNVERIFIED.                                                                                                                                 |
+| Optional air-quality integration | Not tested.                                                                                                                                 |
+
+The direct API verification demonstrated that Open-Meteo can return usable forecast data for the 11 supplied coordinate requests. However, complete weather-field coverage and application-level integration remain outstanding.
+
+The Baizare, Kaduna coordinates require particular attention before being used as a confirmed location reference.
 
 ### 6.9 Evidence
 
-Supporting evidence should include:
+The direct API verification evidence is stored in the following locations:
 
-- Sample Open-Meteo requests and responses.
-- Backend adapter test results.
-- Weather validation test results.
-- Snapshot storage test results.
-- Provider failure and retry logs.
-- Evidence of metric units and UTC timestamps.
+**Detailed verification report:**
 
-Evidence Reference: Pending verification.
+`docs/05-quality/open-meteo-verification-results.md`
 
----
+**Raw API response evidence:**
+
+`docs/05-quality/evidence/open-meteo/`
+
+The evidence directory contains 11 JSON response files:
+
+- `abuja.json`
+- `akaka-remo-ogun.json`
+- `awomukwu-abia.json`
+- `baizare-kaduna.json`
+- `lagos.json`
+- `mkpanak-ibeno-akwa-ibom.json`
+- `okopedi-okobo-akwa-ibom.json`
+- `port-harcourt.json`
+- `sokoto.json`
+- `ugwuoba-enugu.json`
+- `uyo-akwa-ibom.json`
+
+These files provide evidence of direct provider responses and returned forecast data.
+
+**Evidence limitations:** Backend adapter tests, response validation, snapshot storage, provider failure handling, retry logs, UTC conversion and Air Quality API tests remain outstanding.
+
+**Evidence Reference:** `open-meteo-verification-results.md` and `evidence/open-meteo/`.
 
 ## 7. Firebase Cloud Messaging (FCM) Verification
 
