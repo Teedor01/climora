@@ -392,33 +392,55 @@ An accepted FCM response does not prove that the Android device displayed the no
 
 ### 7.8 Findings
 
-| Item                                   | Findings             |
-| -------------------------------------- | -------------------- |
-| Firebase project configuration         | Pending verification |
-| Backend service account authentication | Pending verification |
-| FCM HTTP v1 communication              | Pending verification |
-| Push registration endpoint             | Pending verification |
-| Registration lifecycle                 | Pending verification |
-| Message payload structure              | Pending verification |
-| Android notification reception         | Pending verification |
-| Notification permissions and channels  | Pending verification |
-| Retry and failure handling             | Pending verification |
-| Security and privacy requirements      | Pending verification |
+The initial backend inspection identified the following results. These findings are based on the Laravel application files, routes, migrations, dependencies and scheduling configuration examined during this verification.
+
+| Item                                   | Finding                                                                                                                                                 | Status                                |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| Laravel environment                    | PHP 8.4.29 and Laravel 13 dependencies were present. Composer platform requirements passed.                                                             | VERIFIED                              |
+| Firebase package compatibility         | A Composer dry-run successfully resolved `kreait/laravel-firebase` 7.3.0 and its dependencies without reported security advisories.                     | VERIFIED (DEPENDENCY RESOLUTION ONLY) |
+| Firebase package installation          | The Firebase package was not installed in the project.                                                                                                  | NOT IMPLEMENTED                       |
+| Firebase project configuration         | No development, staging or production Firebase project configuration was verified.                                                                      | UNVERIFIED                            |
+| Backend service account authentication | No service account authentication test was performed.                                                                                                   | UNVERIFIED                            |
+| FCM HTTP v1 communication              | No actual FCM message submission was performed.                                                                                                         | UNVERIFIED                            |
+| Push registration endpoint             | No `PUT /api/v1/push-registration` endpoint was found in the inspected API routes.                                                                      | NOT FOUND                             |
+| Registration database storage          | No push-registration migration was found in the inspected database migrations.                                                                          | NOT FOUND                             |
+| FCM sending service                    | No Firebase or FCM sending service was found in the inspected application PHP files.                                                                    | NOT FOUND                             |
+| Registration lifecycle                 | Registration, refresh and removal handlers were not found in the inspected backend application.                                                         | NOT FOUND                             |
+| Notification retry handling            | No FCM-specific retry implementation or notification job was found in the inspected application files.                                                  | NOT FOUND                             |
+| Scheduled registration cleanup         | The inspected console schedule contained only the daily Sanctum expired-token pruning command. No notification-registration cleanup schedule was found. | NOT FOUND                             |
+| Queue configuration                    | Laravel database queue support was configured, but no FCM-specific queue job was identified.                                                            | VERIFIED (GENERAL QUEUE SUPPORT ONLY) |
+| Android notification reception         | The Android application source was not present in the repository during inspection.                                                                     | UNVERIFIED                            |
+| Actual push delivery                   | No end-to-end notification delivery test was performed.                                                                                                 | UNVERIFIED                            |
+
+The Composer dry-run demonstrated that the tested Firebase package dependency set could be resolved against the existing project requirements. It did not install the package or establish that Firebase authentication, message submission or notification delivery was operational.
+
+The backend route inspection found only the authenticated `/user` endpoint. The inspected migrations and application PHP files did not contain push-registration storage, an FCM sending service or related notification handlers.
+
+The notification module contained only a `.gitkeep` placeholder. The inspected console schedule contained the daily `sanctum:prune-expired --hours=24` command, which handles expired Sanctum authentication tokens rather than Climora push registrations.
+
+The repository README also indicated that the Android project had not yet been added. Consequently, Android-side Firebase compatibility, registration callbacks, notification permissions, channels and message reception could not be tested.
+
+These findings indicate that the FCM integration requirements are documented, but an operational integration was not demonstrated by the inspected repository.
 
 ### 7.9 Evidence
 
-Supporting evidence should include:
+The following inspection activities were performed:
 
-- Firebase project configuration checks.
-- Backend authentication and HTTP v1 test results.
-- Sample FCM data message payloads.
-- Push registration API test results.
-- Registration lifecycle test results.
-- Android device logs and screenshots.
-- Notification permission and channel test results.
-- Provider error and retry logs.
+| Evidence ID | Inspection Activity                                                                | Result                                                                                 |
+| ----------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| EV-FCM-01   | Inspected `backend/routes/api.php`                                                 | Only the authenticated `/user` route was present.                                      |
+| EV-FCM-02   | Searched database migrations for notification and registration-related fields      | No matching push-registration migration was found.                                     |
+| EV-FCM-03   | Searched backend application PHP files for Firebase and FCM references             | No matching implementation was found.                                                  |
+| EV-FCM-04   | Inspected `backend/config/queue.php`                                               | Laravel queue connections were configured; no FCM-specific processing was established. |
+| EV-FCM-05   | Inspected `backend/routes/console.php`                                             | Only daily Sanctum expired-token pruning was scheduled.                                |
+| EV-FCM-06   | Searched backend application directories for notification jobs                     | No notification job files were found.                                                  |
+| EV-FCM-07   | Searched backend tests for Firebase, FCM, notification and registration references | No matching tests were found.                                                          |
+| EV-FCM-08   | Checked Composer dependency resolution using a Firebase package dry-run            | Dependency resolution succeeded without installing the package.                        |
+| EV-FCM-09   | Inspected the repository structure and README                                      | Android application source was not present in the repository.                          |
 
-Evidence Reference: Pending verification.
+**Evidence Reference:** PowerShell inspection results and Composer dry-run output collected during the Issue #4 FCM verification.
+
+**Verification Limitation:** The findings describe the repository state and files inspected at the time of verification. They do not establish that Firebase services are unavailable or incompatible with Laravel 13. Actual Firebase authentication, HTTP v1 communication, Android compatibility and end-to-end push delivery remain unverified.
 
 ---
 
