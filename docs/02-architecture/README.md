@@ -9,5 +9,6 @@
 | [Data architecture](data-architecture.md) | Data flow, retention, backup |
 | [Integrations](integrations.md) | External systems and adapters |
 | [Recommendation model](recommendation-model.md) | ML recommendations, safeguards, relationship with alerts |
+| [Recommendation model design](recommendation-model-design.md) | Proposed model design and evaluation plan |
 | [Smart Alerts](smart-alerts.md) | Proactive, time-aware alerts and their guidance |
 | [Architecture decisions](architecture-decisions.md) | Decision records and open decisions |
