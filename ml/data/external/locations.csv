@@ -1,11 +1,7 @@
 location_id,name,latitude,longitude,climate_zone,climate_zone_source
-abuja,Abuja,9.1037,7.4026,Aw,Koppen-Geiger map (Rubel et al. 2016) via kgcpy 1.1.8
-akaka-remo-ogun,"Akaka-Remo, Ogun",6.9244,3.7184,Aw,Koppen-Geiger map (Rubel et al. 2016) via kgcpy 1.1.8
-awomukwu-abia,"Awomukwu, Abia",5.3779,7.5993,Am,Koppen-Geiger map (Rubel et al. 2016) via kgcpy 1.1.8
-lagos,Lagos,6.5026,3.3977,Aw,Koppen-Geiger map (Rubel et al. 2016) via kgcpy 1.1.8
-mkpanak-ibeno-akwa-ibom,"Mkpanak, Ibeno, Akwa Ibom",4.5666,7.9908,Am,Koppen-Geiger map (Rubel et al. 2016) via kgcpy 1.1.8
-okopedi-okobo-akwa-ibom,"Okopedi, Okobo, Akwa Ibom",4.8633,8.1277,Am,Koppen-Geiger map (Rubel et al. 2016) via kgcpy 1.1.8
-port-harcourt,Port Harcourt,4.8155,7.0312,Am,Koppen-Geiger map (Rubel et al. 2016) via kgcpy 1.1.8
-sokoto,Sokoto,13.0404,5.2411,BSh,Koppen-Geiger map (Rubel et al. 2016) via kgcpy 1.1.8
-ugwuoba-enugu,"Ugwuoba, Enugu",6.2917,7.1548,Aw,Koppen-Geiger map (Rubel et al. 2016) via kgcpy 1.1.8
-uyo-akwa-ibom,"Uyo, Akwa Ibom",5.0264,7.939,Am,Koppen-Geiger map (Rubel et al. 2016) via kgcpy 1.1.8
+abuja,Abuja,9.103691,7.4025974,unclassified,Not assigned; geographic/climate-zone verification pending
+akaka-remo-ogun,"Akaka-Remo, Ogun",6.924429,3.718381,unclassified,Not assigned; geographic/climate-zone verification pending
+awomukwu-abia,"Awomukwu, Abia",5.377856,7.5993376,unclassified,Not assigned; geographic/climate-zone verification pending
+lagos,Lagos,6.5026364,3.397651,unclassified,Not assigned; geographic/climate-zone verification pending
+mkpanak-ibeno-akwa-ibom,"Mkpanak, Ibeno, Akwa Ibom",4.534271,7.6721315,unclassified,Not assigned; geographic/climate-zone verification pending
+okopedi-okobo-akwa-ibom,"Okopedi, Okobo, Akwa Ibom",4.7451673,8.20871,unclassified,Not assigned; geographic/climate-zone verification pending

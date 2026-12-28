@@ -22,6 +22,13 @@
         "blank_since_first_pct": 0.0,
         "error": null
       },
+      "baizare-kaduna": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
       "lagos": {
         "first_value": "2021-01-01T00:00",
         "first_complete_day": "2021-01-01",
@@ -60,6 +67,13 @@
         "error": null
       },
       "awomukwu-abia": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "baizare-kaduna": {
         "first_value": "2021-01-01T00:00",
         "first_complete_day": "2021-01-01",
         "hours_with_value_pct": 100.0,
@@ -110,6 +124,13 @@
         "blank_since_first_pct": 0.0,
         "error": null
       },
+      "baizare-kaduna": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
       "lagos": {
         "first_value": "2021-01-01T00:00",
         "first_complete_day": "2021-01-01",
@@ -148,6 +169,13 @@
         "error": null
       },
       "awomukwu-abia": {
+        "first_value": "2021-03-23T02:00",
+        "first_complete_day": "2021-03-24",
+        "hours_with_value_pct": 96.3,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "baizare-kaduna": {
         "first_value": "2021-03-23T02:00",
         "first_complete_day": "2021-03-24",
         "hours_with_value_pct": 96.3,
@@ -198,6 +226,13 @@
         "blank_since_first_pct": 0.0,
         "error": null
       },
+      "baizare-kaduna": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
       "lagos": {
         "first_value": "2021-01-01T00:00",
         "first_complete_day": "2021-01-01",
@@ -236,6 +271,13 @@
         "error": null
       },
       "awomukwu-abia": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "baizare-kaduna": {
         "first_value": "2021-01-01T00:00",
         "first_complete_day": "2021-01-01",
         "hours_with_value_pct": 100.0,
@@ -286,6 +328,13 @@
         "blank_since_first_pct": 0.3,
         "error": null
       },
+      "baizare-kaduna": {
+        "first_value": "2024-04-25T10:00",
+        "first_complete_day": "2024-04-26",
+        "hours_with_value_pct": 44.5,
+        "blank_since_first_pct": 0.3,
+        "error": null
+      },
       "lagos": {
         "first_value": "2024-04-25T10:00",
         "first_complete_day": "2024-04-26",
@@ -330,6 +379,13 @@
         "blank_since_first_pct": 0.0,
         "error": null
       },
+      "baizare-kaduna": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
       "lagos": {
         "first_value": "2021-01-01T00:00",
         "first_complete_day": "2021-01-01",
@@ -368,6 +424,13 @@
         "error": null
       },
       "awomukwu-abia": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "baizare-kaduna": {
         "first_value": "2021-01-01T00:00",
         "first_complete_day": "2021-01-01",
         "hours_with_value_pct": 100.0,
@@ -420,6 +483,13 @@
         "blank_since_first_pct": 1.0,
         "error": null
       },
+      "baizare-kaduna": {
+        "first_value": "2021-03-24T01:00",
+        "first_complete_day": "2021-03-25",
+        "hours_with_value_pct": 95.3,
+        "blank_since_first_pct": 1.0,
+        "error": null
+      },
       "lagos": {
         "first_value": "2021-03-24T01:00",
         "first_complete_day": "2021-03-25",
@@ -451,6 +521,13 @@
         "error": null
       },
       "awomukwu-abia": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "baizare-kaduna": {
         "first_value": "2024-01-19T13:00",
         "first_complete_day": "2024-01-20",
         "hours_with_value_pct": 49.1,
@@ -494,6 +571,13 @@
         "blank_since_first_pct": 0.0,
         "error": null
       },
+      "baizare-kaduna": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
       "lagos": {
         "first_value": "2024-01-19T13:00",
         "first_complete_day": "2024-01-20",
@@ -525,6 +609,13 @@
         "error": null
       },
       "awomukwu-abia": {
+        "first_value": null,
+        "first_complete_day": null,
+        "hours_with_value_pct": 0.0,
+        "blank_since_first_pct": null,
+        "error": null
+      },
+      "baizare-kaduna": {
         "first_value": null,
         "first_complete_day": null,
         "hours_with_value_pct": 0.0,
@@ -568,6 +659,13 @@
         "blank_since_first_pct": 0.0,
         "error": null
       },
+      "baizare-kaduna": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
       "lagos": {
         "first_value": "2024-01-19T13:00",
         "first_complete_day": "2024-01-20",
@@ -599,6 +697,13 @@
         "error": null
       },
       "awomukwu-abia": {
+        "first_value": null,
+        "first_complete_day": null,
+        "hours_with_value_pct": 0.0,
+        "blank_since_first_pct": null,
+        "error": null
+      },
+      "baizare-kaduna": {
         "first_value": null,
         "first_complete_day": null,
         "hours_with_value_pct": 0.0,
@@ -642,6 +747,13 @@
         "blank_since_first_pct": 0.0,
         "error": null
       },
+      "baizare-kaduna": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
       "lagos": {
         "first_value": "2024-01-19T13:00",
         "first_complete_day": "2024-01-20",
@@ -673,6 +785,13 @@
         "error": null
       },
       "awomukwu-abia": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "baizare-kaduna": {
         "first_value": "2024-01-19T13:00",
         "first_complete_day": "2024-01-20",
         "hours_with_value_pct": 49.1,

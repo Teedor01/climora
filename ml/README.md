@@ -1,8 +1,10 @@
 # Climora ML data pipeline
 
+> **Pilot status (2026-12-28):** `data/processed/dataset.csv` contains 100 complete, real modelled Historical Forecast API location-days. See `data/processed/dataset_quality_report.md`. The labels are intentionally blank; formal annotation remains gated on OD-27 approval. Six locations are included; Baizare remains excluded pending coordinate verification. The source remains provisional pending OD-26 approval.
+
 Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0), used under the **non-commercial** free tier. Modelled data, not station observations.
 
-**Status:** `data/external/locations.csv` has 10 locations; full collection has not been run. Data task deliverables are in `data_task/`. The probe has been run live. The source (`historical_forecast`) is provisional until Treasure approves it (see the probe report).
+**Status:** the pilot dataset is populated from previously saved successful Historical Forecast API responses. The location registry now contains six source-coordinate records; climate zones remain unclassified. The source (`historical_forecast`) is provisional until Treasure approves it (OD-26).
 
 Run from `ml/`, **one step at a time, in this order**: each needs the output of earlier ones. `a.csv` and `b.csv` stand for the two annotators' filled sheets. The data pipeline needs no packages (Python 3.9+). Modelling needs `pip install -r requirements-model.txt`.
 
@@ -115,3 +117,22 @@ ONNX export matches Python scores on synthetic models for all three algorithms (
 - A day missed by `save_forecast` cannot be recovered.
 - `best_match` can mix different weather models across variables and dates.
 - A 100-row pilot gives roughly 20 validation and 20 test rows before held-out rows are counted. That is enough to exercise the workflow, not to judge a model, and a rare label can stop training.
+
+
+## Current reproducible pilot build
+
+The saved probe responses were copied without modification into `data/raw/historical_forecast-evidence/`. The deterministic build reads those raw responses, aggregates the approved Africa/Lagos day windows and populates the existing `dataset.csv` schema.
+
+Run from `ml/`:
+```bash
+python -m climora_data.build_from_probe
+python -m climora_data.quality
+python -m unittest discover -s tests
+```
+
+The live collection command remains available as described above. This execution environment could not resolve the external API host for a fresh request; no new response was fabricated. `row_provenance.csv` records the successful saved-response URLs, retrieval timestamps, HTTP status, response hashes, coordinates and explicit absence of issue-time/lead-time metadata.
+
+
+## API plan and licence gate
+
+The dataset itself is attributed under CC BY 4.0 (`Weather data by Open-Meteo.com`; indicate modifications). This does not mean every API endpoint is available on the free tier. Open-Meteo's current pricing page lists Historical Weather, Historical Forecast, Previous Runs and Single Runs among APIs requiring Professional or higher. The free API terms are non-commercial and specify request limits. Confirm the appropriate subscription and intended-use terms with Open-Meteo before further historical API collection or commercial use. See `data/interim/api_source_investigation.md`.

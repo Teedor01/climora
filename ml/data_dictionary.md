@@ -72,3 +72,10 @@ From the Open-Meteo Air Quality API (CAMS global, about 45 km, 3-hourly source, 
 | pm2_5_mean_ugm3 | µg/m³ | mean | 0 or more; upper limit to be agreed |
 
 Visibility (NiMet's usual dust measure) has not been verified as available historically.
+
+
+## Pilot source classification note (v0.2.0)
+
+The current 100-row pilot uses `data_source=open-meteo:historical_forecast:best_match_default` and `data_kind=modelled`. The detailed provenance subtype is `modelled_historical_forecast_stitched_timeseries`. These are archived forecast-model outputs in a stitched series, not direct station observations and not an issue-time-preserving archive of a single forecast run. `forecast_issue_time` and `forecast_lead_time` are intentionally blank in `data/interim/row_provenance.csv` because the source response does not expose them.
+
+The registry currently uses `climate_zone=unclassified` until a defensible, cited geographic classification is approved. Do not train on the `unclassified` category as if it were a verified climate zone.

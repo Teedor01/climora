@@ -34,3 +34,44 @@ Source IDs, what each supports and what it does not: [`data_task/sources.md`](da
 4. Harmattan sources are secondary reports, and dust has no feature or label yet (OD-35).
 5. Expert reviewer: none identified.
 6. Third reviewer: not named.
+
+
+## OD-27 proposal: `sun_protection` (NOT APPROVED)
+
+**Decision status: open.** This section is a proposal for the decision owners, not an approved change. Do not treat the text below as authorization to begin formal annotation.
+
+### Meaning
+
+`sun_protection` means that expected daylight UV exposure makes a practical sun-protection message useful for a person spending time outdoors that day. The advice concerns protection of skin and eyes (for example, shade, covering clothing, a hat and suitable sunglasses; sunscreen for skin that remains exposed). It is distinct from `seek_shade`: shade is one specific action; sun protection is the broader UV-protection message.
+
+### Inclusion proposal
+
+Annotators should consider the complete local-day UV profile, not just a single peak number, and decide whether the day warrants a clear UV-protection reminder for ordinary outdoor exposure. WHO public guidance recommends protection at UVI 3 and above and gives progressively stronger advice for UVI 3–7 and 8+. This is evidence for the health rationale, not permission to generate labels mechanically from `uv_max`.
+
+### Exclusion proposal
+
+- The UV profile is low throughout daylight and ordinary conditions do not warrant a protection reminder.
+- The only evidence is an isolated missing or implausible UV value; mark the row for data review instead.
+- Do not infer a person's skin type, occupation, time outdoors, medical history or personal vulnerability; these are not dataset inputs.
+- Do not label `sun_protection` solely because `seek_shade` is positive, or vice versa. Record each independently.
+
+### Ambiguous cases
+
+If the daily maximum is high but the rest of the daylight profile is materially lower, or if modelled UV appears implausible, record uncertainty in `comment` and request review rather than applying a private cut-off. Annotators must not discuss examples before both independent submissions are locked.
+
+### Leakage risk and decision required
+
+The WHO UVI 3+ recommendation is a clear public-health action threshold. If `sun_protection` is labelled by applying that threshold, the target is effectively a deterministic transform of `uv_max`; a supervised model would merely learn the rule. The decision owners should explicitly choose one of these approaches:
+
+1. Keep universal UVI-based protection as a separate safety/policy message outside the ML label targets; or
+2. Retain `sun_protection` as an ML target and accept that it may be highly prevalent and add little predictive value, with this limitation measured and reported; or
+3. Define a defensible, non-threshold label using additional exposure-context features, which are not currently in this dataset, before annotation.
+
+**Recommendation for OD-27 review:** option 1 is the cleanest separation of public-health guidance from learned recommendations. This is a recommendation only; OD-27 remains open until approved by the designated owners.
+
+### Supporting evidence
+
+- WHO, *Radiation: The ultraviolet (UV) index* (20 June 2022): UVI measures UV intensity; protection is recommended from UVI 3, with action guidance for 3–7 and 8+. https://www.who.int/news-room/questions-and-answers/item/radiation-the-ultraviolet-%28UV%29-index
+- WHO, *Ultraviolet radiation* (21 June 2022): recommends sun protection at UVI 3 and above and describes clothing, shade, sunglasses and sunscreen as protective measures. https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation
+
+These sources support the health rationale and action guidance. They do not validate a Nigerian-specific classifier, a model threshold, or a particular label prevalence.
