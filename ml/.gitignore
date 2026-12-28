@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 data/state/
+models/_synthetic/
+.ipynb_checkpoints/
