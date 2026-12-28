@@ -1,4 +1,0 @@
-﻿state,candidate_lga,record_id,latitude,longitude,expected_boundary,actual_lga,actual_state,actual_boundary,distance_from_expected_km,status
-Abia,Isiala Ngwa North,9485480,5.40305,7.41986,NGA.001.006,Isiala-Ngwa South,Abia,NGA.001.007,4.73,DIFFERENT_LGA
-Kebbi,Yauri,9492098,11.0214,4.51491,NGA.022.020,Shanga,Kebbi,NGA.022.017,26.271,DIFFERENT_LGA
-Abia,Isiala Ngwa South,9485481,5.32707,7.39233,NGA.001.007,Isiala-Ngwa North,Abia,NGA.001.006,0.607,DIFFERENT_LGA
