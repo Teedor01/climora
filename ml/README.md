@@ -17,7 +17,7 @@ python -m climora_data.merge_labels     # reviewed rows -> data/processed/datase
 
 ## Steps
 
-1. **Probe.** Uses `locations.csv`, or, while it is empty, the grid coordinates in `docs/05-quality/evidence/open-meteo/` (testing only). Read `data/probe/report.md`. It also shows what Previous Runs returns at one day ahead; nothing fills its gaps.
+1. **Probe.** `python -m climora_data.probe --saved` rebuilds the report from saved responses without new requests. Uses `locations.csv`, or, while it is empty, the grid coordinates in `docs/05-quality/evidence/open-meteo/` (testing only). Read `data/probe/report.md`. It also shows what Previous Runs returns at one day ahead; nothing fills its gaps.
 2. **Locations.** The team fills every column of `locations.csv`.
 3. **Config.** In `config.json`, set `start_date` and `end_date` (at least two days ago) from the probe report. Set `source_approved_by` once Treasure approves; until then `collect` warns. Modelled data also needs team approval.
 4. **Collect**, then **pilot**. Rows with any blank feature are not eligible for the pilot, and the count is printed. Check `data/interim/collection_report.json` first: if a feature is often blank, this excludes many days.
