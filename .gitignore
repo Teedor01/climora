@@ -66,3 +66,21 @@ Thumbs.db
 /backend/storage/framework/views/*
 /backend/storage/logs/*.log
 /backend/storage/app/private/*
+# Climora location-data research: local source datasets
+/research/location-data/NG/
+/research/location-data/NG.zip
+/research/location-data/nga_admin_boundaries.shp.zip
+/research/location-data/official-boundaries/
+
+# Local review backup
+/research/location-data/validation-reports-v2/manual_review_backup.csv
+
+# Python generated files and environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
