@@ -46,11 +46,13 @@ erDiagram
     }
     ALERT_RULES {
         bigint id PK
+        bigint user_id FK
         string condition_type
         string severity
     }
     ALERT_STATES {
         bigint alert_rule_id FK
+        bigint user_id FK
         string status
     }
     NOTIFICATIONS {
@@ -70,3 +72,5 @@ erDiagram
 ```
 
 **Reading the diagram.** Every user-owned table hangs off `users`. Weather and air-quality snapshots are shared by location cell and never reference a user, so the link to `user_locations` is a join on cell values and not a foreign key. Each app installation has one access token and at most one push registration.
+
+For alert states, the database enforces ownership with a composite foreign key: (`user_id`, `alert_rule_id`) references (`user_id`, `id`) on `alert_rules`. A supporting unique index exists on `alert_rules` (`user_id`, `id`).

@@ -104,7 +104,13 @@ Periods are ASSUMPTIONS to be confirmed (OD-12).
 
 Deleting an account runs a queued job that removes the user row. Foreign key cascades remove every user-owned row, and the job revokes all access tokens. Snapshots are unaffected because they contain no user data.
 
-Isolation rests on three layers: `user_id` on every user-owned table, controllers loading records only through the signed-in user's relationships, and policies that check ownership again. An automated test requests every user-owned endpoint as another user and expects a not-found or forbidden response.
+The intended isolation model uses multiple layers: `user_id` on every user-owned table, controllers loading records only through the signed-in user's relationships, and policies that check ownership again. These controller and policy layers must be implemented for the relevant endpoints.
+
+The database currently enforces alert-state ownership: the combination of `user_id` and `alert_rule_id` must reference an alert rule belonging to that same user.
+
+Endpoint-level isolation tests must be added as user-owned endpoints are implemented. They should verify that a user cannot access another user's records and should expect a not-found or forbidden response.
+
+Current model relationship tests verify that an alert state cannot reference another user's alert rule.
 
 ## 6. Backup and recovery
 
