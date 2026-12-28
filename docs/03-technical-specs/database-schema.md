@@ -40,7 +40,7 @@ Not created: a cells table (a cell is two rounded numbers), an alert events tabl
 | users to user_locations | One to one | Cascade | `user_id` unique. Multiple locations later means dropping that unique index |
 | users to user_preferences | One to one | Cascade | `user_id` unique |
 | users to alert_rules | One to many | Cascade | One row per condition and severity |
-| alert_rules to alert_states | One to one | Cascade | `user_id` repeated on alert_states so every user-owned table can be filtered by owner |
+| alert_rules to alert_states | One to one | Cascade | `alert_states` uses a composite foreign key (`user_id`, `alert_rule_id`) referencing (`user_id`, `id`) on `alert_rules`, preventing a state from referencing another user's rule |
 | users to daily_briefings | One to many | Cascade | One per local date |
 | daily_briefings to weather_snapshots | Many to one, optional | Set null | Records the snapshot used |
 | users to notifications | One to many | Cascade | |
@@ -170,7 +170,7 @@ Unique on (`user_id`, `condition_type`, `severity`). Rows are created from confi
 |---|---|---|---|
 | id | bigint unsigned | no | Primary key |
 | user_id | bigint unsigned | no | Foreign key, cascade |
-| alert_rule_id | bigint unsigned | no | Foreign key, cascade |
+| alert_rule_id | bigint unsigned | no | Part of a composite foreign key with `user_id`, referencing `alert_rules` (`user_id`, `id`) |
 | status | varchar(16) | no | `clear` or `active` |
 | episode_started_at | datetime | yes | Start of the current episode |
 | last_evaluated_at | datetime | no | |
@@ -178,7 +178,10 @@ Unique on (`user_id`, `condition_type`, `severity`). Rows are created from confi
 | last_notified_at | datetime | yes | |
 | cooldown_until | datetime | yes | |
 
-Unique on (`user_id`, `alert_rule_id`).
+Unique on (`user_id`, `alert_rule_id`). The composite foreign key
+(`user_id`, `alert_rule_id`) references (`user_id`, `id`) on `alert_rules`.
+The referenced pair on `alert_rules` has a unique index to support this
+ownership constraint.
 
 ### notifications
 
