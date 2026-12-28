@@ -2,8 +2,8 @@
   "source": "historical_forecast",
   "source_approved_by": null,
   "model": "best_match",
-  "start_date": null,
-  "end_date": null,
+  "start_date": "2024-04-26",
+  "end_date": "2026-12-26",
   "pilot_rows": 100,
   "pilot_seed": 42
 }

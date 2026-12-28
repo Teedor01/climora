@@ -13,6 +13,7 @@ ENDPOINTS = {
     "historical_forecast": "https://historical-forecast-api.open-meteo.com/v1/forecast",
     "historical_weather": "https://archive-api.open-meteo.com/v1/archive",
     "previous_runs": "https://previous-runs-api.open-meteo.com/v1/forecast",
+    "forecast": "https://api.open-meteo.com/v1/forecast",
 }
 # (window in seconds, ceiling): 90% of the free-tier limits.
 LIMITS = [(60, 540), (3600, 4500), (86400, 9000), (30 * 86400, 270000)]
