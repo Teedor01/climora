@@ -37,3 +37,38 @@ One row per location per day, Africa/Lagos. All values are **modelled** Open-Met
 | annotator_ids | In `dataset.csv`, the two independent annotators |
 
 `model = best_match` lets Open-Meteo combine weather models, and the mix can change over time and differ by variable. Rain probability comes from coarser ensemble models.
+
+## What each variable means
+
+All come from Open-Meteo hourly data (kind: **modelled**). Accepted limits above are sanity bounds (project assumptions), not physical or health limits.
+
+| Column | Definition | Observed in probe data* | Main limitation |
+|---|---|---|---|
+| temp_min_c / temp_max_c | Lowest / highest air temperature at 2 m in the local day | 17.8 to 28.7 / 22.8 to 39.2 | Grid estimate; misses street-level urban heat |
+| feels_like_max_c | Highest apparent temperature (combines temperature, humidity, wind, radiation) | 25.9 to 42.7 | Derived from other inputs; not the same as NiMet heat stress categories |
+| humidity_avg_pct / humidity_max_pct | Mean / highest relative humidity at 2 m | 11.2 to 100 / 15 to 100 | Maximum is near 100 on many southern days, so it may add little |
+| uv_max | Highest daylight UV index | 0.35 to 9.4 | Not checked against ground measurements |
+| rain_total_mm / rain_max_hourly_mm | Daily precipitation sum / wettest hour | 0 to 129.3 / 0 to 25.8 | Convective storms are very local and can be missed or smoothed |
+| rain_prob_max_pct | Highest hourly chance of precipitation | 0 to 100 | From coarser ensemble models; medians of 76 to 96 at southern points; only from 26 April 2024 |
+| wind_max_kmh / gust_max_kmh | Highest sustained wind (10 m) / gust | 5.2 to 28.4 / 14.0 to 55.4 | Squall gusts are likely under-represented |
+
+\*Six locations, 26 April 2024 to 26 December 2026. These are **not** national ranges.
+
+## Missing values
+
+- A blank means missing. It is never zero, and nothing is filled or interpolated.
+- A daily value is blank if any hour it needs is missing or outside the accepted limits.
+- In the probe data, 970 of 975 days per location had every feature.
+- Rows with a blank feature are not eligible for the labelling pilot; inference rejects them.
+
+## Candidate variables, not yet collected
+
+From the Open-Meteo Air Quality API (CAMS global, about 45 km, 3-hourly source, from August 2022). Needed only if a dust label is adopted.
+
+| Proposed column | Unit | Daily rule | Valid range |
+|---|---|---|---|
+| dust_max_ugm3 | µg/m³ | maximum | 0 or more; upper limit to be agreed |
+| pm10_mean_ugm3 | µg/m³ | mean | 0 or more; upper limit to be agreed |
+| pm2_5_mean_ugm3 | µg/m³ | mean | 0 or more; upper limit to be agreed |
+
+Visibility (NiMet's usual dust measure) has not been verified as available historically.

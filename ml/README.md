@@ -2,7 +2,7 @@
 
 Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0), used under the **non-commercial** free tier. Modelled data, not station observations.
 
-**Status:** collection is off until `data/external/locations.csv` is filled. The probe has been run live. The source (`historical_forecast`) is provisional until Treasure approves it (see the probe report).
+**Status:** `data/external/locations.csv` has 10 locations; full collection has not been run. Data task deliverables are in `data_task/`. The probe has been run live. The source (`historical_forecast`) is provisional until Treasure approves it (see the probe report).
 
 Run from `ml/`, **one step at a time, in this order**: each needs the output of earlier ones. `a.csv` and `b.csv` stand for the two annotators' filled sheets. The data pipeline needs no packages (Python 3.9+). Modelling needs `pip install -r requirements-model.txt`.
 
