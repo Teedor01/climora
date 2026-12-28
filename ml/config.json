@@ -1,0 +1,9 @@
+{
+  "source": "historical_forecast",
+  "source_approved_by": null,
+  "model": "best_match",
+  "start_date": null,
+  "end_date": null,
+  "pilot_rows": 100,
+  "pilot_seed": 42
+}
