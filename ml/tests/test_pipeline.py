@@ -14,7 +14,7 @@ from climora_data.combine_labels import combine
 from climora_data.common import (FEATURES, LABELS, SHEET_COLUMNS, read_csv, write_csv)
 from climora_data.merge_labels import merge
 from climora_data.pilot import make_sheet, select
-from climora_data.probe import summarise
+from climora_data.probe import probe, summarise
 
 FIXTURE = Path(__file__).parent / "fixtures/hours.json"
 DAY = date(2000, 1, 1)
@@ -122,6 +122,21 @@ class Labelling(unittest.TestCase):
         rows[0].update(changes)
         write_csv(path, list(rows[0]), rows)
         return path, rows
+
+    def test_saved_report_makes_no_requests(self):
+        write_csv(self.locations, LOCATION_COLUMNS, [dict(zip(
+            LOCATION_COLUMNS, ["t1", "test", "9", "7", "zone", "test"]))])
+
+        def get(url):
+            names = url.split("hourly=")[1].split("&")[0].split(",")
+            times = payload()["hourly"]["time"]
+            hourly = {"time": times, **{n: [1] * len(times) for n in names}}
+            return 200, json.dumps({"hourly": hourly}).encode()
+
+        self.quiet(probe, self.root, get=get, start=DAY, end=DAY)
+        again = self.quiet(probe, self.root, get=lambda url: self.fail("no requests"),
+                           start=DAY, end=DAY, saved=True)
+        self.assertEqual(set(again), {"historical_forecast", "previous_runs"})
 
     def test_collection_off_without_locations(self):
         with self.assertRaises(SystemExit):
