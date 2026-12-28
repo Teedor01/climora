@@ -1,0 +1,8 @@
+{
+  "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=9.033392&longitude=6.306228&start_date=2024-01-01&end_date=2024-12-30&hourly=uv_index_previous_day1&timezone=Africa/Lagos",
+  "retrieved_at": "2026-12-28T08:10:55.597591+00:00",
+  "http_status": 200,
+  "sha256": "c699b4821ebeb40cf5d8dbfaa356d2d2ab8806620daa06d239d6276410077cbd",
+  "body_file": "99533bee4eb46558_20261228T081055597591Z.json",
+  "credit": "Weather data by Open-Meteo.com (CC BY 4.0)"
+}
