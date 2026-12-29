@@ -75,6 +75,28 @@ class ModelRelationshipsTest extends TestCase
         $this->assertTrue($rule->alertState->is($state));
     }
 
+    public function test_alert_rule_relationship_sets_user_id_when_creating_alert_state(): void
+    {
+        $user = User::factory()->create();
+
+        $rule = $user->alertRules()->create([
+            'condition_type' => 'temperature',
+            'severity' => 'warning',
+            'threshold_value' => 35.0,
+            'clear_value' => 32.0,
+        ]);
+
+        $state = $rule->alertState()->create([
+            'status' => 'active',
+            'last_evaluated_at' => now(),
+            'last_value' => 36.5,
+        ]);
+
+        $this->assertSame($user->id, $state->user_id);
+        $this->assertSame($rule->id, $state->alert_rule_id);
+        $this->assertTrue($rule->alertState->is($state));
+    }
+
     public function test_alert_rule_and_alert_state_belong_to_the_correct_user(): void
     {
         $user = User::factory()->create();
@@ -114,7 +136,7 @@ class ModelRelationshipsTest extends TestCase
 
         $this->expectException(QueryException::class);
 
-        $state = new AlertState();
+        $state = new AlertState;
 
         // Deliberately bypass mass-assignment protection
         // to verify the database ownership constraint itself.
