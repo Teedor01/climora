@@ -4,7 +4,7 @@
 
 Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0), used under the **non-commercial** free tier. Modelled data, not station observations.
 
-**Status:** the pilot dataset is populated from previously saved successful Historical Forecast API responses. The location registry now contains six source-coordinate records; climate zones remain unclassified. The source (`historical_forecast`) is provisional until Treasure approves it (OD-26).
+**Status (v0.3.0):** 5,808 weather examples await human annotation; no reviewed labels exist. Start at `data/processed/README.md`. The notes below may describe the earlier pilot.
 
 Run from `ml/`, **one step at a time, in this order**: each needs the output of earlier ones. `a.csv` and `b.csv` stand for the two annotators' filled sheets. The data pipeline needs no packages (Python 3.9+). Modelling needs `pip install -r requirements-model.txt`.
 
