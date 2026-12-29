@@ -39,7 +39,7 @@ The exact MySQL server version and other unverified environment details remain s
 
 ## 3. Implementation Record
 
-### 3.1 Authentication Foundation
+### 3.1 User Model and Authentication Foundation
 
 **Implementation date:** 28 December 2026
 **Status:** Foundation implemented and verified; end-to-end authentication outstanding.
@@ -163,17 +163,18 @@ This prevents an alert state from referencing an alert rule belonging to another
 
 The following checks have been completed.
 
-| Verification                                | Result    |
-| ------------------------------------------- | --------- |
-| Full Laravel test suite                     | PASS      |
-| Total tests                                 | 11 passed |
-| Assertions                                  | 24 passed |
-| Migration execution                         | PASS      |
-| Migration status verification               | PASS      |
-| PHP syntax checks on implementation files   | PASS      |
-| `git diff --check`                          | PASS      |
-| Alert-state cross-user ownership test       | PASS      |
-| Child-model mass-assignment protection test | PASS      |
+| Verification                                | Result          |
+| ------------------------------------------- | --------------- |
+| Full Laravel test suite                     | PASS            |
+| Total tests                                 | 12 passed       |
+| Assertions                                  | 29 passed       |
+| Migration execution                         | PASS            |
+| Migration status verification               | PASS            |
+| PHP syntax checks on implementation files   | PASS            |
+| `git diff --check`                          | PASS            |
+| Alert-state cross-user ownership test       | PASS            |
+| Child-model mass-assignment protection test | PASS            |
+| Laravel Pint formatting check               | PASS (40 files) |
 
 The model relationship tests cover:
 
@@ -183,6 +184,7 @@ The model relationship tests cover:
 4. An alert rule belongs to the correct user.
 5. An alert state cannot reference another user's alert rule.
 6. Child models do not allow mass assignment of `user_id`.
+7. An alert rule relationship automatically assigns the owning user's ID when creating an alert state.
 
 These results verify the current model and database foundation. They do not establish that the complete authentication or alert-processing workflows are operational.
 
@@ -220,14 +222,16 @@ External service integrations must be tracked against their respective verificat
 
 ## 6. Implementation History
 
-| Date             | Implementation                             | Status      |
-| ---------------- | ------------------------------------------ | ----------- |
-| 28 December 2026 | User model authentication foundation       | Implemented |
-| 28 December 2026 | User preferences model and migration       | Implemented |
-| 28 December 2026 | Alert rules model and migration            | Implemented |
-| 28 December 2026 | Alert states model and migration           | Implemented |
-| 28 December 2026 | Composite alert-state ownership constraint | Implemented |
-| 28 December 2026 | Model relationship and ownership tests     | Verified    |
+| Date             | Implementation                                             | Status      |
+| ---------------- | ---------------------------------------------------------- | ----------- |
+| 28 December 2026 | User model authentication foundation                       | Implemented |
+| 28 December 2026 | User preferences model and migration                       | Implemented |
+| 28 December 2026 | Alert rules model and migration                            | Implemented |
+| 28 December 2026 | Alert states model and migration                           | Implemented |
+| 28 December 2026 | Composite alert-state ownership constraint                 | Implemented |
+| 28 December 2026 | Model relationship and ownership tests                     | Verified    |
+| 29 December 2026 | Alert-state relationship ownership fix and regression test | Verified    |
+| 29 December 2026 | Laravel Pint formatting check                              | Verified    |
 
 This history will be extended as additional backend work is completed.
 

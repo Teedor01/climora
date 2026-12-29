@@ -45,6 +45,9 @@ class AlertRule extends Model
      */
     public function alertState(): HasOne
     {
-        return $this->hasOne(AlertState::class);
+        return $this->hasOne(AlertState::class)
+            ->withAttributes([
+                'user_id' => $this->user_id,
+            ]);
     }
 }
