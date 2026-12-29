@@ -15,7 +15,7 @@ from .features import VARIABLES, hourly_table, daily_features
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw/historical_forecast-evidence"
-OUTPUT = ROOT / "data/processed/dataset.csv"
+OUTPUT = ROOT / "data/interim/pilot_v0.2.0_dataset.csv"
 TRACKING = ROOT / "data/interim/annotation_tracking.csv"
 REPORT = ROOT / "data/processed/dataset_quality_report.md"
 EXPECTED_HEADER = [

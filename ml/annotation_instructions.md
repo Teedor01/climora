@@ -1,36 +1,29 @@
-# Climora pilot annotation instructions
+# Annotation workflow (coordinator)
 
-**Status:** preparation only. Formal annotation must wait for OD-27 approval and an approved guideline version.
+## Before starting
 
-## Files
+1. Decision owners approve the guideline (OD-27). Record `approved_guideline_version`, `approved_by` and `approved_on` in `annotation_approval.json`. Without all three, `finalize` produces no rows.
+2. Register real people in `data/interim/annotation/annotators.csv`: `annotator_id,name,role` where role is `annotator` or `third_reviewer`.
 
-- `data/interim/annotation_sheets/annotator_1_sheet.csv`
-- `data/interim/annotation_sheets/annotator_2_sheet.csv`
-- `data/interim/annotation_tracking.csv`
-- `data/interim/labels_raw.csv`
+## Batches
 
-Each annotator receives one separate sheet. The sheets have the exact dataset column names/order. Do not share or compare sheets before both are submitted.
+`batch_000` is a 100-row calibration batch. The other batches have up to 250 rows. Every batch mixes locations and months, so partial progress is still representative. Each batch has two sheets with the same rows in different orders, in `data/interim/annotation/sheets/`. Give each annotator only their own sheet. The same two people need not do every batch.
 
-## Independent annotation procedure
+Label `batch_000` first and review agreement per label. If the guideline changes afterwards, approve a new version: answers given under an older version stay on file but do not count, and those rows must be labelled again with the new version in `guideline_version`.
 
-1. The project coordinator assigns real annotator IDs and records them in the tracking file. Do not invent or reuse IDs.
-2. Each annotator works independently and fills all seven label columns with `0` or `1`, following the approved guideline version. Leave weather features unchanged.
-3. Annotators may add a concise rationale in `comment`. They must not see the other annotator's answers.
-4. The coordinator records actual submission timestamps and freezes both original sheets.
-5. Merge the original answers into `labels_raw.csv`; never edit or overwrite the submitted originals.
-6. Calculate per-label raw agreement and Cohen's kappa before any discussion. Report the number of paired examples and the prevalence of each class. If kappa is undefined because of a constant label, report it as undefined rather than forcing a value.
-7. Only after agreement is recorded may annotators discuss disagreements against the guideline. Keep the original two answers unchanged.
-8. If consensus is not reached, send the example to a designated third reviewer. Record the real reviewer ID, decision, date and rationale in the adjudication record.
-9. Keep unresolved examples excluded from `labels_final.csv` and all training/evaluation splits until adjudicated and reviewed.
-10. Only reviewed rows with complete labels, two independent original annotations and the approved guideline version may be merged into the training dataset.
+## Commands (run from `ml/`)
 
-## Disagreement-resolution and third-reviewer procedure
+```bash
+python -m climora_data.annotation import path/to/filled_sheet.csv
+python -m climora_data.annotation status
+python -m climora_data.annotation adjudicate path/to/filled_adjudication.csv
+python -m climora_data.annotation finalize
+python -m climora_data.report
+```
 
-- Preserve each annotator's original label independently.
-- First calculate agreement without discussion.
-- For each disagreement, ask annotators to cite the relevant guideline clause and source, then attempt a documented consensus.
-- If consensus fails, a third reviewer independently reviews the case and records a final decision with rationale.
-- If the third reviewer cannot resolve the case, mark it unresolved and exclude it from training.
-- Do not rewrite raw labels to match consensus or adjudication.
+- `import` keeps an unchanged copy in `data/raw/annotations/`, rejects edited weather values, and never replaces an earlier answer. Unlabelled rows may be left blank and submitted later.
+- Agreement (`agreement_report.json`) is computed from the original submissions, so discussion cannot change it.
+- Disagreements appear in `adjudication_queue.csv`. Copy it, fill `method` (`consensus` or `third_reviewer`), `reviewer_id`, `decision`, `rationale` and `decided_on`, then run `adjudicate`. A third reviewer must be registered and must not have annotated the row. Rows left undecided are excluded.
+- `finalize` writes `data/processed/dataset.csv` (the 29 columns) and `label_audit.csv`. In the dataset, `labeller_id` lists the annotators and any third reviewer. `comment` is left empty; comments stay in the raw submissions.
 
-No annotator identities, submissions, agreement statistics or expert approvals are present in this pilot package.
+Do not run `batches` again once labels exist; it refuses.

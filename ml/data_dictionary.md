@@ -79,3 +79,20 @@ Visibility (NiMet's usual dust measure) has not been verified as available histo
 The current 100-row pilot uses `data_source=open-meteo:historical_forecast:best_match_default` and `data_kind=modelled`. The detailed provenance subtype is `modelled_historical_forecast_stitched_timeseries`. These are archived forecast-model outputs in a stitched series, not direct station observations and not an issue-time-preserving archive of a single forecast run. `forecast_issue_time` and `forecast_lead_time` are intentionally blank in `data/interim/row_provenance.csv` because the source response does not expose them.
 
 The registry currently uses `climate_zone=unclassified` until a defensible, cited geographic classification is approved. Do not train on the `unclassified` category as if it were a verified climate zone.
+
+## Full dataset files (v0.3.0)
+
+| File | Contents |
+|---|---|
+| `data/interim/weather_examples.csv` | Every complete location-day, 29 columns, labels blank |
+| `data/interim/weather_provenance.csv` | Per row: URL, coordinates, retrieval time, hash, response file, classification, units. Joined on `row_id` |
+| `data/interim/split_metadata.csv` | `time_split` (train to 2025-12-31, validation 2026-01-08 to 06-30, test from 07-08, `gap` between), `location_cluster` (within 100 km), `iso_week_block`. Proposed, OD-28 open |
+| `data/interim/exclusions.csv` | Location-days left out, with the reason |
+| `data/processed/dataset.csv` | Only rows with two independent annotations, resolved disagreements and the approved guideline |
+| `data/processed/label_audit.csv` | Annotator IDs, third reviewer, disputed labels and batch per final row |
+
+`climate_zone` now holds a Köppen-Geiger code from the 1986-2010 map of Rubel et al. (2017), read with kgcpy. This representation is **proposed**, not approved.
+
+`data_kind` is `modelled`. The series is Historical Forecast output, not observation or reanalysis.
+
+The older `merge_labels` command writes a different column set to the same `dataset.csv` path. Do not use it for this dataset.

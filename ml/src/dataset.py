@@ -17,6 +17,12 @@ def load(path, allow_synthetic=False):
     rows = read_csv(path)
     if not rows:
         raise DatasetError("The dataset is empty.")
+    # The 29-column dataset keeps annotator IDs in label_audit.csv beside it.
+    audit_path = path.parent / "label_audit.csv"
+    if "annotator_ids" not in rows[0] and audit_path.is_file():
+        audit = {r["row_id"]: r["annotator_ids"] for r in read_csv(audit_path)}
+        for r in rows:
+            r["annotator_ids"] = audit.get(r.get("row_id"), "")
     zones = sorted({r.get("climate_zone", "") for r in rows} - {""})
     errors, ids, days, synthetic = [], set(), set(), False
     for r in rows:

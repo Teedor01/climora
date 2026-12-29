@@ -8,7 +8,7 @@ from climora_data.quality import check
 
 class RealPilotDataset(unittest.TestCase):
     def test_dataset_schema_and_quality(self):
-        path = ROOT / "data/processed/dataset.csv"
+        path = ROOT / "data/interim/pilot_v0.2.0_dataset.csv"
         with path.open(newline="", encoding="utf-8") as f:
             reader = csv.DictReader(f)
             self.assertEqual(reader.fieldnames, EXPECTED_HEADER)
@@ -38,7 +38,7 @@ class RealPilotDataset(unittest.TestCase):
         for row in rows:
             self.assertTrue(4 <= float(row["latitude"]) <= 14)
             self.assertTrue(2.5 <= float(row["longitude"]) <= 15)
-            self.assertEqual(row["climate_zone"], "unclassified")
+            self.assertIn(row["climate_zone"], {"Am", "Aw"})
 
     def test_two_annotation_sheets_and_empty_raw_labels_exist(self):
         base = ROOT / "data/interim"
