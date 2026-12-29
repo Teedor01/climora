@@ -2,6 +2,39 @@
 
 Climora uses token-based authentication for the Android app with Laravel Sanctum personal access tokens (ADR-05). There are no browser sessions, cookies or CSRF tokens in the API. Diagram: [Authentication flow](../diagrams/10-authentication-flow.md).
 
+## Implementation status — 28 December 2026
+
+The current backend foundation establishes the initial user model and database
+support for authentication. It does not yet constitute a complete
+end-to-end authentication implementation.
+
+Implemented:
+- The `User` model uses Laravel Sanctum's `HasApiTokens` trait.
+- The `User` model implements Laravel's `MustVerifyEmail` contract.
+- The user model supports `name`, `email`, `password` and `timezone`
+  mass assignment.
+- The user model casts `email_verified_at`, `password` and `consented_at`
+  appropriately.
+- The users table has the Climora authentication fields, including
+  `timezone`, `consented_at` and `privacy_policy_version`.
+- The initial migrations for user preferences, alert rules and alert states
+  have been applied.
+- Database constraints enforce alert-state ownership by requiring its
+  `user_id` and `alert_rule_id` to identify the same user's alert rule.
+
+Not yet implemented:
+- Registration and sign-in endpoints.
+- Token issuance and revocation workflows.
+- Email verification delivery and handling.
+- Password reset and password change endpoints.
+- Account deletion workflow.
+- Authentication controllers, requests, policies and related API tests.
+
+The account flows and token decisions below describe the intended
+architecture. They must not be interpreted as proof that those API flows
+are already operational.
+
+
 ## 1. Token model
 
 | Item | Decision |
