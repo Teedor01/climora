@@ -1,0 +1,13 @@
+Before anyone labels:
+1. The team agrees the rules (including sun_protection) and notes who approved them and when.
+2. Recommended: add northern data first, in the ml folder:
+      python -m climora_data.collect_full
+      python -m climora_data.full
+   (needs internet; confirm use of Open-Meteo is non-commercial)
+   Then send the project back for fresh sheets. The sheets in this folder will be replaced.
+3. Choose two annotators and a third person to settle disagreements.
+
+Then give each annotator ONLY their own folder.
+
+Send back: both filled sheets, who filled which, the third person's name,
+and who approved the rules and when.

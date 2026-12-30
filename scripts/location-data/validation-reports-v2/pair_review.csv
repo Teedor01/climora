@@ -1,0 +1,230 @@
+﻿state,category,name_1,id_1,admin2_code_1,name_2,id_2,admin2_code_2,name_similarity,distance_km,note
+Lagos State,POSSIBLE_DUPLICATE_CANDIDATE,Ifako/Ijaye,7910346,25010,Ifako-Ijaiye Local Government Area,9485475,9485475,0.96,1.3,Requires review; not confirmed as duplicate
+Lagos State,POSSIBLE_DUPLICATE_CANDIDATE,Oshodi/Isolo,7910352,25016,Oshodi-Isolo Local Government Area,9485473,9485473,1.0,3.64,Requires review; not confirmed as duplicate
+Lagos State,POSSIBLE_DUPLICATE_CANDIDATE,Lagos Mainland Local Government Area,9485474,9485474,Lagos Island Local Government Area,9485476,9485476,0.85,2.8,Requires review; not confirmed as duplicate
+Abia State,SIMILAR_BUT_DIRECTIONAL,Aba North,7701336,1001,Aba South,7701374,1002,0.78,5.01,Requires review; not confirmed as duplicate
+Abia State,SIMILAR_BUT_DIRECTIONAL,Aba North,7701336,1001,Isiala-Ngwa South,7730382,1007,0.54,29.87,Requires review; not confirmed as duplicate
+Abia State,SIMILAR_BUT_DIRECTIONAL,Aba North,7701336,1001,Umuahia South,7730388,1017,0.55,41.28,Requires review; not confirmed as duplicate
+Abia State,SIMILAR_BUT_DIRECTIONAL,Aba North,7701336,1001,Isiala Ngwa South Local Government Area,9485481,9485481,0.54,25.93,Requires review; not confirmed as duplicate
+Abia State,SIMILAR_BUT_DIRECTIONAL,Aba South,7701374,1002,Umuahia North,7932085,1016,0.55,52.6,Requires review; not confirmed as duplicate
+Abia State,SIMILAR_BUT_DIRECTIONAL,Aba South,7701374,1002,Isiala-Ngwa North,7932087,1006,0.46,19.2,Requires review; not confirmed as duplicate
+Abia State,SIMILAR_BUT_DIRECTIONAL,Aba South,7701374,1002,Isiala Ngwa North Local Government Area,9485480,9485480,0.46,34.57,Requires review; not confirmed as duplicate
+Abia State,SIMILAR_BUT_DIRECTIONAL,Ukwa East,7701380,1013,Ukwa West,7730386,1014,0.89,15.34,Requires review; not confirmed as duplicate
+Abia State,SIMILAR_BUT_DIRECTIONAL,Isiala-Ngwa South,7730382,1007,Umuahia North,7932085,1016,0.47,23.04,Requires review; not confirmed as duplicate
+Abia State,SIMILAR_BUT_DIRECTIONAL,Isiala-Ngwa South,7730382,1007,Isiala-Ngwa North,7932087,1006,0.88,10.57,Requires review; not confirmed as duplicate
+Abia State,SIMILAR_BUT_DIRECTIONAL,Isiala-Ngwa South,7730382,1007,Isiala Ngwa North Local Government Area,9485480,9485480,0.88,5.03,Requires review; not confirmed as duplicate
+Abia State,POSSIBLE_DUPLICATE_CANDIDATE,Isiala-Ngwa South,7730382,1007,Isiala Ngwa South Local Government Area,9485481,9485481,1.0,4.02,Requires review; not confirmed as duplicate
+Abia State,SIMILAR_BUT_DIRECTIONAL,Umuahia South,7730388,1017,Umuahia North,7932085,1016,0.85,11.1,Requires review; not confirmed as duplicate
+Abia State,SIMILAR_BUT_DIRECTIONAL,Umuahia South,7730388,1017,Isiala-Ngwa North,7932087,1006,0.4,22.31,Requires review; not confirmed as duplicate
+Abia State,SIMILAR_BUT_DIRECTIONAL,Umuahia South,7730388,1017,Isiala Ngwa North Local Government Area,9485480,9485480,0.4,6.96,Requires review; not confirmed as duplicate
+Abia State,SIMILAR_BUT_DIRECTIONAL,Umuahia North,7932085,1016,Isiala Ngwa South Local Government Area,9485481,9485481,0.47,27.03,Requires review; not confirmed as duplicate
+Abia State,SIMILAR_NAME_REVIEW,Isiala-Ngwa North,7932087,1006,Isiala Ngwa North Local Government Area,9485480,9485480,1.0,15.38,Requires review; not confirmed as duplicate
+Abia State,SIMILAR_BUT_DIRECTIONAL,Isiala-Ngwa North,7932087,1006,Isiala Ngwa South Local Government Area,9485481,9485481,0.88,6.59,Requires review; not confirmed as duplicate
+Abia State,SIMILAR_BUT_DIRECTIONAL,Isiala Ngwa North Local Government Area,9485480,9485480,Isiala Ngwa South Local Government Area,9485481,9485481,0.88,8.98,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Anambra East,7701409,4002,Anambra West,7701530,4003,0.92,12.69,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Awka North,7701412,4005,Awka South,7701413,4006,0.8,15.93,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Awka North,7701412,4005,Idemili South,7701532,4011,0.35,32.24,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Awka North,7701412,4005,Nnewi South,7701534,4015,0.48,45.3,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Awka North,7701412,4005,Orumba South,7701537,4020,0.45,47.29,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Awka North,7701412,4005,Onitsha South,8638046,4018,0.43,33.67,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Awka South,7701413,4006,Idemili North,7701531,4010,0.35,17.23,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Awka South,7701413,4006,Orumba North,7701536,4019,0.45,15.69,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Awka South,7701413,4006,Onitsha North,7873887,4017,0.43,30.08,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Awka South,7701413,4006,Nnewi North,8638038,4014,0.48,29.44,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Idemili North,7701531,4010,Idemili South,7701532,4011,0.85,9.17,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Idemili North,7701531,4010,Nnewi South,7701534,4015,0.5,21.75,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Idemili North,7701531,4010,Orumba South,7701537,4020,0.32,36.12,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Idemili North,7701531,4010,Onitsha South,8638046,4018,0.38,17.26,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Idemili South,7701532,4011,Orumba North,7701536,4019,0.4,14.9,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Idemili South,7701532,4011,Onitsha North,7873887,4017,0.38,20.84,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Idemili South,7701532,4011,Nnewi North,8638038,4014,0.5,7.52,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Nnewi South,7701534,4015,Orumba North,7701536,4019,0.35,23.12,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Nnewi South,7701534,4015,Onitsha North,7873887,4017,0.42,28.75,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Nnewi South,7701534,4015,Nnewi North,8638038,4014,0.82,7.78,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Orumba North,7701536,4019,Orumba South,7701537,4020,0.83,18.47,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Orumba North,7701536,4019,Onitsha South,8638046,4018,0.48,34.48,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Orumba South,7701537,4020,Onitsha North,7873887,4017,0.32,50.91,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Orumba South,7701537,4020,Nnewi North,8638038,4014,0.35,35.02,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Onitsha North,7873887,4017,Onitsha South,8638046,4018,0.85,4.52,Requires review; not confirmed as duplicate
+Anambra State,SIMILAR_BUT_DIRECTIONAL,Nnewi North,8638038,4014,Onitsha South,8638046,4018,0.5,19.7,Requires review; not confirmed as duplicate
+Kogi State,SIMILAR_BUT_DIRECTIONAL,Yagba East,7729980,23020,Yagba West,7729981,23021,0.9,29.64,Requires review; not confirmed as duplicate
+Osun State,SIMILAR_BUT_DIRECTIONAL,Ede North,7701466,30007,Ife South,7701472,30014,0.56,57.25,Requires review; not confirmed as duplicate
+Osun State,SIMILAR_BUT_DIRECTIONAL,Ede North,7701466,30007,Ede South,8636370,30008,0.78,7.85,Requires review; not confirmed as duplicate
+Osun State,SIMILAR_BUT_DIRECTIONAL,Ife East,7701471,30012,Atakunmosa West,7730042,30004,0.26,16.27,Requires review; not confirmed as duplicate
+Osun State,SIMILAR_BUT_DIRECTIONAL,Ife East,7701471,30012,Ilesha West,8636375,30019,0.63,33.39,Requires review; not confirmed as duplicate
+Osun State,SIMILAR_BUT_DIRECTIONAL,Ife South,7701472,30014,Ife North,8636377,30013,0.78,18.39,Requires review; not confirmed as duplicate
+Osun State,SIMILAR_BUT_DIRECTIONAL,Atakunmosa East,7730030,30003,Atakunmosa West,7730042,30004,0.93,11.66,Requires review; not confirmed as duplicate
+Osun State,SIMILAR_BUT_DIRECTIONAL,Atakunmosa East,7730030,30003,Ilesha West,8636375,30019,0.46,21.26,Requires review; not confirmed as duplicate
+Osun State,SIMILAR_BUT_DIRECTIONAL,Atakunmosa West,7730042,30004,Ilesha East,8636376,30018,0.46,15.46,Requires review; not confirmed as duplicate
+Osun State,SIMILAR_BUT_DIRECTIONAL,Ede South,8636370,30008,Ife North,8636377,30013,0.56,43.53,Requires review; not confirmed as duplicate
+Osun State,SIMILAR_BUT_DIRECTIONAL,Ilesha West,8636375,30019,Ilesha East,8636376,30018,0.91,6.51,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibarapa East,7730054,31012,Oyo West,7730062,31030,0.4,51.92,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibarapa East,7730054,31012,Saki West,7730066,31032,0.48,113.49,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibarapa East,7730054,31012,Ibadan South West,7873907,31010,0.55,50.13,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibarapa East,7730054,31012,Ibadan North West,8555718,31008,0.55,48.98,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibarapa North,7730055,31013,Ibadan South West,7873907,31010,0.53,84.52,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibarapa North,7730055,31013,Ibadan South East,7873908,31009,0.53,89.09,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibarapa North,7730055,31013,Ogbomosho South,8636321,31022,0.36,127.82,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Oyo East,7730061,31029,Oyo West,7730062,31030,0.88,23.06,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Oyo East,7730061,31029,Saki West,7730066,31032,0.47,123.12,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Oyo East,7730061,31029,Ibadan South West,7873907,31010,0.4,61.18,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Oyo East,7730061,31029,Ibadan North West,8555718,31008,0.4,56.26,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Oyo West,7730062,31030,Ibadan South East,7873908,31009,0.4,68.12,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Oyo West,7730062,31030,Ibadan North East,7873910,31007,0.4,64.7,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Oyo West,7730062,31030,Saki East,8636065,31031,0.47,88.62,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Saki West,7730066,31032,Ibadan South East,7873908,31009,0.31,160.66,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Saki West,7730066,31032,Ibadan North East,7873910,31007,0.38,158.77,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Saki West,7730066,31032,Saki East,8636065,31031,0.89,50.88,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibadan North,7873892,31006,Ibadan South West,7873907,31010,0.69,7.05,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibadan North,7873892,31006,Ibadan South East,7873908,31009,0.69,8.45,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_NAME_REVIEW,Ibadan North,7873892,31006,Ibadan North East,7873910,31007,0.83,6.07,Requires review; not confirmed as duplicate
+Oyo State,POSSIBLE_DUPLICATE_CANDIDATE,Ibadan North,7873892,31006,Ibadan North West,8555718,31008,0.83,2.17,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibadan North,7873892,31006,Ogbomosho South,8636321,31022,0.37,83.12,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibadan South West,7873907,31010,Ibadan South East,7873908,31009,0.94,4.57,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibadan South West,7873907,31010,Ibadan North East,7873910,31007,0.82,7.14,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibadan South West,7873907,31010,Ibadan North West,8555718,31008,0.88,4.93,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibadan South West,7873907,31010,Saki East,8636065,31031,0.31,153.59,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibadan South West,7873907,31010,Ogbomosho North,8636068,31021,0.31,99.82,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibadan South East,7873908,31009,Ibadan North East,7873910,31007,0.88,4.69,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibadan South East,7873908,31009,Ibadan North West,8555718,31008,0.82,7.0,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibadan South East,7873908,31009,Ogbomosho North,8636068,31021,0.31,99.71,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibadan North East,7873910,31007,Ibadan North West,8555718,31008,0.94,5.89,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibadan North East,7873910,31007,Ogbomosho South,8636321,31022,0.31,85.37,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibadan North West,8555718,31008,Saki East,8636065,31031,0.31,149.34,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ibadan North West,8555718,31008,Ogbomosho South,8636321,31022,0.31,85.27,Requires review; not confirmed as duplicate
+Oyo State,SIMILAR_BUT_DIRECTIONAL,Ogbomosho North,8636068,31021,Ogbomosho South,8636321,31022,0.87,9.78,Requires review; not confirmed as duplicate
+Rivers State,SIMILAR_BUT_DIRECTIONAL,Ahoada West,7701495,33003,Ahoada East,8638107,33002,0.91,19.14,Requires review; not confirmed as duplicate
+Rivers State,POSSIBLE_DUPLICATE_CANDIDATE,Ogu Bolo,7730136,33017,Ogu/Bolo Local Government Area,9485477,9485477,1.0,3.01,Requires review; not confirmed as duplicate
+Sokoto State,SIMILAR_BUT_DIRECTIONAL,Sokoto North,7701527,616,Sokoto South,7701528,617,0.83,2.98,Requires review; not confirmed as duplicate
+Benue State,SIMILAR_BUT_DIRECTIONAL,Gwer East,7729905,7007,Gwer West,7730399,7008,0.89,47.21,Requires review; not confirmed as duplicate
+Benue State,POSSIBLE_DUPLICATE_CANDIDATE,Markurdi,7932059,7013,Makurdi Local Government Area,9485482,9485482,0.93,3.97,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Aniocha South,7729915,10002,Ika North East,7729919,10007,0.44,24.15,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Aniocha South,7729915,10002,Isoko North,7729922,10009,0.42,72.53,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Aniocha South,7729915,10002,Oshimili North,7729931,10014,0.3,28.01,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Aniocha South,7729915,10002,Ughelli North,7729938,10019,0.31,83.82,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Aniocha South,7729915,10002,Warri North,7729942,10023,0.42,136.19,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Aniocha South,7729915,10002,Aniocha North,7873883,10001,0.85,25.15,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ethiope West,7729917,10006,Ethiope East,7729918,10005,0.92,38.2,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ethiope West,7729917,10006,Ika North East,7729919,10007,0.38,70.82,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ethiope West,7729917,10006,Ndokwa East,7729925,10011,0.26,90.47,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ethiope East,7729918,10005,Ndokwa West,7729927,10012,0.26,46.13,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ethiope East,7729918,10005,Warri South-West,7729946,10025,0.36,70.77,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ika North East,7729919,10007,Ika South,7729921,10008,0.61,18.9,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ika North East,7729919,10007,Isoko South,7729923,10010,0.48,94.5,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ika North East,7729919,10007,Ndokwa West,7729927,10012,0.48,51.9,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ika North East,7729919,10007,Oshimili South,7729934,10015,0.36,45.93,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ika North East,7729919,10007,Ughelli South,7729939,10020,0.37,105.31,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ika North East,7729919,10007,Warri South,7729943,10024,0.4,101.6,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ika North East,7729919,10007,Warri South-West,7729946,10025,0.6,129.9,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ika South,7729921,10008,Isoko North,7729922,10009,0.5,72.76,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ika South,7729921,10008,Oshimili North,7729931,10014,0.43,59.45,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ika South,7729921,10008,Ughelli North,7729938,10019,0.45,73.89,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ika South,7729921,10008,Warri North,7729942,10023,0.5,99.52,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ika South,7729921,10008,Aniocha North,7873883,10001,0.55,44.58,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Isoko North,7729922,10009,Isoko South,7729923,10010,0.82,16.04,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Isoko North,7729922,10009,Oshimili South,7729934,10015,0.4,80.18,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Isoko North,7729922,10009,Ughelli South,7729939,10020,0.42,37.27,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Isoko North,7729922,10009,Warri South,7729943,10024,0.45,69.7,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Isoko North,7729922,10009,Warri South-West,7729946,10025,0.37,95.23,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Isoko South,7729923,10010,Oshimili North,7729931,10014,0.32,114.91,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Isoko South,7729923,10010,Ughelli North,7729938,10019,0.33,23.32,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Isoko South,7729923,10010,Warri North,7729942,10023,0.36,117.7,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Isoko South,7729923,10010,Aniocha North,7873883,10001,0.42,112.27,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ndokwa East,7729925,10011,Ndokwa West,7729927,10012,0.91,17.15,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ndokwa East,7729925,10011,Warri South-West,7729946,10025,0.44,126.92,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Oshimili North,7729931,10014,Oshimili South,7729934,10015,0.86,25.97,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Oshimili North,7729931,10014,Ughelli South,7729939,10020,0.52,133.19,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Oshimili North,7729931,10014,Warri South,7729943,10024,0.4,138.91,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Oshimili North,7729931,10014,Warri South-West,7729946,10025,0.33,167.85,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Oshimili South,7729934,10015,Ughelli North,7729938,10019,0.52,95.31,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Oshimili South,7729934,10015,Warri North,7729942,10023,0.4,157.1,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Oshimili South,7729934,10015,Aniocha North,7873883,10001,0.44,36.23,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ughelli North,7729938,10019,Ughelli South,7729939,10020,0.85,21.53,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ughelli North,7729938,10019,Warri South,7729943,10024,0.42,49.74,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ughelli North,7729938,10019,Warri South-West,7729946,10025,0.34,74.62,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ughelli South,7729939,10020,Warri North,7729942,10023,0.42,95.7,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Ughelli South,7729939,10020,Aniocha North,7873883,10001,0.38,127.11,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Warri North,7729942,10023,Warri South,7729943,10024,0.82,47.53,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Warri North,7729942,10023,Warri South-West,7729946,10025,0.67,44.2,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Warri South,7729943,10024,Aniocha North,7873883,10001,0.33,127.25,Requires review; not confirmed as duplicate
+Delta State,SIMILAR_BUT_DIRECTIONAL,Warri South-West,7729946,10025,Aniocha North,7873883,10001,0.28,155.73,Requires review; not confirmed as duplicate
+Imo State,POSSIBLE_DUPLICATE_CANDIDATE,Mbatoli,7729953,17011,Mbaitoli Local Government Area,9485478,9485478,0.93,2.01,Requires review; not confirmed as duplicate
+Imo State,SIMILAR_BUT_DIRECTIONAL,Oru East,7729960,17022,Oru West,7729961,17023,0.88,6.8,Requires review; not confirmed as duplicate
+Imo State,SIMILAR_BUT_DIRECTIONAL,Oru East,7729960,17022,Owerri West,7729962,17026,0.63,30.47,Requires review; not confirmed as duplicate
+Imo State,SIMILAR_BUT_DIRECTIONAL,Ideato North,8638293,17005,Ideato South,8638294,17006,0.83,8.86,Requires review; not confirmed as duplicate
+Imo State,SIMILAR_BUT_DIRECTIONAL,Ideato South,8638294,17006,Owerri North,8638331,17025,0.33,39.05,Requires review; not confirmed as duplicate
+Adamawa State,SIMILAR_BUT_DIRECTIONAL,Mubi North,8659799,2014,Mubi South,8659800,2015,0.8,18.1,Requires review; not confirmed as duplicate
+Adamawa State,SIMILAR_BUT_DIRECTIONAL,Mubi North,8659799,2014,Yola South,8659812,2021,0.3,161.8,Requires review; not confirmed as duplicate
+Adamawa State,SIMILAR_BUT_DIRECTIONAL,Mubi South,8659800,2015,Yola North,8659811,2020,0.4,161.95,Requires review; not confirmed as duplicate
+Adamawa State,SIMILAR_BUT_DIRECTIONAL,Yola North,8659811,2020,Yola South,8659812,2021,0.8,20.36,Requires review; not confirmed as duplicate
+Ebonyi State,SIMILAR_BUT_DIRECTIONAL,Afikpo North,7730004,11002,Afikpo South,8643695,11003,0.83,16.09,Requires review; not confirmed as duplicate
+Ebonyi State,SIMILAR_BUT_DIRECTIONAL,Afikpo North,7730004,11002,Ezza South,8659716,11006,0.36,25.83,Requires review; not confirmed as duplicate
+Ebonyi State,SIMILAR_BUT_DIRECTIONAL,Afikpo South,8643695,11003,Ezza North,8659713,11005,0.36,50.6,Requires review; not confirmed as duplicate
+Ebonyi State,SIMILAR_BUT_DIRECTIONAL,Ezza North,8659713,11005,Ezza South,8659716,11006,0.8,17.46,Requires review; not confirmed as duplicate
+Enugu State,SIMILAR_BUT_DIRECTIONAL,Enugu East,7730007,14003,Nkanu West,7932082,14012,0.6,24.87,Requires review; not confirmed as duplicate
+Enugu State,SIMILAR_BUT_DIRECTIONAL,Igbo-Eze-North,7730008,14008,Enugu South,7873926,14005,0.32,66.13,Requires review; not confirmed as duplicate
+Enugu State,SIMILAR_BUT_DIRECTIONAL,Igbo-Eze-North,7730008,14008,Igbo-Eze-South,8659737,14009,0.86,10.72,Requires review; not confirmed as duplicate
+Enugu State,SIMILAR_BUT_DIRECTIONAL,Enugu South,7873926,14005,Enugu North,8659740,14004,0.82,6.48,Requires review; not confirmed as duplicate
+Enugu State,SIMILAR_BUT_DIRECTIONAL,Nkanu East,7873938,14011,Nkanu West,7932082,14012,0.9,12.74,Requires review; not confirmed as duplicate
+Enugu State,SIMILAR_BUT_DIRECTIONAL,Igbo-Eze-South,8659737,14009,Enugu North,8659740,14004,0.32,57.46,Requires review; not confirmed as duplicate
+Kebbi State,SIMILAR_NAME_REVIEW,Yauri,7730013,520,Yauri Local Government Area,9492098,9492098,1.0,36.83,Requires review; not confirmed as duplicate
+Kebbi State,POSSIBLE_DUPLICATE_CANDIDATE,Koko-Besse,7873915,513,Koko/Besse Local Government Area,9485472,9485472,1.0,3.55,Requires review; not confirmed as duplicate
+Plateau State,SIMILAR_BUT_DIRECTIONAL,Langtang North,8634507,32009,Jos South,8634513,32006,0.35,133.27,Requires review; not confirmed as duplicate
+Plateau State,SIMILAR_BUT_DIRECTIONAL,Langtang North,8634507,32009,Langtang South,8634539,32010,0.86,50.5,Requires review; not confirmed as duplicate
+Plateau State,SIMILAR_BUT_DIRECTIONAL,Jos South,8634513,32006,Jos North,8634514,32005,0.78,21.78,Requires review; not confirmed as duplicate
+Plateau State,SIMILAR_BUT_DIRECTIONAL,Jos North,8634514,32005,Langtang South,8634539,32010,0.26,178.97,Requires review; not confirmed as duplicate
+Yobe State,POSSIBLE_DUPLICATE_CANDIDATE,Borsari,7730050,702,Bursari Local Government Area,9485484,9485484,0.86,2.32,Requires review; not confirmed as duplicate
+Kaduna State,SIMILAR_BUT_DIRECTIONAL,Kaduna South,7871253,19010,Kaduna North,7871255,19009,0.83,11.62,Requires review; not confirmed as duplicate
+Kaduna State,SIMILAR_NAME_REVIEW,Kauru,8634544,19014,Kajuru,8634545,19012,0.91,48.04,Requires review; not confirmed as duplicate
+Ogun State,SIMILAR_BUT_DIRECTIONAL,Egbado North,8636323,28004,Egbado South,8636324,28005,0.83,39.18,Requires review; not confirmed as duplicate
+Ogun State,SIMILAR_BUT_DIRECTIONAL,Egbado North,8636323,28004,Abeokuta South,8636330,28002,0.38,48.18,Requires review; not confirmed as duplicate
+Ogun State,SIMILAR_BUT_DIRECTIONAL,Egbado South,8636324,28005,Abeokuta North,8636329,28001,0.38,53.31,Requires review; not confirmed as duplicate
+Ogun State,SIMILAR_BUT_DIRECTIONAL,Egbado South,8636324,28005,Remo North,8636332,28019,0.55,87.71,Requires review; not confirmed as duplicate
+Ogun State,SIMILAR_BUT_DIRECTIONAL,Egbado South,8636324,28005,Ijebu North,8636333,28009,0.43,113.58,Requires review; not confirmed as duplicate
+Ogun State,SIMILAR_BUT_DIRECTIONAL,Egbado South,8636324,28005,Ijebu North East,8636334,28010,0.36,117.59,Requires review; not confirmed as duplicate
+Ogun State,SIMILAR_BUT_DIRECTIONAL,Abeokuta North,8636329,28001,Abeokuta South,8636330,28002,0.86,22.23,Requires review; not confirmed as duplicate
+Ogun State,SIMILAR_BUT_DIRECTIONAL,Abeokuta South,8636330,28002,Remo North,8636332,28019,0.5,44.57,Requires review; not confirmed as duplicate
+Ogun State,SIMILAR_BUT_DIRECTIONAL,Abeokuta South,8636330,28002,Ijebu North,8636333,28009,0.32,70.26,Requires review; not confirmed as duplicate
+Ogun State,SIMILAR_BUT_DIRECTIONAL,Abeokuta South,8636330,28002,Ijebu North East,8636334,28010,0.27,79.44,Requires review; not confirmed as duplicate
+Kwara State,SIMILAR_BUT_DIRECTIONAL,Ilorin West,7873900,24008,Ilorin East,8635064,24006,0.91,24.36,Requires review; not confirmed as duplicate
+Ondo State,SIMILAR_BUT_DIRECTIONAL,Ondo West,8636750,29016,Ondo East,8636751,29015,0.89,25.14,Requires review; not confirmed as duplicate
+Ondo State,SIMILAR_BUT_DIRECTIONAL,Ondo West,8636750,29016,Akoko South East,8636759,29003,0.48,136.16,Requires review; not confirmed as duplicate
+Ondo State,SIMILAR_BUT_DIRECTIONAL,Ondo West,8636750,29016,Akoko North East,8636760,29001,0.48,130.46,Requires review; not confirmed as duplicate
+Ondo State,SIMILAR_BUT_DIRECTIONAL,Ondo East,8636751,29015,Akoko South West,8636758,29004,0.48,87.84,Requires review; not confirmed as duplicate
+Ondo State,SIMILAR_BUT_DIRECTIONAL,Ondo East,8636751,29015,Akoko North West,8636761,29002,0.48,110.37,Requires review; not confirmed as duplicate
+Ondo State,SIMILAR_BUT_DIRECTIONAL,Akure South,8636754,29006,Akure North,8636755,29005,0.82,15.13,Requires review; not confirmed as duplicate
+Ondo State,SIMILAR_BUT_DIRECTIONAL,Akure South,8636754,29006,Akoko North East,8636760,29001,0.37,77.45,Requires review; not confirmed as duplicate
+Ondo State,SIMILAR_BUT_DIRECTIONAL,Akure South,8636754,29006,Akoko North West,8636761,29002,0.37,82.58,Requires review; not confirmed as duplicate
+Ondo State,SIMILAR_BUT_DIRECTIONAL,Akure North,8636755,29005,Akoko South West,8636758,29004,0.37,44.81,Requires review; not confirmed as duplicate
+Ondo State,SIMILAR_BUT_DIRECTIONAL,Akure North,8636755,29005,Akoko South East,8636759,29003,0.37,68.38,Requires review; not confirmed as duplicate
+Ondo State,SIMILAR_BUT_DIRECTIONAL,Akoko South West,8636758,29004,Akoko South East,8636759,29003,0.94,24.03,Requires review; not confirmed as duplicate
+Ondo State,SIMILAR_BUT_DIRECTIONAL,Akoko South West,8636758,29004,Akoko North East,8636760,29001,0.81,19.25,Requires review; not confirmed as duplicate
+Ondo State,SIMILAR_BUT_DIRECTIONAL,Akoko South West,8636758,29004,Akoko North West,8636761,29002,0.88,29.19,Requires review; not confirmed as duplicate
+Ondo State,SIMILAR_BUT_DIRECTIONAL,Akoko South East,8636759,29003,Akoko North East,8636760,29001,0.88,16.53,Requires review; not confirmed as duplicate
+Ondo State,SIMILAR_BUT_DIRECTIONAL,Akoko South East,8636759,29003,Akoko North West,8636761,29002,0.81,27.99,Requires review; not confirmed as duplicate
+Ondo State,SIMILAR_BUT_DIRECTIONAL,Akoko North East,8636760,29001,Akoko North West,8636761,29002,0.94,12.75,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Ovia South-West,7873877,12015,Ovia North-East,7873878,12014,0.8,43.83,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Ovia South-West,7873877,12015,Esan North-East,8636768,12003,0.47,130.5,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Ovia South-West,7873877,12015,Esan South-East,8636769,12005,0.73,134.68,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Ovia South-West,7873877,12015,Owan East,8636771,12016,0.5,113.78,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Ovia South-West,7873877,12015,Etsako East,8636773,12008,0.31,162.62,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Ovia North-East,7873878,12014,Esan West,8636766,12006,0.42,60.69,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Ovia North-East,7873878,12014,Esan South-East,8636769,12005,0.53,99.17,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Ovia North-East,7873878,12014,Owan West,8636770,12017,0.5,46.95,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Ovia North-East,7873878,12014,Etsako West,8636774,12009,0.38,88.84,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Esan West,8636766,12006,Esan North-East,8636768,12003,0.67,31.33,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Esan West,8636766,12006,Esan South-East,8636769,12005,0.67,39.2,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Esan West,8636766,12006,Owan East,8636771,12016,0.67,41.5,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Esan West,8636766,12006,Etsako East,8636773,12008,0.7,73.13,Requires review; not confirmed as duplicate
+Edo,SIMILAR_NAME_REVIEW,Esan Central,8636767,12004,Etsako Central,8636775,12007,0.85,45.74,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Esan North-East,8636768,12003,Esan South-East,8636769,12005,0.87,20.65,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Esan North-East,8636768,12003,Owan West,8636770,12017,0.5,58.81,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Esan North-East,8636768,12003,Etsako West,8636774,12009,0.23,29.03,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Esan South-East,8636769,12005,Owan West,8636770,12017,0.5,74.71,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Esan South-East,8636769,12005,Etsako West,8636774,12009,0.23,49.66,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Owan West,8636770,12017,Owan East,8636771,12016,0.89,23.43,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Owan West,8636770,12017,Etsako East,8636773,12008,0.4,73.39,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Owan East,8636771,12016,Etsako West,8636774,12009,0.5,24.78,Requires review; not confirmed as duplicate
+Edo,SIMILAR_BUT_DIRECTIONAL,Etsako East,8636773,12008,Etsako West,8636774,12009,0.91,31.8,Requires review; not confirmed as duplicate
+Ekiti State,SIMILAR_BUT_DIRECTIONAL,Ekiti West,8636731,13005,Ekiti East,8636738,13003,0.9,70.82,Requires review; not confirmed as duplicate
+Ekiti State,SIMILAR_BUT_DIRECTIONAL,Ekiti East,8636738,13003,Ekiti South-West,8636745,13004,0.69,72.4,Requires review; not confirmed as duplicate

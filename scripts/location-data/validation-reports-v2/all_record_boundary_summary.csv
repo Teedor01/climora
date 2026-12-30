@@ -1,0 +1,73 @@
+﻿state,source_adm2_records,official_boundary_polygons,exact_name_matches,unmatched_names,ambiguous_names,inside_named_boundary,outside_named_boundary,unmatched_with_spatial_candidate,without_containing_boundary,invalid_coordinates
+Abia,0,17,0,0,0,0,0,0,0,0
+Abia State,19,0,17,2,0,15,2,2,0,0
+Adamawa,0,21,0,0,0,0,0,0,0,0
+Adamawa State,21,0,19,2,0,17,2,2,0,0
+Akwa Ibom,0,31,0,0,0,0,0,0,0,0
+Akwa Ibom State,31,0,31,0,0,31,0,0,0,0
+Anambra,0,21,0,0,0,0,0,0,0,0
+Anambra State,21,0,21,0,0,21,0,0,0,0
+Bauchi,0,20,0,0,0,0,0,0,0,0
+Bauchi State,20,0,20,0,0,20,0,0,0,0
+Bayelsa,0,8,0,0,0,0,0,0,0,0
+Bayelsa State,8,0,8,0,0,8,0,0,0,0
+Benue,0,23,0,0,0,0,0,0,0,0
+Benue State,25,0,23,2,0,23,0,2,0,0
+Borno,0,27,0,0,0,0,0,0,0,0
+Borno State,27,0,27,0,0,27,0,0,0,0
+Cross River,0,18,0,0,0,0,0,0,0,0
+Cross River State,18,0,17,1,0,16,1,1,0,0
+Delta,0,25,0,0,0,0,0,0,0,0
+Delta State,25,0,25,0,0,25,0,0,0,0
+Ebonyi,0,13,0,0,0,0,0,0,0,0
+Ebonyi State,13,0,13,0,0,13,0,0,0,0
+Edo,18,18,17,1,0,17,0,1,0,0
+Ekiti,0,16,0,0,0,0,0,0,0,0
+Ekiti State,16,0,14,2,0,14,0,2,0,0
+Enugu,0,17,0,0,0,0,0,0,0,0
+Enugu State,17,0,17,0,0,17,0,0,0,0
+Federal Capital Territory,6,6,5,1,0,5,0,1,0,0
+Gombe,0,11,0,0,0,0,0,0,0,0
+Gombe State,11,0,11,0,0,11,0,0,0,0
+Imo,0,27,0,0,0,0,0,0,0,0
+Imo State,28,0,27,1,0,27,0,1,0,0
+Jigawa,0,27,0,0,0,0,0,0,0,0
+Jigawa State,27,0,23,4,0,22,1,4,0,0
+Kaduna,0,23,0,0,0,0,0,0,0,0
+Kaduna State,23,0,20,3,0,20,0,3,0,0
+Kano,0,44,0,0,0,0,0,0,0,0
+Kano State,44,0,43,1,0,42,1,1,0,0
+Katsina,0,34,0,0,0,0,0,0,0,0
+Katsina State,34,0,34,0,0,34,0,0,0,0
+Kebbi,0,21,0,0,0,0,0,0,0,0
+Kebbi State,23,0,23,0,0,22,1,0,0,0
+Kogi,0,21,0,0,0,0,0,0,0,0
+Kogi State,21,0,20,1,0,20,0,1,0,0
+Kwara,0,16,0,0,0,0,0,0,0,0
+Kwara State,16,0,16,0,0,16,0,0,0,0
+Lagos,0,20,0,0,0,0,0,0,0,0
+Lagos State,22,0,21,1,0,20,1,1,0,0
+Nasarawa,0,13,0,0,0,0,0,0,0,0
+Nasarawa State,13,0,12,1,0,12,0,1,0,0
+Niger,0,25,0,0,0,0,0,0,0,0
+Niger State,25,0,25,0,0,25,0,0,0,0
+Ogun,0,20,0,0,0,0,0,0,0,0
+Ogun State,20,0,20,0,0,20,0,0,0,0
+Ondo,0,18,0,0,0,0,0,0,0,0
+Ondo State,18,0,18,0,0,18,0,0,0,0
+Osun,0,30,0,0,0,0,0,0,0,0
+Osun State,30,0,28,2,0,27,1,2,0,0
+Oyo,0,33,0,0,0,0,0,0,0,0
+Oyo State,33,0,32,1,0,28,4,1,0,0
+Plateau,0,17,0,0,0,0,0,0,0,0
+Plateau State,17,0,16,1,0,16,0,1,0,0
+Rivers,0,23,0,0,0,0,0,0,0,0
+Rivers State,24,0,22,2,0,21,1,2,0,0
+Sokoto,0,23,0,0,0,0,0,0,0,0
+Sokoto State,23,0,23,0,0,22,1,0,0,0
+Taraba,0,16,0,0,0,0,0,0,0,0
+Taraba State,16,0,16,0,0,16,0,0,0,0
+Yobe,0,17,0,0,0,0,0,0,0,0
+Yobe State,18,0,16,2,0,16,0,2,0,0
+Zamfara,0,14,0,0,0,0,0,0,0,0
+Zamfara State,14,0,13,1,0,13,0,1,0,0
