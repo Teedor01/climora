@@ -7,7 +7,7 @@
 | Status | **Approved architectural baseline** |
 | Approved by | Climora project team |
 | Approval date | 1.0 not recorded. 2.0 and 3.0 recorded 26 December 2026. |
-| Revision date | 26 December 2026 |
+| Revision date | 30 December 2026. Version 3.0 is the approved baseline, 3.1 awaits approval |
 | Document owner | System Architect |
 
 ## Version history
@@ -17,6 +17,7 @@
 | 1.0 | Approved architectural baseline |
 | 2.0 | Trained ML model as primary recommendation engine (ADR-14 supersedes ADR-09) |
 | 3.0 | Proactive Smart Alerts (ADR-15), model outputs kept in the backend and failure responses (ADR-16), single repository (OD-25) |
+| 3.1 (proposed, 30 December 2026) | PHP 8.4.1 minimum recorded (OD-08 still pending). Staging environment with mandatory HTTPS, pre-migration backup and rollback. Health check placement and clock skew. Worker listens on `default` until other queues have jobs. Notification default approval recorded as pending. Historical implementation log restored |
 
 ## Change control
 

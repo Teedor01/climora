@@ -353,13 +353,11 @@ A successful response should return HTTP status code `200` and JSON similar to:
 
 ```json
 {
-    "status": "ok",
-    "application": "Climora",
-    "message": "Climora backend is running."
+    "status": "ok"
 }
 ```
 
-The endpoint confirms that the Laravel application is responding. It is a basic application health check and does not independently verify database availability, queue processing, scheduled tasks or environmental data freshness.
+The endpoint confirms that the application responds and can query the database. It returns `503` with `"status": "degraded"` if it cannot. Scheduler and queue checks are off locally (`HEALTH_CHECK_HEARTBEATS=false`).
 
 To verify the database connection, use the migration status command from the `backend/` directory:
 
@@ -429,7 +427,7 @@ Confirm that the terminal is inside the `backend/` directory before running Comp
 - The `public/build` directory contains generated frontend build assets.
 - Database changes should be introduced through Laravel migrations.
 - Local database credentials must not be shared in source code or public project documentation.
-- The `/health` endpoint currently provides a basic response check, not comprehensive operational monitoring.
+- The `/health` endpoint does not yet check weather data freshness.
 - Changes to the backend architecture, database design and API contracts should follow the project documentation and the project manager's approved scope.
 
 ---

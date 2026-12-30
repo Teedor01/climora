@@ -76,6 +76,20 @@ Channel identifiers are permanent. Once a channel exists on a phone, only the us
 
 The app creates the channels at first launch, before any notification is shown.
 
+### Approval pending: notification defaults
+
+Version 3.0 changed two user-facing defaults. No product or UI approval of these specific values is recorded. The app has no notification channels yet, and this must be settled before it creates them, because importance cannot be changed by the app afterwards.
+
+| Change | Before | Now |
+|---|---|---|
+| Default `min_notify_severity` | `warning` | `info` |
+| Importance of channel `alerts_info` | Low | Default |
+
+| Approval | Name | Date | Decision |
+|---|---|---|---|
+| Product | Pending | Pending | Pending |
+| UI/UX | Pending | Pending | Pending |
+
 ## 6. Receiving and showing
 
 | Situation | Behaviour |
