@@ -46,6 +46,8 @@ No task runs every minute except the heartbeat, and no user-facing action waits 
 | Graceful stop | Supervisor waits long enough for a running job to finish |
 | Deploys | Each deployment runs `queue:restart` |
 
+**Current state.** The only job that exists is the queue heartbeat, dispatched to `default`, so the staging worker runs `--queue=default`. The `push`, `alerts` and `weather` queues above are the design. The change that adds the first job for one of them must also add the queue to `deploy/staging/supervisor.conf`.
+
 ## Job policies
 
 Jobs receive identifiers, never whole models or user data, and load fresh data when they run.
@@ -82,8 +84,8 @@ Alerts caught in an outage are delayed, not lost. A push older than 30 minutes i
 | Check | Degraded when |
 |---|---|
 | Database | A trivial query fails |
-| Scheduler | The scheduler heartbeat is older than 3 minutes |
-| Queue | The queue heartbeat is older than 15 minutes |
+| Scheduler | The scheduler heartbeat is older than 3 minutes, or dated more than 30 seconds in the future |
+| Queue | The queue heartbeat is older than 15 minutes, or dated more than 30 seconds in the future |
 | Weather freshness | No active cell has a snapshot newer than 3 hours |
 
 An external uptime monitor polls about every 5 minutes (ASSUMPTION, OD-15) and emails the team.
