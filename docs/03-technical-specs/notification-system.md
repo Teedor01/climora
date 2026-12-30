@@ -51,15 +51,18 @@ Messages are **data messages** with high priority. The app builds the visible no
 | `notification_id` | Id of the inbox item |
 | `severity` | `info`, `warning` or `critical` |
 | `title`, `body` | Text already rendered in the user's units. **Never contains the place name** or any personal data |
-| `tag` | The dedupe key, so a repeated message replaces the earlier notification instead of stacking |
+| `tag` | The replacement tag, so newer advice replaces the earlier notification |
+| `phase`, `valid_until` | `prepare` or `act`, and when the message expires |
 | `route` | An in-app destination such as `alerts/42`. The app maps it to an internal screen and ignores unknown routes |
 
 | Request setting | Value |
 |---|---|
 | Priority | High |
-| Time-to-live | 2 hours (ASSUMPTION). An old warning has no value. The inbox still holds it |
+| Time-to-live | 2 hours or until `valid_until`, whichever is sooner (ASSUMPTION). The inbox still holds it |
 | Android configuration | The exact request fields follow the Firebase documentation confirmed in the spike (OD-06) |
 | Size | Small. Identifiers and short text only |
+
+Alert `title` and `body` describe what is happening or expected and what to do, from reviewed templates suited to the delivery time ([Smart Alerts](../02-architecture/smart-alerts.md)). Payloads never carry model outputs.
 
 ## 5. Notification channels
 
@@ -69,7 +72,7 @@ Channel identifiers are permanent. Once a channel exists on a phone, only the us
 |---|---|---|---|
 | `alerts_critical` | Critical alerts | Severity `critical` | High |
 | `alerts_warning` | Warnings | Severity `warning` | Default |
-| `alerts_info` | Information | Severity `info` and future briefing notifications | Low |
+| `alerts_info` | Advice and preparation | Severity `info` and future briefing notifications | Default |
 
 The app creates the channels at first launch, before any notification is shown.
 
@@ -89,13 +92,14 @@ The app creates the channels at first launch, before any notification is shown.
 
 | Check | Failing result |
 |---|---|
+| The message has not expired or been superseded | No push. Reason `expired` |
 | User has `push_enabled` | No push. Reason `push_disabled` |
 | Alert severity is at or above `min_notify_severity` | No push. Reason `below_min_severity` |
 | User has at least one active push registration | No push. Reason `no_registration` |
 | The installation reports notifications enabled | No push to that installation. Reason `os_notifications_disabled` |
 | Local time is outside quiet hours | Held. Reason `quiet_hours` |
 
-Quiet hours use the effective timezone, which is the location timezone when a location exists. A window that crosses midnight, such as 22:00 to 07:00, counts as inside when the time is at or after the start or before the end. Quiet hours hold pushes for every severity, because an override setting is not in the agreed scope (OD-16). Held alerts are released by `ReleaseHeldNotifications` every 15 minutes: for a notification held for quiet hours that is under 12 hours old, whose alert is still active and whose user is now outside quiet hours, it queues one push and clears the reason. If the alert has cleared, the item stays in history as suppressed. Changing location resets alert states so no alert is evaluated against the old timezone.
+Quiet hours use the effective timezone, which is the location timezone when a location exists. A window that crosses midnight, such as 22:00 to 07:00, counts as inside when the time is at or after the start or before the end. Quiet hours hold pushes for every severity, because an override setting is not in the agreed scope (OD-16). Held alerts are released by `ReleaseHeldNotifications` every 15 minutes: for a notification held for quiet hours that is under 12 hours old, that has not expired or been superseded and whose user is now outside quiet hours, `AlertComposer` re-composes it for the current time and it queues one push and clears the reason. If the alert has cleared, the item stays in history as suppressed. Changing location resets alert states so no alert is evaluated against the old timezone.
 
 ## 8. Retries, delivery status and history
 

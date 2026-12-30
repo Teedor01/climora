@@ -27,7 +27,7 @@ Weather reaches users through stored snapshots. A scheduled job fetches each act
 | Weather freshness | Fresh up to 90 minutes, stale from 90 minutes to 6 hours, expired after 6 hours |
 | Air-quality freshness | Fresh up to 9 hours, stale from 9 to 24 hours, expired after 24 hours |
 | Expired data | The API reports the expired state, hides figures and recommendations, and the app shows the last update time |
-| Effect on alerts | Alerts are evaluated only when a new snapshot is stored, so old data can never raise a new alert |
+| Effect on alerts | Alerts are evaluated only from a fresh snapshot. Stale data raises nothing new and the app says alerting is paused |
 
 ### Internal data format
 
@@ -66,10 +66,14 @@ Bounds describe physical plausibility. They are ASSUMPTIONS and not provider lim
 |---|---|---|
 | Raw measurement | Temperature 36.4 degrees Celsius | Provider, validated by the adapter |
 | Derived condition | Heat band: high | `ConditionDeriver` (pure function) |
-| Recommendation or alert decision | Suggest light clothing and extra water. Heat warning episode opened | Briefing rules and the alert state machine |
+| Recommendation | Model scores for labels such as `hydrate` | Trained model |
+| Alert decision | Heat expected this afternoon | Alert state machine |
+| Alert guidance | Light clothing, carry water | `AlertComposer` templates |
 | User-facing message | Text and icon in the user's units | Templates and the app |
 
-Only raw measurements come from outside. Every later stage is deterministic code that Climora owns and can test.
+Only weather data comes from outside. Validation, derived conditions and alert decisions are deterministic code. Recommendations are predictions of a versioned model ([Recommendation model](recommendation-model.md)).
+
+Training data is not part of the application database. Its structure and provenance are in [Recommendation model](recommendation-model.md#6-dataset), and no user data is used to train the model.
 
 ## 3. Air quality
 
@@ -80,7 +84,7 @@ Air quality is a separate feature, not part of weather.
 | Source | Open-Meteo Air Quality API. For Nigeria this is CAMS global model output at about 0.4 degrees (roughly 45 km), 3-hourly. It is model output and not station measurement |
 | Opt-in | Off by default. Enabled in Settings |
 | Labelling | Always shown as a modelled estimate with its grid size |
-| Use in decisions | Informational only. It may appear on Home, My Environment and as a precaution line in the briefing. No alert rule uses it in the MVP |
+| Use in decisions | Informational only. Shown on Home, My Environment and as a briefing notice without advice (OD-35). No alert rule uses it in the MVP |
 | Scale | US AQI bands by default (ASSUMPTION, OD-09) |
 | Failure | Hidden when unavailable. It never blocks weather |
 
@@ -92,6 +96,7 @@ Periods are ASSUMPTIONS to be confirmed (OD-12).
 |---|---|---|
 | Weather and air-quality snapshots | 7 days. The forecast column is cleared after 24 hours | Scheduled prune command |
 | Daily briefings | 30 days | Scheduled prune command |
+| Model scores (internal) | 30 days, with their briefing row. Not exported | Scheduled prune command |
 | Notifications and deliveries | 90 days. Users can also delete their own history | Scheduled prune command |
 | Inactive push registrations | 30 days after deactivation | Scheduled prune command |
 | Expired and revoked access tokens | Removed on a schedule | Scheduled prune of expired tokens (UNVERIFIED command name, confirm in Sanctum documentation) |
@@ -104,13 +109,11 @@ Periods are ASSUMPTIONS to be confirmed (OD-12).
 
 Deleting an account runs a queued job that removes the user row. Foreign key cascades remove every user-owned row, and the job revokes all access tokens. Snapshots are unaffected because they contain no user data.
 
-The intended isolation model uses multiple layers: `user_id` on every user-owned table, controllers loading records only through the signed-in user's relationships, and policies that check ownership again. These controller and policy layers must be implemented for the relevant endpoints.
+Isolation rests on three required layers: `user_id` on every user-owned table, controllers loading records only through the signed-in user's relationships, and policies that check ownership again.
 
-The database currently enforces alert-state ownership: the combination of `user_id` and `alert_rule_id` must reference an alert rule belonging to that same user.
+Automated endpoint-isolation tests must verify that a user cannot access another user's records and expect a not-found or forbidden response. These controller, policy and endpoint-test requirements remain outstanding until the relevant endpoints are implemented.
 
-Endpoint-level isolation tests must be added as user-owned endpoints are implemented. They should verify that a user cannot access another user's records and should expect a not-found or forbidden response.
-
-Current model relationship tests verify that an alert state cannot reference another user's alert rule.
+The current database foundation additionally enforces alert-state ownership: the combination of `user_id` and `alert_rule_id` must reference an alert rule belonging to the same user. Model relationship tests verify this database ownership constraint.
 
 ## 6. Backup and recovery
 

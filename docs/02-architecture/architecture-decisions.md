@@ -6,6 +6,7 @@ The architecture recorded here is approved by the project team.
 |---|---|
 | Accepted | Approved and binding. Changes follow [change control](../DOCUMENT-CONTROL.md#change-control) |
 | Deferred | An implementation selection outside the approved baseline, made during delivery |
+| Superseded | Replaced by a later decision. Kept for history, not binding |
 
 ## Decision index
 
@@ -18,12 +19,14 @@ The architecture recorded here is approved by the project team.
 | ADR-05 | Token-based authentication with Laravel Sanctum | Accepted |
 | ADR-06 | Firebase Cloud Messaging for Android push | Accepted |
 | ADR-07 | Laravel Scheduler and Queues with database drivers | Accepted |
-| ADR-09 | Rule-based recommendations instead of machine learning | Accepted |
+| ADR-09 | Rule-based recommendations instead of machine learning | Superseded by ADR-14 |
 | ADR-10 | Open-Meteo as the weather provider | Accepted |
 | ADR-11 | Single VPS hosting for the backend | Accepted |
 | ADR-12 | Native Android client technology | Accepted |
 | ADR-13 | APK distribution and update channel | Deferred |
-| ADR-14 | PHP 8.4.1 minimum | Accepted |
+| ADR-14 | Trained machine learning model for recommendations | Accepted |
+| ADR-15 | Proactive and actionable Smart Alerts | Accepted |
+| ADR-16 | Model outputs stay in the backend; failures are reported as failures | Accepted |
 
 ## ADR-01 Modular monolith instead of microservices
 
@@ -113,7 +116,7 @@ The architecture recorded here is approved by the project team.
 
 | Field | Content |
 |---|---|
-| Status | Accepted |
+| Status | **Superseded** by [ADR-14](#adr-14-trained-machine-learning-model-for-recommendations) |
 | Context | Recommendations and alerts are threshold decisions over a few weather values and affect safety |
 | Options | Deterministic rules. A trained model. Rules with an optional language layer |
 | Decision | Deterministic rules. A language layer for wording only is a future option, isolated from decisions |
@@ -167,21 +170,43 @@ The architecture recorded here is approved by the project team.
 | Decision | The client is distributed as a signed APK. The channel is selected during delivery. Whichever channel is chosen, the app includes the forced-update check described in [Application architecture](application-architecture.md#forced-update) |
 | Needs | Distribution owner, hosting of the APK, signing key custody, update announcement method |
 
-## ADR-14 PHP 8.4.1 minimum
+## ADR-14 Trained machine learning model for recommendations
 
 | Field | Content |
 |---|---|
-| Status | Accepted |
-| Context | The baseline allowed PHP 8.3 (OD-08). The committed lock file holds Symfony 8 packages that require PHP 8.4.1 |
-| Options | Require PHP 8.4.1. Re-resolve dependencies to versions that support 8.3 |
-| Decision | Require PHP 8.4.1 or later in development, CI, staging and production |
-| Reasoning | Keeps the tested lock file and avoids downgrading dependencies |
-| Consequences | The server image must provide PHP 8.4.1 or later. OD-08 is replaced by this record |
-| Revisit when | The chosen operating system cannot provide it |
+| Status | **Accepted** (approval recorded 26 December 2026). Supersedes ADR-09 |
+| Context | The project requires recommendations to come primarily from a trained model, not manually coded weather thresholds and conditions |
+| Options | Keep deterministic rules (ADR-09). A trained model. A model with separately documented safety safeguards |
+| Decision | A trained multi-label model is the primary recommendation engine. A language model is an optional presentation layer that never decides risk and is not required for the MVP. Smart Alerts stay threshold-based and separate. See [Recommendation model](recommendation-model.md) |
+| Reasoning | Project direction. No performance benefit over rules has been demonstrated |
+| Consequences | A labelled dataset is needed and does not exist. Evaluation, versioning and serving are new work. Predictions are less directly explainable than rules. Schedule and safety risk increase |
+| Changes | Principle P4, requirements DB-02, DB-04, DB-05 and NFR-06, the Briefing module, `daily_briefings`, the briefing payload, tests and implementation phases |
+| Not changed | API endpoints, Android architecture, weather pipeline. Smart Alerts are covered by ADR-15. ADR-01 and ADR-11 stand; a separate inference service would need a new decision (OD-29) |
+
+## ADR-15 Proactive and actionable Smart Alerts
+
+| Field | Content |
+|---|---|
+| Status | **Accepted** (approval recorded 26 December 2026) |
+| Context | Alerts that only report a crossed threshold arrive late and do not tell the user what to do |
+| Options | Threshold warnings only. Proactive, time-aware alerts with guidance from reviewed templates. Alerts driven by the recommendation model |
+| Decision | Alerts use current and forecast conditions, prepare the user ahead of time and give guidance suited to the delivery time. Detection and messaging are separate. They stay separate from the ML model ([Smart Alerts](smart-alerts.md)) |
+| Consequences | Preventive trigger values and reviewed advice templates are needed. More notifications, so repetition limits matter. Schema, API and notification changes. Adds a `humidity` condition; `heavy_rain` becomes `rain` |
+
+## ADR-16 Model outputs stay in the backend
+
+| Field | Content |
+|---|---|
+| Status | **Accepted** (approval recorded 26 December 2026) |
+| Context | Raw model outputs are not user information, and a missing result must not look like good news |
+| Decision | No score, probability, confidence value or evaluation output reaches the app or any user-accessible endpoint. A missing recommendation is never presented as safe. A briefing that does not exist returns 404; a generation failure returns 503 |
+| Consequences | Scores are stored apart from user-facing content and excluded from responses and export. Failed generations are recorded |
 
 ## Implementation decisions
 
 These are selections and verifications made during delivery. They do not reopen architecture approval.
+
+> **OD-08 pending review:** the "otherwise 8.3" fallback below no longer works with the locked dependencies. See the [proposed resolution](proposal-od-08-php-runtime.md). It is not approved yet.
 
 | ID | Item | Recommendation or options | Owner role | Needed by |
 |---|---|---|---|---|
@@ -192,9 +217,9 @@ These are selections and verifications made during delivery. They do not reopen 
 | OD-05 | Confirm Open-Meteo fits (non-commercial) and check Nigerian accuracy | Compare with reference observations if available | Data Analyst | Start of Phase 1 |
 | OD-06 | Firebase spike: current Android registration API (token or installation identifier), server request format (including the Android configuration for timely user-visible messages), data message limits, priority behaviour, registration refresh interval | Spike report | Android Developer, Backend Developer | Phase 1 |
 | OD-07 | Package compatibility with Laravel 13: Firebase server library, MySQL minimum version, others | Confirm on project creation. Fall back to direct HTTP calls | System Architect | Phase 1 |
-| OD-08 | PHP version available from the chosen operating system | Must provide 8.4.1 or later (ADR-14) | System Architect | Phase 1 |
+| OD-08 | PHP version available from the chosen operating system | 8.4 if packaged by the OS, otherwise 8.3. Both are inside Laravel 13's supported range | System Architect | Phase 1 |
 | OD-09 | Air-quality display scale and wording | US AQI by default (ASSUMPTION) | Data Analyst | Phase 6 |
-| OD-10 | Sign-off on band edges and alert thresholds | Review against authoritative sources | Data Analyst, AI/ML Engineer | Phase 6 |
+| OD-10 | Sign-off on display bands and alert thresholds | Review against authoritative sources | Data Analyst, AI/ML Engineer | Phase 6 |
 | OD-11 | Privacy: registration and impact assessment thresholds, cross-border transfer rules, breach deadline, minimum account age | Counsel or supervisor review | Business Analyst, Project Lead | Phase 2, before launch |
 | OD-12 | Confirm retention periods | Baseline values in [Data architecture](data-architecture.md#4-data-retention) | Business Analyst | Phase 2 |
 | OD-13 | Who owns infrastructure and CI/CD | DevOps Engineer role. Confirm capacity | Project Lead | Phase 1 |
@@ -208,4 +233,19 @@ These are selections and verifications made during delivery. They do not reopen 
 | OD-22 | Fallback for devices without push (periodic fetch) | FUTURE. Not in the MVP | System Architect | After Phase 7 |
 | OD-23 | Languages | English only is assumed | Business Analyst | Phase 1 |
 | OD-24 | Whether cached data may be shown after the token expires | Default: no. The cache is cleared with the token | Security Engineer | Phase 2 |
-| OD-25 | Repository layout for backend, Android app and documentation | One repository with `android/`, `backend/` and `docs/` | System Architect | Phase 1 |
+| OD-25 | Repository layout | **Settled:** one GitHub repository with `backend/`, `android/` and `docs/`. Release tag naming is open | System Architect | Settled |
+| OD-26 | Training data source, history period, licence, and whether modelled weather is acceptable | **Open.** Check observed data availability first | Data Analyst, AI/ML Engineer | Before dataset work |
+| OD-27 | Label set, category and priority per label, labelling method, provenance, annotators and expert reviewer | **Open.** See [Recommendation model](recommendation-model.md#5-labels) | Data Analyst, AI/ML Engineer, Project Lead | Before labelling |
+| OD-28 | Features, algorithm, split design, acceptance criteria and uncertainty handling | **Partly settled:** multi-label classification (ADR-14). The rest is open | AI/ML Engineer, QA Engineer | Before training |
+| OD-29 | Model serving and integration | **Partly settled:** predictions are made behind the Laravel backend, not on the phone. **Open:** inside the application with an exported model, or a separate inference service (new decision record needed) | System Architect, AI/ML Engineer | Phase 1 assessment, decided before Phase 6 |
+| OD-30 | Model failure and missing inputs | **Partly settled (ADR-16):** 503 on failure, never an all-clear, no invented values. **Open:** any fallback content, and whether to predict with missing features | System Architect, AI/ML Engineer | Before Phase 6 |
+| OD-31 | Safety safeguards | **Partly settled:** Smart Alerts are independent and give guidance (ADR-15); a language model cannot override. **Open:** a minimum-advice override in the briefing | Project Lead, System Architect | Before Phase 6 |
+| OD-32 | Suggested activity times | **Open:** hourly prediction, another method, or defer | Project Lead, AI/ML Engineer | Before Phase 6 |
+| OD-33 | Training and inference infrastructure, model file storage and versioning | **Open** | AI/ML Engineer, DevOps Engineer | Before training |
+| OD-34 | Language layer: whether to adopt it, provider or model | **Future enhancement.** Not an MVP dependency | Project Lead, AI/ML Engineer, Security Engineer | After the MVP |
+| OD-35 | Air-quality advice in the briefing | **Open.** Until decided: estimate shown as a notice without advice | Data Analyst, AI/ML Engineer | Before Phase 6 |
+| OD-36 | Preventive (`info`) trigger values, humidity thresholds, forecast wording bands, material-change definition | **Open** | Data Analyst, AI/ML Engineer | Before Phase 7 |
+| OD-37 | Delivery windows, daily alert limits, and notice when an expected condition is withdrawn | **Open** | Business Analyst, UI/UX Designer, Project Lead | Before Phase 7 |
+| OD-38 | Combining several conditions into one message | **Open** | UI/UX Designer, Backend Developer | Before Phase 7 |
+| OD-39 | Whether a material forecast change regenerates the briefing | **Open** (working scope: once per day) | Project Lead, AI/ML Engineer | Before Phase 7 |
+| OD-40 | Alert advice template content and its reviewer | **Open** | Data Analyst, Business Analyst | Before Phase 7 |

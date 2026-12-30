@@ -10,7 +10,7 @@ Laravel's scheduler needs a single cron entry that runs `schedule:run` every min
 
 | Where | Work |
 |---|---|
-| During an API request | Reading snapshots, briefings, alerts and the inbox. Validation. Writing preferences, location and push registrations. Building today's briefing if missing. Dispatching account deletion |
+| During an API request | Reading snapshots, briefings, alerts and the inbox. Validation. Writing preferences, location and push registrations. Building today's briefing if missing (subject to OD-29). Dispatching account deletion |
 | Scheduled execution | Deciding what is due and dispatching jobs. Pruning. Heartbeats. Queue monitoring. No provider call and no push happens inside a scheduled task itself |
 | Queued job | Every provider call, every alert evaluation, every push, briefing generation, account mail and account deletion |
 
@@ -23,8 +23,8 @@ All times are UTC. Each task that dispatches work uses `withoutOverlapping`.
 | Scheduler heartbeat | Every minute | Writes the current time to a cache key | Lets `/health` detect a missing cron entry |
 | `weather:refresh-due` | Every 10 minutes | Dispatches `RefreshCellWeather` for active cells whose newest snapshot is older than 60 minutes, at most 20 per run, skipping cells that exhausted their retries in the last 30 minutes | Hourly data per cell, spread over the hour. A missed run is caught up within 10 minutes. The skip prevents hammering a failing provider |
 | `airquality:refresh-due` | Every 30 minutes | Same for cells with opted-in users whose newest air-quality snapshot is older than 6 hours | The source model updates about every 12 hours |
-| `briefings:dispatch` | Every 30 minutes | Queues briefing generation per the briefing schedule | Local morning times differ by timezone |
-| `notifications:release-held` | Every 15 minutes | Releases pushes held for quiet hours | A held alert is sent soon after quiet hours end |
+| `briefings:dispatch` | Every 30 minutes | Queues generation for missing or failed briefings per the briefing schedule | Local morning times differ by timezone |
+| `notifications:release-held` | Every 15 minutes | Releases unexpired, unsuperseded messages held for quiet hours | A held alert is sent soon after quiet hours end |
 | `alerts:expire-stale` | Hourly | Clears episodes with no evaluation for 12 hours | Stops an alert staying active after a long outage |
 | Queue heartbeat job | Every 5 minutes | A queued job writes the time to a cache key | Proves workers process jobs |
 | `queue:monitor` | Every 5 minutes | Raises an event when a queue exceeds its limit: `push` 50, `alerts` 50, `weather` 100, `default` 200 (ASSUMPTION) | Detects a stuck or overloaded queue |
@@ -87,6 +87,10 @@ Alerts caught in an outage are delayed, not lost. A push older than 30 minutes i
 | Weather freshness | No active cell has a snapshot newer than 3 hours |
 
 An external uptime monitor polls about every 5 minutes (ASSUMPTION, OD-15) and emails the team.
+
+## Model operations
+
+Each briefing records its model version. Model failures are logged and counted, and the share of each predicted label is reviewed for unexpected change. A previous model version can be restored. Alerting thresholds are set with the acceptance criteria (OD-28).
 
 ## Logging
 

@@ -10,6 +10,8 @@ This process covers releasing the Android APK together with the backend it depen
 | API | Versioned in the URL (`/api/v1`). Additive changes only within a version |
 | Compatibility | Installed apps are not updated automatically, so the backend must keep serving the oldest supported app. The minimum supported version is a server setting returned by `GET /app-config` and enforced with `426` |
 
+Recommendation models are versioned separately from the app and backend. A model is released only after its evaluation report is approved, and can be rolled back.
+
 ## 2. Signing and key custody
 
 | Item | Rule |

@@ -1,16 +1,16 @@
-# Climora Backend Implementation Log
+# Climora Database Foundation Implementation Log
 
-**Document type:** Backend implementation record
+**Document type:** Database foundation implementation record
 **Project:** Climora
 **Status:** Active
-**Last updated:** 28 December 2026
+**Last updated:** 29 December 2026
 **Branch:** `feature/backend-authentication`
 
 ---
 
 ## 1. Purpose
 
-This document records backend functionality that has been implemented and verified in the Climora project.
+This document records database and model foundation functionality that has been implemented and verified in the Climora project.
 
 It provides an implementation history separate from the technical specifications, architecture documents and external API verification reports.
 
@@ -22,29 +22,31 @@ The document distinguishes between:
 
 A planned feature must not be described as implemented merely because its design or specification exists.
 
+The current scope covers database migrations, user and child models, model relationships, database ownership constraints and related tests. It does not represent completion of the backend authentication workflows or API endpoints.
+
 ## 2. Development Environment
 
 The following environment details have been confirmed during backend development:
 
-| Component          | Version / Status                                                  |
-| ------------------ | ----------------------------------------------------------------- |
-| Backend framework  | Laravel 13                                                        |
-| PHP                | 8.4.29                                                            |
-| Laravel Sanctum    | 4.5.0                                                             |
-| Database           | Configured database; all project migrations executed successfully |
-| Backend test suite | PHPUnit / Laravel test runner                                     |
-| Development branch | `feature/backend-authentication`                                  |
+| Component | Version / Status |
+|---|---|
+| Backend framework | Laravel 13 |
+| PHP | 8.4.29 |
+| Laravel Sanctum | 4.5.0 |
+| Database | Configured database; all project migrations executed successfully |
+| Backend test suite | PHPUnit / Laravel test runner |
+| Development branch | `feature/backend-authentication` |
 
 The exact MySQL server version and other unverified environment details remain subject to confirmation.
 
 ## 3. Implementation Record
 
-### 3.1 User Model and Authentication Foundation
+### 3.1 User Data Model and Security Foundation
 
 **Implementation date:** 28 December 2026
-**Status:** Foundation implemented and verified; end-to-end authentication outstanding.
+**Status:** Database and model foundation implemented and verified; authentication workflows outstanding.
 
-The initial authentication-related backend foundation has been implemented.
+The initial user data model and database-level security foundation has been implemented.
 
 #### User model
 
@@ -57,6 +59,8 @@ The `User` model has been updated to:
 - Cast `email_verified_at` and `consented_at` as datetime values.
 - Use Laravel's hashed password cast.
 
+These changes provide model-level preparation for future authentication implementation. They do not establish completed registration, sign-in or token lifecycle workflows.
+
 #### User database fields
 
 The users table has been extended with:
@@ -66,7 +70,7 @@ The users table has been extended with:
 - `consented_at`
 - `privacy_policy_version`
 
-The existing authentication-related fields remain part of the users table.
+The existing fields required for future authentication workflows remain part of the users table. Their presence does not mean that authentication endpoints or workflows have been implemented.
 
 #### Outstanding authentication functionality
 
@@ -163,28 +167,30 @@ This prevents an alert state from referencing an alert rule belonging to another
 
 The following checks have been completed.
 
-| Verification                                | Result          |
-| ------------------------------------------- | --------------- |
-| Full Laravel test suite                     | PASS            |
-| Total tests                                 | 12 passed       |
-| Assertions                                  | 29 passed       |
-| Migration execution                         | PASS            |
-| Migration status verification               | PASS            |
-| PHP syntax checks on implementation files   | PASS            |
-| `git diff --check`                          | PASS            |
-| Alert-state cross-user ownership test       | PASS            |
-| Child-model mass-assignment protection test | PASS            |
-| Laravel Pint formatting check               | PASS (40 files) |
+| Verification | Result |
+|---|---|
+| Full Laravel test suite | PASS |
+| Total tests | 12 passed |
+| Assertions | 29 passed |
+| Migration execution | PASS |
+| Migration status verification | PASS |
+| PHP syntax checks on implementation files | PASS |
+| `git diff --check` | PASS |
+| Alert-state cross-user ownership test | PASS |
+| Child-model mass-assignment protection test | PASS |
+| Laravel Pint formatting check | PASS (41 files) |
 
 The model relationship tests cover:
 
 1. A user has one preference.
 2. A user has many alert rules.
 3. A user has many alert states.
-4. An alert rule belongs to the correct user.
-5. An alert state cannot reference another user's alert rule.
-6. Child models do not allow mass assignment of `user_id`.
-7. An alert rule relationship automatically assigns the owning user's ID when creating an alert state.
+4. An alert rule relationship automatically assigns the owning user's ID when creating an alert state.
+5. An alert rule belongs to the correct user.
+6. An alert state cannot reference another user's alert rule.
+7. Child models do not allow mass assignment of `user_id`.
+
+The alert-state relationship ownership review also confirmed that the existing relationship creation test passes without requiring a code change.
 
 These results verify the current model and database foundation. They do not establish that the complete authentication or alert-processing workflows are operational.
 
@@ -222,16 +228,16 @@ External service integrations must be tracked against their respective verificat
 
 ## 6. Implementation History
 
-| Date             | Implementation                                             | Status      |
-| ---------------- | ---------------------------------------------------------- | ----------- |
-| 28 December 2026 | User model authentication foundation                       | Implemented |
-| 28 December 2026 | User preferences model and migration                       | Implemented |
-| 28 December 2026 | Alert rules model and migration                            | Implemented |
-| 28 December 2026 | Alert states model and migration                           | Implemented |
-| 28 December 2026 | Composite alert-state ownership constraint                 | Implemented |
-| 28 December 2026 | Model relationship and ownership tests                     | Verified    |
-| 29 December 2026 | Alert-state relationship ownership fix and regression test | Verified    |
-| 29 December 2026 | Laravel Pint formatting check                              | Verified    |
+| Date | Implementation | Status |
+|---|---|---|
+| 28 December 2026 | User data model and security foundation | Implemented |
+| 28 December 2026 | User preferences model and migration | Implemented |
+| 28 December 2026 | Alert rules model and migration | Implemented |
+| 28 December 2026 | Alert states model and migration | Implemented |
+| 28 December 2026 | Composite alert-state ownership constraint | Implemented |
+| 28 December 2026 | Model relationship and ownership tests | Verified |
+| 29 December 2026 | Alert-state relationship ownership review | Verified |
+| 29 December 2026 | Laravel Pint formatting check | Verified |
 
 This history will be extended as additional backend work is completed.
 
@@ -247,7 +253,7 @@ The following documents provide the authoritative specifications, architecture d
 
 ## 8. Maintenance Rules
 
-1. Update this document when meaningful backend functionality is implemented.
+1. Update this document when meaningful database or model foundation functionality is implemented.
 2. Record the implementation date and relevant branch or issue where available.
 3. Distinguish implementation from successful verification.
 4. Record test results only after the relevant tests have actually been executed.
