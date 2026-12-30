@@ -35,7 +35,7 @@ grep -q '^SESSION_SECURE_COOKIE=' "$env_file" || echo 'SESSION_SECURE_COOKIE=tru
 
 # Read DB_PASSWORD the way Laravel will: plain, or literal inside single quotes.
 # Other forms are refused, because Laravel would read them differently from this script.
-q="'" bs='\'
+q="'" bs=\\
 [[ $(grep -c '^DB_PASSWORD=' "$env_file") == 1 ]] || { echo "Need exactly one DB_PASSWORD line" >&2; exit 1; }
 db_password=$(sed -n 's/^DB_PASSWORD=//p' "$env_file")
 if [[ $db_password =~ ^\'([^\']*)\'$ ]]; then
