@@ -57,7 +57,7 @@ Modules are folders, not packages. Migrations stay in one directory so their ord
 | Public authentication and `app-config` | `routes/api.php` | Throttle, app version gate |
 | Authenticated API `/api/v1` | `routes/api.php` | `auth:sanctum`, `verified`, throttle, app version gate |
 | Utility pages (email verification result, password reset form, privacy notice) | `routes/web.php` | Signed URLs and throttle. Needs a session only for the reset form (see OD-20) |
-| Health | `routes/web.php` | none, returns status only |
+| Health (`HealthController`, checks in `Support/HealthCheck`) | `routes/web.php` | none, returns status only |
 
 Custom middleware: the app version gate (reads `X-App-Version`, returns `426` below the minimum supported version), a request identifier for log correlation, and the throttle limiters from the [API specification](../03-technical-specs/api-specification.md#5-rate-limits).
 
