@@ -2,9 +2,7 @@
 
 The plan gives the order of work and the dependencies. It gives no calendar dates, because team availability and the course deadline are not known (OD-14). After Phase 1 the Project Lead sizes each phase against real capacity.
 
-
 ## Phase 1: Architecture and technical foundation
-
 | Item | Detail |
 |---|---|
 | Objectives | Verify the technical dependencies of the approved architecture, set up both project skeletons |
@@ -19,6 +17,7 @@ The plan gives the order of work and the dependencies. It gives no calendar date
 | Item | Detail |
 |---|---|
 | Objectives | Sign-in end to end, with the user-isolation test harness in place from the start |
+| Current status | **Database foundation implemented (28 December 2026):** user data model updates, user preferences, alert rules, alert states, database ownership constraints and model relationship tests. Model-level Sanctum and email-verification preparation is present; end-to-end authentication flows and all remaining Phase 2 deliverables are outstanding. |
 | Deliverables | Backend: registration, verification, sign-in, sign-out, reset, token expiry, app-version gate, `app-config`. Migrations for users, preferences, locations. Default alert rules at registration. Policies and isolation test helper. Android: navigation shell, theme, API client, Keystore token store, sign-in screens, version check. Backup script and one restore test |
 | Dependencies | Phase 1 |
 | Responsible roles | Backend Developer, Android Developer, QA Engineer, DevOps Engineer |
