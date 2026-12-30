@@ -96,7 +96,7 @@ Index on (`cell_lat`, `cell_lon`).
 | push_enabled | boolean | no | Default false |
 | quiet_hours_enabled | boolean | no | Default false |
 | quiet_start, quiet_end | time | yes | Default 22:00 and 07:00 when enabled |
-| min_notify_severity | varchar(16) | no | Default `warning` |
+| min_notify_severity | varchar(16) | no | Default `info` |
 | air_quality_enabled | boolean | no | Default false |
 
 ### weather_snapshots
@@ -143,8 +143,10 @@ Same unique key pattern as weather snapshots.
 | user_id | bigint unsigned | no | Foreign key, cascade |
 | local_date | date | no | The user's local day |
 | weather_snapshot_id | bigint unsigned | yes | Foreign key, set null |
-| status | varchar(16) | no | `complete` or `partial` |
-| content | json | no | Ordered items: category, priority, rule id, parameters, rendered text |
+| status | varchar(16) | no | `complete`, `partial` or `failed` |
+| content | json | yes | User-facing items only: type, label (null for system items), category, priority, parameters, rendered text. Null when `failed` |
+| model_scores | json | yes | **Internal.** Per-label scores. Never serialised, never exported |
+| model_version | varchar(64) | yes | **Internal.** Model that produced the recommendations |
 | generated_at | datetime | no | |
 
 Unique on (`user_id`, `local_date`).
@@ -155,7 +157,7 @@ Unique on (`user_id`, `local_date`).
 |---|---|---|---|
 | id | bigint unsigned | no | Primary key |
 | user_id | bigint unsigned | no | Foreign key, cascade |
-| condition_type | varchar(40) | no | `heat`, `uv`, `heavy_rain`, `strong_wind` |
+| condition_type | varchar(40) | no | `heat`, `uv`, `humidity`, `rain`, `strong_wind` |
 | severity | varchar(16) | no | `info`, `warning` or `critical` |
 | enabled | boolean | no | Default true |
 | threshold_value | decimal(6,1) | no | Raise when reached. User-adjustable within configured bounds |
@@ -171,7 +173,10 @@ Unique on (`user_id`, `condition_type`, `severity`). Rows are created from confi
 | id | bigint unsigned | no | Primary key |
 | user_id | bigint unsigned | no | Foreign key, cascade |
 | alert_rule_id | bigint unsigned | no | Part of a composite foreign key with `user_id`, referencing `alert_rules` (`user_id`, `id`) |
-| status | varchar(16) | no | `clear` or `active` |
+| status | varchar(16) | no | `clear`, `upcoming` or `active` |
+| forecast_start_at | datetime | yes | Expected start of the condition |
+| forecast_end_at | datetime | yes | Expected end |
+| advice_signature | varchar(120) | yes | Summary of what was last said, to detect material change |
 | episode_started_at | datetime | yes | Start of the current episode |
 | last_evaluated_at | datetime | no | |
 | last_value | decimal(6,1) | yes | Value at the last evaluation |
@@ -195,7 +200,12 @@ ownership constraint.
 | title | varchar(120) | no | |
 | body | varchar(500) | no | May include the place name. The push body never does |
 | data | json | yes | Navigation target and values |
-| dedupe_key | varchar(120) | no | Rule id plus episode start. Prevents duplicates |
+| dedupe_key | varchar(120) | no | Rule id, local date, phase and revision, or episode start. Prevents duplicates |
+| phase | varchar(16) | yes | `prepare` or `act` for alerts |
+| replace_tag | varchar(80) | yes | Same for messages that replace one another on the phone |
+| valid_from | datetime | yes | |
+| valid_until | datetime | yes | No push after this time |
+| superseded_at | datetime | yes | Set when newer advice replaces it |
 | suppressed_reason | varchar(32) | yes | For example `quiet_hours`, `push_disabled`, `no_registration` |
 | read_at | datetime | yes | |
 

@@ -21,6 +21,8 @@ This document describes how Climora integrates with external systems. Service te
 | Firebase Cloud Messaging | Backend to FCM, FCM to phone | Alert push messages | Retry transient errors until 30 minutes after creation. Deactivate invalid registrations. Inbox unaffected |
 | Email provider | Backend to provider | Verification and password reset email | Queued mail with 3 tries and backoff. The app offers a throttled resend. Failed mail appears in `failed_jobs` |
 | Places source | Backend internal or to a provider | Manual location selection | Implementation decision (OD-04). If a geocoder is chosen and fails, the user can use the phone location instead |
+| Recommendation model | Backend internal, or an internal service (OD-29) | Label scores for briefings | `503 briefing_unavailable`. Weather and alerts unaffected |
+| Language model (optional, not in the MVP) | Backend to model (OD-34) | Rephrasing predictions | Template text |
 | Google Play services | On the phone | Delivers FCM messages and provides the location service | If absent, push is unavailable and the app relies on the inbox (see [Notification system](../03-technical-specs/notification-system.md#devices-without-google-play-services)) |
 
 ## 3. Open-Meteo

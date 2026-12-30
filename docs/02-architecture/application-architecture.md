@@ -46,7 +46,7 @@ Dependencies point downwards. A dependency injection framework is not selected. 
 |---|---|---|---|
 | Sign-in, register, verify email, reset password | Identity | `/auth/*`, `GET /me` | Validation errors, unverified account, throttled, offline |
 | Home | Home Dashboard | `GET /dashboard` | Loading, no location, no data yet, stale, expired, error, offline |
-| Briefing | Daily Briefing | `GET /briefings/{date}` | No briefing yet, partial, error, offline |
+| Briefing | Daily Briefing | `GET /briefings/{date}` | No briefing for the date, generation failed, partial, error, offline |
 | Alerts | Smart Alerts | `GET /alerts`, `GET /alert-rules`, `PATCH /alert-rules/{id}` | Empty history, failed-push marker, push not enabled |
 | Notification inbox | Smart Alerts | `GET /notifications` and related endpoints | Empty, paging, error |
 | My Environment | My Environment | `GET /environment` | Air quality unavailable or disabled, offline |
@@ -90,7 +90,8 @@ Error mapping:
 | `422 validation_failed` | Map `details` onto form fields |
 | `426 app_update_required` | Show the blocking update screen |
 | `429 rate_limited` | Show a retry-after message |
-| `503 weather_unavailable` | Show the "data is being prepared" state |
+| `503 weather_unavailable` | Show the "weather data unavailable" state |
+| `503 briefing_unavailable` | Say the briefing could not be generated and offer retry. A cached briefing is shown only with its date. Never show it as today's |
 | Other 5xx or network failure | Show cached data with a notice, or an error state with retry |
 
 ## Permissions and location
@@ -109,6 +110,14 @@ Error mapping:
 ## Notification handling
 
 The messaging service receives FCM data messages, builds a notification on the right channel and opens the Alerts screen on tap. Registration, payload, channels and failure behaviour are specified in [Notification system](../03-technical-specs/notification-system.md).
+
+## Alerts on the device
+
+The Alerts screen shows the phase, guidance, validity and update time. A newer push with the same replacement tag replaces the older notification. Empty lists never say conditions are safe, and stale data is shown as alerting paused.
+
+## Recommendations on the device
+
+The app runs no model and no language model. It displays the items the backend returns, in order. It never receives model scores.
 
 ## Forced update
 
@@ -139,4 +148,4 @@ app/
 
 ## Open items
 
-OD-17 (client framework), OD-18 (minimum SDK and device coverage), OD-19 (distribution and update mechanism), OD-20 (email verification and reset mechanism), OD-24 (cached data after token expiry). See [implementation decisions](architecture-decisions.md#implementation-decisions).
+OD-18 (minimum SDK and device coverage), OD-19 (distribution and update mechanism), OD-20 (email verification and reset mechanism), OD-24 (cached data after token expiry). See [implementation decisions](architecture-decisions.md#implementation-decisions).

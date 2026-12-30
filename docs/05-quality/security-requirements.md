@@ -88,6 +88,9 @@ Registration, sign-in and reset endpoints. Every `/api/v1` endpoint. The emailed
 | T15 | Scripted abuse of the API outside the real app | Authentication, rate limits per user and per IP, validation. The app version header is advisory, not a security control |
 | T16 | Loss or theft of the release signing key | Offline custody, documented backup, two custodians, a plan to rotate and re-publish (OD-21) |
 | T17 | Pipeline or server compromise | Branch protection, review for deployment changes, SSH keys only, firewall limited to web and SSH |
+| T18 | Tampered or wrong model file | Deploy only reviewed versions, verify a checksum, record `model_version`, keep the previous version |
+| T19 | A language layer (if adopted) invents advice or leaks data | Structured input without personal data, output checks, template fallback, processor review |
+| T20 | Model outputs exposed through an API, export or push | Explicit response field lists, internal columns hidden, TC-44 |
 
 ## 4. Privacy and Nigerian data protection
 
@@ -99,6 +102,7 @@ The Nigeria Data Protection Act 2023 and the 2025 Directive apply. The Directive
 | Consent that is specific, informed and freely given | Separate, explained controls for location and notifications, each off until the user acts. The Android system prompts are additional to, not a replacement for, the in-app explanation and consent record. The privacy notice states what is collected and why |
 | Data minimisation | Approximate location only, stored at about 1 km, only the cell centre sent to the weather provider, no location history, no continuous tracking, no device identifiers beyond the push registration and a device name |
 | Purpose limitation | Data is used for weather, briefings and alerts only. No advertising and no sale |
+| Automated recommendations | The privacy notice states that recommendations are model-generated. User data is not used to train the model |
 | Retention limits | Defined periods in [Data architecture](../02-architecture/data-architecture.md#4-data-retention), enforced by scheduled pruning |
 | Data subject rights (access, correction, erasure, portability, objection, withdrawal of consent) | Access and portability: `GET /me/export`. Correction: profile, preference and location screens. Erasure: `DELETE /me`. Withdrawal of consent: switch off push, and remove the location with `DELETE /location` |
 | Security of processing | Sections 1 to 3 of this document |

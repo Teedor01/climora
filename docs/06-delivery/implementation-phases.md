@@ -6,7 +6,7 @@ The plan gives the order of work and the dependencies. It gives no calendar date
 | Item | Detail |
 |---|---|
 | Objectives | Verify the technical dependencies of the approved architecture, set up both project skeletons |
-| Deliverables | Spike report covering: Firebase on Android (registration, data message handling, high priority delivery, registration refresh), token authentication with Sanctum, package compatibility with Laravel 13, a real Open-Meteo call for several Nigerian cells, device coverage and Google Play services for the intended users, the places source. Laravel 13 skeleton and Android project skeleton, repositories, CI for both, staging server with `/health`. Design system started. Decisions on hosting, domain, email and distribution |
+| Deliverables | Spike report covering: Firebase on Android (registration, data message handling, high priority delivery, registration refresh), token authentication with Sanctum, package compatibility with Laravel 13, a real Open-Meteo call for several Nigerian cells, device coverage and Google Play services for the intended users, the places source, model serving options (OD-29). Laravel 13 skeleton and Android project skeleton in the single repository, CI for both, staging server with `/health`. Design system started. Decisions on hosting, domain, email and distribution |
 | Dependencies | None |
 | Responsible roles | System Architect (lead), Backend Developer, Android Developer, UI/UX Designer, DevOps Engineer, Business Analyst, Project Lead |
 | Completion | Every implementation decision that blocks Phase 2 is decided. Spike report confirms or changes the affected documents. Both skeletons build in CI, and the backend runs on staging |
@@ -17,7 +17,7 @@ The plan gives the order of work and the dependencies. It gives no calendar date
 | Item | Detail |
 |---|---|
 | Objectives | Sign-in end to end, with the user-isolation test harness in place from the start |
-| Current status | **Initial backend foundation implemented (28 December 2026):** user model updates, Sanctum token support in the model, email-verification contract, user preferences, alert rules, alert states, database ownership constraints and model relationship tests. End-to-end authentication flows and the remaining Phase 2 deliverables are outstanding. |
+| Current status | **Database foundation implemented (28 December 2026):** user data model updates, user preferences, alert rules, alert states, database ownership constraints and model relationship tests. Model-level Sanctum and email-verification preparation is present; end-to-end authentication flows and all remaining Phase 2 deliverables are outstanding. |
 | Deliverables | Backend: registration, verification, sign-in, sign-out, reset, token expiry, app-version gate, `app-config`. Migrations for users, preferences, locations. Default alert rules at registration. Policies and isolation test helper. Android: navigation shell, theme, API client, Keystore token store, sign-in screens, version check. Backup script and one restore test |
 | Dependencies | Phase 1 |
 | Responsible roles | Backend Developer, Android Developer, QA Engineer, DevOps Engineer |
@@ -51,7 +51,7 @@ The plan gives the order of work and the dependencies. It gives no calendar date
 | Item | Detail |
 |---|---|
 | Objectives | Real weather flowing into snapshots on schedule |
-| Deliverables | `OpenMeteoClient`, air-quality adapter, `WeatherService`, validation, freshness logic, scheduler tasks and weather jobs, daily call cap, places source, attribution line. Data checks on Nigerian cells |
+| Deliverables | `OpenMeteoClient`, air-quality adapter, `WeatherService`, `ConditionDeriver`, validation, freshness logic, scheduler tasks and weather jobs, daily call cap, places source, attribution line. Data checks on Nigerian cells |
 | Dependencies | Phase 4 (tables and services), Phase 1 spike |
 | Responsible roles | Backend Developer, Data Analyst |
 | Completion | Snapshots refresh hourly on staging for a test set of cells. TC-01 to TC-04, TC-28 and TC-29 pass. A provider outage drill leaves the app in stale and then expired states as designed |
@@ -61,23 +61,23 @@ The plan gives the order of work and the dependencies. It gives no calendar date
 
 | Item | Detail |
 |---|---|
-| Objectives | Briefings from stored snapshots using the agreed rules |
-| Deliverables | Rule specification and dataset, rule classes, `BriefingBuilder`, generation task and on-demand fallback, missing-data handling, Briefing screen connected |
-| Dependencies | Phase 5 for real data. Rule work can begin on fixtures earlier |
+| Objectives | Briefings from stored snapshots using an evaluated model ([Recommendation model](../02-architecture/recommendation-model.md)) |
+| Deliverables | The [data and ML deliverables](data-and-ml-responsibilities.md), trained model and evaluation report, serving, `BriefingBuilder`, generation task and on-demand fallback, missing-data handling, Briefing screen connected |
+| Dependencies | OD-26 to OD-33 and OD-35. Data research and labelling must start well before this phase |
 | Responsible roles | Backend Developer, AI/ML Engineer, Data Analyst |
-| Completion | TC-05 to TC-08 pass. Band edges and thresholds signed off |
-| Major risks | Thresholds disputed. Rules grow beyond the agreed set |
+| Completion | TC-05 to TC-08 and TC-39 to TC-44 pass. Agreed acceptance criteria met on the test set |
+| Major risks | Suitable data or labels unavailable. Model only reproduces labelling thresholds. Missed precautions. Schedule |
 
 ## Phase 7: Smart alerts and push notifications
 
 | Item | Detail |
 |---|---|
-| Objectives | Background alerts that deduplicate, respect preferences and reach phones |
-| Deliverables | Alert evaluation job, state machine, policy, inbox writes, `FcmSender`, push job, held-notification release, stale episode expiry. Android: permission flow, registration lifecycle, messaging service, channels, notification builder, tap handling, inbox |
-| Dependencies | Phases 5 and 6 (conditions), Phase 2 (identity), Phase 4 (inbox) |
+| Objectives | Proactive, time-aware, actionable alerts that deduplicate, respect preferences and reach phones ([Smart Alerts](../02-architecture/smart-alerts.md)) |
+| Deliverables | Current and forecast evaluation, `AlertComposer`, reviewed advice templates, supersede handling, alert evaluation job, state machine, policy, inbox writes, `FcmSender`, push job, held-notification release, stale episode expiry. Android: permission flow, registration lifecycle, messaging service, channels, notification builder, tap handling, inbox |
+| Dependencies | Phase 5 (snapshots and derived conditions), OD-36 to OD-40, Phase 2 (identity), Phase 4 (inbox) |
 | Responsible roles | Backend Developer, Android Developer |
-| Completion | TC-09 to TC-22, TC-33, TC-34 and TC-38 pass. A 24 hour simulation shows no duplicate or cooldown violation. Push received on the device matrix |
-| Major risks | Manufacturer background restrictions. FCM setup and quotas. Thresholds seen as wrong by users |
+| Completion | TC-09 to TC-22, TC-33, TC-34, TC-38 and TC-45 to TC-50 pass. A 24 hour simulation shows no duplicate or cooldown violation. Push received on the device matrix |
+| Major risks | Manufacturer background restrictions. FCM setup and quotas. Thresholds or advice seen as wrong by users. Too many notifications |
 
 ## Phase 8: Testing, hardening and release
 
@@ -96,17 +96,17 @@ The plan gives the order of work and the dependencies. It gives no calendar date
 |---|---|
 | Phase 3 and Phase 4 | After Phase 2, with contract fixtures from Phase 1 |
 | Phase 5 and Phase 3 | After Phase 4 services exist |
-| Rule work in Phase 6 and Phase 5 | Rules are written and tested on fixtures while real data integration is built |
+| Data, labelling and model work for Phase 6 | Starts before Phase 6, alongside real data integration. Synthetic scenarios are for tests only |
 | Documentation, privacy notice, test planning | Throughout |
 
 | Must be sequential | Reason |
 |---|---|
 | Phase 1 before everything | Decisions and spike results change later work |
 | Phase 5 before the real-data parts of Phases 6 and 7 | They need real snapshots |
-| Phase 6 conditions before Phase 7 alert metrics | Alerts reuse the derived conditions |
+| Phase 5 conditions before Phase 7 alert metrics | Alerts use the derived conditions, not model output |
 | Phase 8 after Phases 5 to 7 | Testing and release need the finished features |
 
-The critical path is Phase 1, Phase 2, Phase 4, Phase 5, Phase 7 and Phase 8.
+The application critical path is Phase 1, Phase 2, Phase 4, Phase 5, Phase 7 and Phase 8. Release also needs Phase 6, whose data and labelling work may be the longest item.
 
 ## Project risks and mitigations
 
@@ -118,7 +118,7 @@ Likelihood (L) and impact (I) are judgements, rated Low, Medium or High, and sho
 | R2 | Open-Meteo terms or accuracy are unsuitable for Nigerian locations, or the project becomes commercial | M | H | Data check in Phase 1 and Phase 5. Adapter interface. Revisit conditions in ADR-10 | Data Analyst |
 | R3 | Hosting, domain, email or APK distribution is not funded or chosen | H | H | Decide in Phase 1. The cheapest viable backend option is one VPS (ADR-11) | Project Lead |
 | R4 | A package is incompatible with Laravel 13 | M | M | Spike. Fall back to direct HTTP calls and framework primitives | System Architect |
-| R5 | Alert or recommendation thresholds are wrong or alarming | M | H | Expert review, user-adjustable bounds, informational disclaimer, rule tests | Data Analyst, AI/ML Engineer |
+| R5 | Recommendations or alerts are wrong or alarming | M | H | Per-label evaluation, expert review, safeguards, disclaimer, user-adjustable alert bounds | Data Analyst, AI/ML Engineer |
 | R6 | Scope creep, for example new alert types or new platforms | H | M | Change control. Requirements frozen per phase | Project Lead |
 | R7 | Team capacity and double roles slow delivery | H | M | Single accountable role per component. Resize the plan after Phase 1 | Project Lead |
 | R8 | Nigerian privacy obligations are misread | M | H | Data minimisation by design. Counsel or supervisor review before launch (OD-11) | Business Analyst, Project Lead |

@@ -41,8 +41,9 @@ flowchart TB
     jobs --> mod
     mod --> shared
     shared --> models
+    brief --> model["RecommendationModel (serving open)"]
     weather --> om
     notif --> fcm
 ```
 
-**Reading the diagram.** Controllers and jobs hold no business rules. Module services use shared services, all use Eloquent models, and only the Weather and Notifications services reach external providers.
+**Reading the diagram.** Controllers and jobs hold no business rules. Module services use shared services, all use Eloquent models, and only the Weather and Notifications services reach external providers. The Briefing service obtains predictions through the model interface.
