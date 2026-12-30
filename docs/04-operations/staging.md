@@ -2,11 +2,11 @@
 
 ## Status
 
-The scripts in `deploy/staging/` were rehearsed on 30 December 2026 in an Ubuntu 24.04 container. **No staging server has been provisioned yet.** Hosting (OD-01), the domain (OD-02) and the PHP runtime (OD-08) are still open.
+The scripts in `deploy/staging/` were rehearsed on 30 December 2026 in an Ubuntu 24.04 sandbox with PHP 8.4, MySQL 8.0, no systemd and no IPv6. **No staging server has been provisioned yet.** Hosting (OD-01), the domain (OD-02) and the PHP runtime (OD-08) are still open.
 
 | Checked in the rehearsal | Not yet checked |
 |---|---|
-| `setup-app.sh`, `deploy.sh`, `smoke.sh`, PHP 8.4 with PHP-FPM, MySQL 8.4, Nginx, Supervisor, cron, `/health`, database outage, second deploy | `provision.sh`, TLS with certbot, the firewall, systemd service restarts, IPv6, access from the internet |
+| `setup-app.sh` and its reruns, `deploy.sh` (first, second and failed), `smoke.sh`, PHP-FPM, Nginx, Supervisor, cron, `/health`, database outage, worker recovery | `provision.sh`, MySQL 8.4, real certbot certificate, firewall, systemd service restarts, IPv6, private repository access over SSH, rollback, access from the internet |
 
 ## Server to request
 
