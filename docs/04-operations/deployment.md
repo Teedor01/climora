@@ -6,12 +6,29 @@ The backend needs a host that can run PHP, MySQL, a cron entry and a persistent 
 
 | Finding | Source and consequence |
 |---|---|
-| Laravel 13 needs PHP 8.3 or higher and the Ctype, cURL, DOM, Fileinfo, Filter, Hash, Mbstring, OpenSSL, PCRE, PDO, Session, Tokenizer and XML extensions | Laravel 13 deployment documentation. The server image must include them |
+| Laravel 13 itself needs PHP 8.3 or higher and the Ctype, cURL, DOM, Fileinfo, Filter, Hash, Mbstring, OpenSSL, PCRE, PDO, Session, Tokenizer and XML extensions | Laravel 13 deployment documentation. The locked dependencies raise the PHP minimum, see [PHP runtime](#php-runtime) |
 | The web server sends every request to `public/index.php`, and only `public/` is exposed. `storage` and `bootstrap/cache` must be writable | Same source. The Nginx configuration follows it |
 | Deployments run `php artisan optimize` to cache configuration, routes, views and events. `config:cache` is safe only if `env()` is called only inside configuration files | Same source |
 | Long-running services such as queue workers must be restarted after a deploy | Same source. Each deployment runs `queue:restart` |
 | Laravel 13 ships a built-in health route at `/up` that reports the application booted | Same source. It is kept for liveness. Climora's richer `/health` is separate |
 | Vercel can run Laravel in a container-backed function, but its own guide says queue workers and the in-process scheduler assume a container that stays active, and the filesystem is not durable | Vercel guide dated 3 September 2026. The design relies on a persistent worker and a minute-by-minute scheduler, so Vercel is not selected |
+
+## PHP runtime
+
+**The server needs PHP 8.4.1 or later.** `composer.lock` contains Symfony 8 packages that require it, and `composer.json` declares `^8.4.1`. PHP 8.3 cannot install the lockfile.
+
+Extensions for CLI and PHP-FPM: ctype, curl, dom, fileinfo, filter, hash, iconv, json, libxml, mbstring, openssl, pcre, pdo, pdo_mysql, session, tokenizer, xml, xmlwriter. OPcache is also required by the server stack below.
+
+How the server gets this runtime is **not yet approved**: Ubuntu 24.04 LTS packages PHP 8.3, and 26.04 LTS packages PHP 8.5. See the [OD-08 proposal](../02-architecture/proposal-od-08-php-runtime.md). No target server has been tested.
+
+Before the first deployment, on the server:
+
+```bash
+php -v
+composer check-platform-reqs --no-dev
+```
+
+PHP-FPM can have a different configuration from the CLI, so check its modules too.
 
 ## Hosting decision (ADR-11)
 
@@ -32,7 +49,7 @@ Initial sizing is an ASSUMPTION of 2 vCPU, 2 GB RAM and 40 GB disk for the pilot
 |---|---|
 | Operating system | Ubuntu LTS with automatic security updates |
 | Web server | Nginx with HTTPS only and a redirect from HTTP |
-| Runtime | PHP-FPM with the required extensions and OPcache |
+| Runtime | PHP-FPM 8.4.1 or later (see [PHP runtime](#php-runtime)) with the required extensions and OPcache |
 | Database | MySQL 8.4 on the same host, listening on localhost only |
 | Process manager | Supervisor for the queue workers |
 | Scheduler | One cron entry for the application user running `schedule:run` every minute |
