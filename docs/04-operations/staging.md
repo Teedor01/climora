@@ -19,7 +19,7 @@ PHP 8.4 comes from `ppa:ondrej/php`, which is option 1 of the [OD-08 proposal](.
 ## First-time setup
 
 1. Sign in to the server.
-2. Install MySQL 8.4 from the [MySQL APT repository](https://dev.mysql.com/downloads/repo/apt/).
+2. Install MySQL 8.4 from the [MySQL APT repository](https://dev.mysql.com/downloads/repo/apt/). Leave the root password empty so that `root` signs in through the local socket, which `setup-app.sh` relies on.
 3. Copy the deployment files to the server. From the repository root on your computer:
 
    ```bash
@@ -47,7 +47,9 @@ The first SSH connection to GitHub needs its host key. Run `sudo -u climora ssh 
 
 ## Later deploys
 
-Copy `deploy/staging` again if it changed, then run `deploy.sh` with the branch to test. Deploys are manual.
+Copy `deploy/staging` again if it changed, then run `deploy.sh` with the branch to test. Deploys are manual. A failed deploy removes its own release, and the five newest releases are kept.
+
+To add TLS to a server first set up over HTTP, run `setup-app.sh` again with the email. This also changes `APP_URL` to HTTPS.
 
 ## Secrets
 
