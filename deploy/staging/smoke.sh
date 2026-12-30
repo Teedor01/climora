@@ -20,6 +20,7 @@ check() {
     if [[ $got == "$2" ]]; then echo "PASS $1 $got"; else echo "FAIL $1 got $got, expected $2"; fail=1; fi
 }
 check /health 200
+check /api/v1/app-config 200
 check /api/v1/user 401
 check /.env 403
 exit $fail
