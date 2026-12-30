@@ -206,6 +206,8 @@ The architecture recorded here is approved by the project team.
 
 These are selections and verifications made during delivery. They do not reopen architecture approval.
 
+> **OD-08 pending review:** the "otherwise 8.3" fallback below no longer works with the locked dependencies. See the [proposed resolution](proposal-od-08-php-runtime.md). It is not approved yet.
+
 | ID | Item | Recommendation or options | Owner role | Needed by |
 |---|---|---|---|---|
 | OD-01 | Backend hosting provider, region and budget | One VPS (ADR-11). Select provider and compare cost, latency to Nigeria, backups, and acceptability of hosting abroad | Project Lead, System Architect | Phase 1 |

@@ -9,3 +9,6 @@
 /.github export-ignore
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore
+
+# Server scripts and configs must keep Unix line endings
+/deploy/** text eol=lf
