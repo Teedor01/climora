@@ -54,8 +54,12 @@ class HealthCheck
             return false;
         }
 
-        // Absolute age: a small clock correction is tolerated, but a timestamp
-        // far in the future must not keep a dead process looking alive.
-        return is_numeric($beat) && abs(now()->getTimestamp() - (int) $beat) <= $maxAge;
+        if (! is_numeric($beat)) {
+            return false;
+        }
+
+        $age = now()->getTimestamp() - (int) $beat;
+
+        return $age >= -config('health.clock_skew') && $age <= $maxAge;
     }
 }

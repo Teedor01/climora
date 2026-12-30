@@ -5,6 +5,7 @@ set -uo pipefail
 
 url=${1:?Usage: smoke.sh <base-url>}
 url=${url%/}
+[[ $url == https://* ]] || { echo "The address must start with https://" >&2; exit 1; }
 
 # The queue heartbeat runs every 5 minutes, so wait up to 6
 for _ in $(seq 1 36); do
@@ -23,4 +24,6 @@ check /health 200
 check /api/v1/app-config 200
 check /api/v1/user 401
 check /.env 403
+got=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "http://${url#https://}/health")
+if [[ $got == 301 ]]; then echo "PASS http redirects"; else echo "FAIL http got $got, expected 301"; fail=1; fi
 exit $fail

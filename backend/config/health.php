@@ -10,4 +10,7 @@ return [
 
     'queue_max_age' => 900,
 
+    // Seconds a heartbeat may be dated in the future before it is rejected
+    'clock_skew' => 30,
+
 ];

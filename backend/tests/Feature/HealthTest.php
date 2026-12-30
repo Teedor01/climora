@@ -5,8 +5,10 @@ namespace Tests\Feature;
 use App\Jobs\QueueHeartbeat;
 use App\Support\HealthCheck;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 use Tests\TestCase;
 
@@ -42,16 +44,47 @@ class HealthTest extends TestCase
         $this->get('/health')->assertStatus(503);
     }
 
-    public function test_it_rejects_heartbeats_dated_far_in_the_future(): void
+    /**
+     * Ages are in seconds, negative means dated in the future, null means never written.
+     *
+     * @return array<string, array{?int, ?int, list<string>}>
+     */
+    public static function heartbeatAges(): array
+    {
+        return [
+            'both fresh' => [0, 0, []],
+            'both at their limit' => [180, 900, []],
+            'stale scheduler only' => [181, 0, ['scheduler']],
+            'stale queue only' => [0, 901, ['queue']],
+            'both stale' => [181, 901, ['scheduler', 'queue']],
+            'missing scheduler only' => [null, 0, ['scheduler']],
+            'missing queue only' => [0, null, ['queue']],
+            'within clock skew' => [-30, -30, []],
+            'future scheduler only' => [-31, 0, ['scheduler']],
+            'future queue only' => [0, -31, ['queue']],
+        ];
+    }
+
+    /**
+     * @param  list<string>  $failed
+     */
+    #[DataProvider('heartbeatAges')]
+    public function test_it_judges_each_heartbeat_on_its_own(?int $scheduler, ?int $queue, array $failed): void
     {
         config(['health.check_heartbeats' => true]);
+        $this->freezeSecond();
 
-        $this->travel(1)->hours();
-        HealthCheck::beat(HealthCheck::SCHEDULER_CACHE_KEY);
-        HealthCheck::beat(HealthCheck::QUEUE_CACHE_KEY);
-        $this->travelBack();
+        $beats = [HealthCheck::SCHEDULER_CACHE_KEY => $scheduler, HealthCheck::QUEUE_CACHE_KEY => $queue];
 
-        $this->get('/health')->assertStatus(503);
+        foreach ($beats as $key => $age) {
+            if ($age !== null) {
+                Cache::forever($key, now()->getTimestamp() - $age);
+            }
+        }
+
+        $this->assertSame($failed, app(HealthCheck::class)->failures());
+
+        $this->get('/health')->assertStatus($failed === [] ? 200 : 503);
     }
 
     public function test_it_runs_without_any_route_middleware(): void
