@@ -1,4 +1,4 @@
-	<?php
+<?php
 
 use App\Http\Controllers\AppConfigController;
 use Illuminate\Http\Request;
