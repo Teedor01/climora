@@ -6,7 +6,7 @@ set -euo pipefail
 [[ $EUID -eq 0 ]] || { echo "Run with sudo" >&2; exit 1; }
 . /etc/os-release
 [[ $ID == ubuntu && $VERSION_ID == 24.04 ]] || { echo "Needs Ubuntu 24.04" >&2; exit 1; }
-mysqld --version 2>/dev/null | grep -q 'Ver 8\.4\.' || {
+[[ $(mysqld --version 2>/dev/null) == *"Ver 8.4."* ]] || {
     echo "Install MySQL 8.4 first: https://dev.mysql.com/downloads/repo/apt/" >&2; exit 1; }
 
 export DEBIAN_FRONTEND=noninteractive

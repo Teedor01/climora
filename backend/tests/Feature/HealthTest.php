@@ -2,11 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Http\Controllers\HealthController;
 use App\Jobs\QueueHeartbeat;
+use App\Support\HealthCheck;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 use RuntimeException;
 use Tests\TestCase;
 
@@ -32,7 +32,7 @@ class HealthTest extends TestCase
 
         $this->get('/health')->assertStatus(503);
 
-        Cache::forever(HealthController::SCHEDULER_CACHE_KEY, now()->getTimestamp());
+        HealthCheck::beat(HealthCheck::SCHEDULER_CACHE_KEY);
         (new QueueHeartbeat)->handle();
 
         $this->get('/health')->assertOk();
@@ -40,5 +40,35 @@ class HealthTest extends TestCase
         $this->travel(4)->minutes();
 
         $this->get('/health')->assertStatus(503);
+    }
+
+    public function test_it_rejects_heartbeats_dated_far_in_the_future(): void
+    {
+        config(['health.check_heartbeats' => true]);
+
+        $this->travel(1)->hours();
+        HealthCheck::beat(HealthCheck::SCHEDULER_CACHE_KEY);
+        HealthCheck::beat(HealthCheck::QUEUE_CACHE_KEY);
+        $this->travelBack();
+
+        $this->get('/health')->assertStatus(503);
+    }
+
+    public function test_it_runs_without_any_route_middleware(): void
+    {
+        $route = Route::getRoutes()->match(request()->create('/health'));
+
+        $this->assertSame([], app('router')->gatherRouteMiddleware($route));
+    }
+
+    public function test_the_scheduler_and_queue_write_the_heartbeats(): void
+    {
+        config(['health.check_heartbeats' => true]);
+
+        // The test queue is synchronous, so the queued job runs inside this call.
+        $this->travelTo(now()->startOfHour());
+        $this->artisan('schedule:run')->assertSuccessful();
+
+        $this->get('/health')->assertOk();
     }
 }

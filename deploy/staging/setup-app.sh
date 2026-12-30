@@ -29,6 +29,12 @@ if [[ ! -f $env_file ]]; then
     ( umask 077; printf '%s\n' "$content" > "$env_file" )
     chown climora:climora "$env_file"
 fi
+# A rerun with an email moves an earlier HTTP setup to HTTPS
+if [[ -n $email ]]; then
+    sed -i "s|^APP_URL=.*|APP_URL=https://$server_name|" "$env_file"
+    [[ ! -f $base/current/artisan ]] ||
+        (cd "$base/current" && runuser -u climora -- php8.4 artisan optimize)
+fi
 db_password=$(sed -n 's/^DB_PASSWORD=//p' "$env_file")
 
 # Passed on stdin so the password never appears in the process list
@@ -39,8 +45,14 @@ ALTER USER 'climora_staging'@'127.0.0.1' IDENTIFIED BY '$db_password';
 GRANT ALL PRIVILEGES ON climora_staging.* TO 'climora_staging'@'127.0.0.1';
 SQL
 
-sed "s/__SERVER_NAME__/$server_name/" "$here/nginx.conf" > /etc/nginx/sites-available/climora-staging
-ln -sfn /etc/nginx/sites-available/climora-staging /etc/nginx/sites-enabled/climora-staging
+# certbot edits the site file, so a rerun without an email must not overwrite it
+site=/etc/nginx/sites-available/climora-staging
+if [[ -z $email ]] && grep -qs 'managed by Certbot' "$site"; then
+    echo "Keeping the existing TLS site configuration"
+else
+    sed "s/__SERVER_NAME__/$server_name/" "$here/nginx.conf" > "$site"
+fi
+ln -sfn "$site" /etc/nginx/sites-enabled/climora-staging
 rm -f /etc/nginx/sites-enabled/default
 install -m 644 "$here/php-fpm.conf" /etc/php/8.4/fpm/pool.d/climora-staging.conf
 install -m 644 "$here/supervisor.conf" /etc/supervisor/conf.d/climora-staging.conf
