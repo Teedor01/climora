@@ -6,17 +6,15 @@ Architecture: [`docs/02-architecture/application-architecture.md`](../docs/02-ar
 
 ## Verification status
 
-The foundation was written in an environment with no Android SDK and no access to Google Maven or Maven Central.
-
 | Check | Status |
 |---|---|
-| Unit tests for `Freshness` and `SessionRepository` (compiled with `kotlinc`) | 5 of 5 passed |
-| Version catalog read by Gradle 9.6.1 | Passed |
-| Dependency resolution, debug, staging and release builds, lint | **Not run** |
-| Interceptor and view model unit tests, Compose UI tests | **Not run** |
+| Debug unit tests, debug lint, debug APK build | Passed in GitHub Actions on `main` at `ca4d697` (27 December 2026, run 52175793056) |
+| Staging build (R8), instrumented test compile | Added to CI; no result yet |
+| Release build | **Not run** |
+| Compose UI tests | **Not run** (needs an emulator or device) |
 | Launch on an emulator or device | **Not done** |
 
-Remove this section once CI and a device run have passed.
+Lint warnings are in the `android-reports` artifact of each CI run.
 
 ## Technology stack
 

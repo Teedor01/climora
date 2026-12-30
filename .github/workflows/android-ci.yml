@@ -47,7 +47,7 @@ jobs:
           fi
 
   build:
-    name: Unit tests, lint and debug APK
+    name: Unit tests, lint and APK builds
     needs: detect
     # Shown as "Skipped" (not passed) until android/ exists.
     if: needs.detect.outputs.present == 'true'
@@ -104,8 +104,18 @@ jobs:
         if: ${{ !cancelled() && steps.wrapper.outcome == 'success' }}
         run: ./gradlew assembleDebug --stacktrace
 
+      # Staging is minified like release, so this catches R8 and resource shrinking errors.
+      - name: Build staging APK
+        if: ${{ !cancelled() && steps.wrapper.outcome == 'success' }}
+        run: ./gradlew assembleStaging --stacktrace
+
+      # Compiles the instrumented tests. Running them needs an emulator or device.
+      - name: Compile instrumented tests
+        if: ${{ !cancelled() && steps.wrapper.outcome == 'success' }}
+        run: ./gradlew assembleDebugAndroidTest --stacktrace
+
       - name: Upload test and lint reports
-        if: failure()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
           name: android-reports
