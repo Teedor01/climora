@@ -1,8 +1,0 @@
-{
-  "rows": 0,
-  "approved_guideline_version": null,
-  "sha256": "21f2fe25ca55bafecb98610b5577f54f68faf7051b4d7b16b8471c3573738a6b",
-  "weather_examples_sha256": "bb2417f4db27f1b10c410157f7a3d71f57afbdbc78c79c0e94cac65e325d86bd",
-  "training_ready_size_reached": false,
-  "credit": "Weather data by Open-Meteo.com (CC BY 4.0)"
-}
