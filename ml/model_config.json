@@ -1,0 +1,10 @@
+{
+  "split": {"val_start": null, "test_start": null, "gap_days": 3, "holdout_locations": []},
+  "seed": 42,
+  "min_train_rows": 40,
+  "threshold_beta": 1.0,
+  "safety_labels": ["hydrate", "heat_precaution", "seek_shade", "sun_protection", "limit_outdoor_activity", "rain_wind_precaution"],
+  "rainy_months": [4, 5, 6, 7, 8, 9, 10],
+  "forecast_lead_days": [0, 1, 2, 3, 4, 5, 6, 7],
+  "acceptance_criteria_ref": null
+}

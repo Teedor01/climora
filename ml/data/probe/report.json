@@ -1,0 +1,817 @@
+{
+  "historical_forecast": {
+    "temperature_2m": {
+      "abuja": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "akaka-remo-ogun": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "awomukwu-abia": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "baizare-kaduna": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "lagos": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "mkpanak-ibeno-akwa-ibom": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "okopedi-okobo-akwa-ibom": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      }
+    },
+    "apparent_temperature": {
+      "abuja": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "akaka-remo-ogun": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "awomukwu-abia": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "baizare-kaduna": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "lagos": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "mkpanak-ibeno-akwa-ibom": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "okopedi-okobo-akwa-ibom": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      }
+    },
+    "relative_humidity_2m": {
+      "abuja": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "akaka-remo-ogun": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "awomukwu-abia": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "baizare-kaduna": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "lagos": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "mkpanak-ibeno-akwa-ibom": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "okopedi-okobo-akwa-ibom": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      }
+    },
+    "uv_index": {
+      "abuja": {
+        "first_value": "2021-03-23T02:00",
+        "first_complete_day": "2021-03-24",
+        "hours_with_value_pct": 96.3,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "akaka-remo-ogun": {
+        "first_value": "2021-03-23T02:00",
+        "first_complete_day": "2021-03-24",
+        "hours_with_value_pct": 96.3,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "awomukwu-abia": {
+        "first_value": "2021-03-23T02:00",
+        "first_complete_day": "2021-03-24",
+        "hours_with_value_pct": 96.3,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "baizare-kaduna": {
+        "first_value": "2021-03-23T02:00",
+        "first_complete_day": "2021-03-24",
+        "hours_with_value_pct": 96.3,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "lagos": {
+        "first_value": "2021-03-23T02:00",
+        "first_complete_day": "2021-03-24",
+        "hours_with_value_pct": 96.3,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "mkpanak-ibeno-akwa-ibom": {
+        "first_value": "2021-03-23T02:00",
+        "first_complete_day": "2021-03-24",
+        "hours_with_value_pct": 96.3,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "okopedi-okobo-akwa-ibom": {
+        "first_value": "2021-03-23T02:00",
+        "first_complete_day": "2021-03-24",
+        "hours_with_value_pct": 96.3,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      }
+    },
+    "is_day": {
+      "abuja": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "akaka-remo-ogun": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "awomukwu-abia": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "baizare-kaduna": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "lagos": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "mkpanak-ibeno-akwa-ibom": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "okopedi-okobo-akwa-ibom": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      }
+    },
+    "precipitation": {
+      "abuja": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "akaka-remo-ogun": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "awomukwu-abia": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "baizare-kaduna": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "lagos": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "mkpanak-ibeno-akwa-ibom": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "okopedi-okobo-akwa-ibom": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      }
+    },
+    "precipitation_probability": {
+      "abuja": {
+        "first_value": "2024-04-25T10:00",
+        "first_complete_day": "2024-04-26",
+        "hours_with_value_pct": 44.5,
+        "blank_since_first_pct": 0.3,
+        "error": null
+      },
+      "akaka-remo-ogun": {
+        "first_value": "2024-04-25T10:00",
+        "first_complete_day": "2024-04-26",
+        "hours_with_value_pct": 44.5,
+        "blank_since_first_pct": 0.3,
+        "error": null
+      },
+      "awomukwu-abia": {
+        "first_value": "2024-04-25T10:00",
+        "first_complete_day": "2024-04-26",
+        "hours_with_value_pct": 44.5,
+        "blank_since_first_pct": 0.3,
+        "error": null
+      },
+      "baizare-kaduna": {
+        "first_value": "2024-04-25T10:00",
+        "first_complete_day": "2024-04-26",
+        "hours_with_value_pct": 44.5,
+        "blank_since_first_pct": 0.3,
+        "error": null
+      },
+      "lagos": {
+        "first_value": "2024-04-25T10:00",
+        "first_complete_day": "2024-04-26",
+        "hours_with_value_pct": 44.5,
+        "blank_since_first_pct": 0.3,
+        "error": null
+      },
+      "mkpanak-ibeno-akwa-ibom": {
+        "first_value": "2024-04-25T10:00",
+        "first_complete_day": "2024-04-26",
+        "hours_with_value_pct": 44.5,
+        "blank_since_first_pct": 0.3,
+        "error": null
+      },
+      "okopedi-okobo-akwa-ibom": {
+        "first_value": "2024-04-25T10:00",
+        "first_complete_day": "2024-04-26",
+        "hours_with_value_pct": 44.5,
+        "blank_since_first_pct": 0.3,
+        "error": null
+      }
+    },
+    "wind_speed_10m": {
+      "abuja": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "akaka-remo-ogun": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "awomukwu-abia": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "baizare-kaduna": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "lagos": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "mkpanak-ibeno-akwa-ibom": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "okopedi-okobo-akwa-ibom": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      }
+    },
+    "wind_gusts_10m": {
+      "abuja": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "akaka-remo-ogun": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "awomukwu-abia": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "baizare-kaduna": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "lagos": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "mkpanak-ibeno-akwa-ibom": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "okopedi-okobo-akwa-ibom": {
+        "first_value": "2021-01-01T00:00",
+        "first_complete_day": "2021-01-01",
+        "hours_with_value_pct": 100.0,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      }
+    }
+  },
+  "previous_runs": {
+    "temperature_2m_previous_day1": {
+      "abuja": {
+        "first_value": "2021-03-24T01:00",
+        "first_complete_day": "2021-03-25",
+        "hours_with_value_pct": 95.3,
+        "blank_since_first_pct": 1.0,
+        "error": null
+      },
+      "akaka-remo-ogun": {
+        "first_value": "2021-03-24T01:00",
+        "first_complete_day": "2021-03-25",
+        "hours_with_value_pct": 95.3,
+        "blank_since_first_pct": 1.0,
+        "error": null
+      },
+      "awomukwu-abia": {
+        "first_value": "2021-03-24T01:00",
+        "first_complete_day": "2021-03-25",
+        "hours_with_value_pct": 95.3,
+        "blank_since_first_pct": 1.0,
+        "error": null
+      },
+      "baizare-kaduna": {
+        "first_value": "2021-03-24T01:00",
+        "first_complete_day": "2021-03-25",
+        "hours_with_value_pct": 95.3,
+        "blank_since_first_pct": 1.0,
+        "error": null
+      },
+      "lagos": {
+        "first_value": "2021-03-24T01:00",
+        "first_complete_day": "2021-03-25",
+        "hours_with_value_pct": 95.3,
+        "blank_since_first_pct": 1.0,
+        "error": null
+      },
+      "mkpanak-ibeno-akwa-ibom": {
+        "first_value": "2021-03-24T01:00",
+        "first_complete_day": "2021-03-25",
+        "hours_with_value_pct": 95.3,
+        "blank_since_first_pct": 1.0,
+        "error": null
+      }
+    },
+    "apparent_temperature_previous_day1": {
+      "abuja": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "akaka-remo-ogun": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "awomukwu-abia": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "baizare-kaduna": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "lagos": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "mkpanak-ibeno-akwa-ibom": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      }
+    },
+    "relative_humidity_2m_previous_day1": {
+      "abuja": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "akaka-remo-ogun": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "awomukwu-abia": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "baizare-kaduna": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "lagos": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "mkpanak-ibeno-akwa-ibom": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      }
+    },
+    "uv_index_previous_day1": {
+      "abuja": {
+        "first_value": null,
+        "first_complete_day": null,
+        "hours_with_value_pct": 0.0,
+        "blank_since_first_pct": null,
+        "error": null
+      },
+      "akaka-remo-ogun": {
+        "first_value": null,
+        "first_complete_day": null,
+        "hours_with_value_pct": 0.0,
+        "blank_since_first_pct": null,
+        "error": null
+      },
+      "awomukwu-abia": {
+        "first_value": null,
+        "first_complete_day": null,
+        "hours_with_value_pct": 0.0,
+        "blank_since_first_pct": null,
+        "error": null
+      },
+      "baizare-kaduna": {
+        "first_value": null,
+        "first_complete_day": null,
+        "hours_with_value_pct": 0.0,
+        "blank_since_first_pct": null,
+        "error": null
+      },
+      "lagos": {
+        "first_value": null,
+        "first_complete_day": null,
+        "hours_with_value_pct": 0.0,
+        "blank_since_first_pct": null,
+        "error": null
+      },
+      "mkpanak-ibeno-akwa-ibom": {
+        "first_value": null,
+        "first_complete_day": null,
+        "hours_with_value_pct": 0.0,
+        "blank_since_first_pct": null,
+        "error": null
+      }
+    },
+    "precipitation_previous_day1": {
+      "abuja": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "akaka-remo-ogun": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "awomukwu-abia": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "baizare-kaduna": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "lagos": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "mkpanak-ibeno-akwa-ibom": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      }
+    },
+    "precipitation_probability_previous_day1": {
+      "abuja": {
+        "first_value": null,
+        "first_complete_day": null,
+        "hours_with_value_pct": 0.0,
+        "blank_since_first_pct": null,
+        "error": null
+      },
+      "akaka-remo-ogun": {
+        "first_value": null,
+        "first_complete_day": null,
+        "hours_with_value_pct": 0.0,
+        "blank_since_first_pct": null,
+        "error": null
+      },
+      "awomukwu-abia": {
+        "first_value": null,
+        "first_complete_day": null,
+        "hours_with_value_pct": 0.0,
+        "blank_since_first_pct": null,
+        "error": null
+      },
+      "baizare-kaduna": {
+        "first_value": null,
+        "first_complete_day": null,
+        "hours_with_value_pct": 0.0,
+        "blank_since_first_pct": null,
+        "error": null
+      },
+      "lagos": {
+        "first_value": null,
+        "first_complete_day": null,
+        "hours_with_value_pct": 0.0,
+        "blank_since_first_pct": null,
+        "error": null
+      },
+      "mkpanak-ibeno-akwa-ibom": {
+        "first_value": null,
+        "first_complete_day": null,
+        "hours_with_value_pct": 0.0,
+        "blank_since_first_pct": null,
+        "error": null
+      }
+    },
+    "wind_speed_10m_previous_day1": {
+      "abuja": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "akaka-remo-ogun": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "awomukwu-abia": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "baizare-kaduna": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "lagos": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "mkpanak-ibeno-akwa-ibom": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      }
+    },
+    "wind_gusts_10m_previous_day1": {
+      "abuja": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "akaka-remo-ogun": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "awomukwu-abia": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "baizare-kaduna": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "lagos": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      },
+      "mkpanak-ibeno-akwa-ibom": {
+        "first_value": "2024-01-19T13:00",
+        "first_complete_day": "2024-01-20",
+        "hours_with_value_pct": 49.1,
+        "blank_since_first_pct": 0.0,
+        "error": null
+      }
+    }
+  }
+}
