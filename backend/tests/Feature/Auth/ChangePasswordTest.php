@@ -22,7 +22,7 @@ class ChangePasswordTest extends TestCase
 
         $response = $this->withHeaders([
             'X-App-Version' => '0.1.0',
-            'Authorization' => 'Bearer ' . $currentToken->plainTextToken,
+            'Authorization' => 'Bearer '.$currentToken->plainTextToken,
         ])->postJson('/api/v1/me/password', [
             'current_password' => 'current-password-123',
             'password' => 'new-password-123',
@@ -56,7 +56,7 @@ class ChangePasswordTest extends TestCase
 
         $response = $this->withHeaders([
             'X-App-Version' => '0.1.0',
-            'Authorization' => 'Bearer ' . $token->plainTextToken,
+            'Authorization' => 'Bearer '.$token->plainTextToken,
         ])->postJson('/api/v1/me/password', [
             'current_password' => 'wrong-password',
             'password' => 'new-password-123',
@@ -94,7 +94,7 @@ class ChangePasswordTest extends TestCase
 
         $response = $this->withHeaders([
             'X-App-Version' => '0.1.0',
-            'Authorization' => 'Bearer ' . $token->plainTextToken,
+            'Authorization' => 'Bearer '.$token->plainTextToken,
         ])->postJson('/api/v1/me/password', [
             'current_password' => 'current-password-123',
             'password' => 'new-password-123',
@@ -115,7 +115,7 @@ class ChangePasswordTest extends TestCase
 
         $response = $this->withHeaders([
             'X-App-Version' => '0.1.0',
-            'Authorization' => 'Bearer ' . $token->plainTextToken,
+            'Authorization' => 'Bearer '.$token->plainTextToken,
         ])->postJson('/api/v1/me/password', [
             'current_password' => 'current-password-123',
             'password' => 'short',

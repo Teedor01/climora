@@ -76,7 +76,7 @@ class LoginTest extends TestCase
 
         $response = $this->withHeaders([
             'X-App-Version' => '0.1.0',
-            'Authorization' => 'Bearer ' . $token->plainTextToken,
+            'Authorization' => 'Bearer '.$token->plainTextToken,
         ])->postJson('/api/v1/auth/logout');
 
         $response->assertOk()
