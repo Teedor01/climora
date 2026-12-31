@@ -58,7 +58,7 @@ All come from Open-Meteo hourly data (kind: **modelled**). Accepted limits above
 
 - A blank means missing. It is never zero, and nothing is filled or interpolated.
 - A daily value is blank if any hour it needs is missing or outside the accepted limits.
-- In the probe data, 970 of 975 days per location had every feature.
+- In the collection report for 26 April 2024 to 26 December 2026, 971 of 975 days per location had every feature. The other four (3 to 6 December 2024) lack `rain_prob_max_pct`.
 - Rows with a blank feature are not eligible for the labelling pilot; inference rejects them.
 
 ## Candidate variables, not yet collected
@@ -74,9 +74,9 @@ From the Open-Meteo Air Quality API (CAMS global, about 45 km, 3-hourly source, 
 Visibility (NiMet's usual dust measure) has not been verified as available historically.
 
 
-## Pilot source classification note (v0.2.0)
+## Pilot source classification
 
-The current 100-row pilot uses `data_source=open-meteo:historical_forecast:best_match_default` and `data_kind=modelled`. The detailed provenance subtype is `modelled_historical_forecast_stitched_timeseries`. These are archived forecast-model outputs in a stitched series, not direct station observations and not an issue-time-preserving archive of a single forecast run. `forecast_issue_time` and `forecast_lead_time` are intentionally blank in `data/interim/row_provenance.csv` because the source response does not expose them.
+Open-Meteo is approved for the **pilot only**, described as modelled data and credited (pull request review). `labelling_sheet.csv` and `weather_daily.csv` use `data_source=open-meteo:historical_forecast:best_match_default` and `data_kind=modelled`. `best_match_default` means the requests did not send a `models` parameter, so Open-Meteo applied its default. The detailed provenance subtype is `modelled_historical_forecast_stitched_timeseries`. These are archived forecast-model outputs in a stitched series, not direct station observations and not an issue-time-preserving archive of a single forecast run. `forecast_issue_time` and `forecast_lead_time` are intentionally blank in `data/interim/row_provenance.csv` because the source response does not expose them.
 
 The registry currently uses `climate_zone=unclassified` until a defensible, cited geographic classification is approved. Do not train on the `unclassified` category as if it were a verified climate zone.
 
