@@ -1,0 +1,22 @@
+{
+  "rows": 5850,
+  "start_date": "2024-04-26",
+  "end_date": "2026-12-26",
+  "missing": {
+    "temp_min_c": 0,
+    "temp_max_c": 0,
+    "feels_like_max_c": 0,
+    "humidity_avg_pct": 0,
+    "humidity_max_pct": 0,
+    "uv_max": 0,
+    "rain_total_mm": 0,
+    "rain_max_hourly_mm": 0,
+    "rain_prob_max_pct": 24,
+    "wind_max_kmh": 0,
+    "gust_max_kmh": 0,
+    "climate_zone": 0,
+    "month": 0
+  },
+  "implausible_values": [],
+  "credit": "Weather data by Open-Meteo.com (CC BY 4.0)"
+}
