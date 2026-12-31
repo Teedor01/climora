@@ -3,14 +3,14 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
 
 class ChangePasswordController extends Controller
 {
-    public function __invoke(Request $request): JsonResponse
+    public function __invoke(Request $request): Response
     {
         $validated = $request->validate([
             'current_password' => ['required', 'current_password'],
@@ -32,10 +32,6 @@ class ChangePasswordController extends Controller
             ->where('id', '!=', $user->currentAccessToken()->id)
             ->delete();
 
-        return response()->json([
-            'data' => [
-                'message' => 'Password changed successfully.',
-            ],
-        ]);
+        return response()->noContent();
     }
 }

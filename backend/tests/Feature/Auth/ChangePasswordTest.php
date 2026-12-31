@@ -29,11 +29,7 @@ class ChangePasswordTest extends TestCase
             'password_confirmation' => 'new-password-123',
         ]);
 
-        $response->assertOk()
-            ->assertJsonPath(
-                'data.message',
-                'Password changed successfully.'
-            );
+        $response->assertNoContent();
 
         $user->refresh();
 
