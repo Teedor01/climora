@@ -9,7 +9,23 @@
 
 `batch_000` is a 100-row calibration batch. The other batches have up to 250 rows. Every batch mixes locations and months, so partial progress is still representative. Each batch has two sheets with the same rows in different orders, in `data/interim/annotation/sheets/`. Give each annotator only their own sheet. The same two people need not do every batch.
 
-Label `batch_000` first and review agreement per label. If the guideline changes afterwards, approve a new version: answers given under an older version stay on file but do not count, and those rows must be labelled again with the new version in `guideline_version`.
+Label `batch_000` first, only after OD-27 approval, and review agreement per label. If the guideline changes afterwards, approve a new version: answers given under an older version stay on file but do not count, and those rows must be labelled again with the new version in `guideline_version`.
+
+### Passing `batch_000`
+
+Proposed minimum, to be confirmed with the OD-27 approval. Read the figures from `agreement_report.json`:
+
+- Every label needs at least **80% agreement** and **Cohen's kappa of 0.60**.
+- If a label's positive share is above 0.90 or below 0.10, kappa is unreliable. Require **90% agreement** instead and decide whether the label is still useful (check this for `sun_protection`).
+- If any label fails, revise the guideline, approve a new version and relabel `batch_000` before starting other batches.
+
+Also compare `seek_shade` with `sun_protection`, and `heat_precaution` with `hydrate`, to see how often each pair gets the same answer.
+
+### Annotator IDs
+
+Annotators put their registered ID in `labeller_id`. `annotator_ids` appears only in `label_audit.csv` and is filled by the pipeline.
+
+
 
 ## Commands (run from `ml/`)
 

@@ -12,8 +12,8 @@ One row per location per day, Africa/Lagos. All values are **modelled** Open-Met
 | temp_min_c | °C | temperature_2m (instant) | minimum | -60 to 60 |
 | temp_max_c | °C | temperature_2m (instant) | maximum | -60 to 60 |
 | feels_like_max_c | °C | apparent_temperature (instant) | maximum | -60 to 80 |
-| humidity_avg_pct | % | relative_humidity_2m (instant) | mean, 1 decimal. **Pending Treasure's confirmation** | 0 to 100 |
-| humidity_max_pct | % | relative_humidity_2m (instant) | maximum. **Pending Treasure's confirmation** | 0 to 100 |
+| humidity_avg_pct | % | relative_humidity_2m (instant) | mean, 1 decimal. Confirmed in the OD-27 review | 0 to 100 |
+| humidity_max_pct | % | relative_humidity_2m (instant) | maximum. Confirmed in the OD-27 review | 0 to 100 |
 | uv_max | index | uv_index (preceding), is_day | maximum over hours with daylight at either end | 0 to 20 |
 | rain_total_mm | mm | precipitation (preceding) | sum (includes showers) | 0 to 300 per hour |
 | rain_max_hourly_mm | mm | precipitation (preceding) | maximum | 0 to 300 |
@@ -30,11 +30,11 @@ One row per location per day, Africa/Lagos. All values are **modelled** Open-Met
 | Column | Meaning |
 |---|---|
 | hydrate, heat_precaution, seek_shade, sun_protection, suitable_clothing, limit_outdoor_activity, rain_wind_precaution | `0` or `1`, assigned by people only |
-| labeller_id | In `labels_raw.csv`, the annotator. In `labels_final.csv`, whoever agreed or settled the row |
+| labeller_id | Annotators enter their own ID here. In `labels_raw.csv` it is that annotator; in `dataset.csv` it lists both annotators and any third reviewer |
 | guideline_version | Version of the labelling guideline used |
 | comment | Free text |
 | review_status | `reviewed` is the only value that gets merged |
-| annotator_ids | In `dataset.csv`, the two independent annotators |
+| annotator_ids | In `label_audit.csv`, the two independent annotators. Filled by the pipeline, never typed by annotators |
 
 `model = best_match` lets Open-Meteo combine weather models, and the mix can change over time and differ by variable. Rain probability comes from coarser ensemble models.
 
@@ -77,8 +77,6 @@ Visibility (NiMet's usual dust measure) has not been verified as available histo
 ## Pilot source classification note (v0.2.0)
 
 The current 100-row pilot uses `data_source=open-meteo:historical_forecast:best_match_default` and `data_kind=modelled`. The detailed provenance subtype is `modelled_historical_forecast_stitched_timeseries`. These are archived forecast-model outputs in a stitched series, not direct station observations and not an issue-time-preserving archive of a single forecast run. `forecast_issue_time` and `forecast_lead_time` are intentionally blank in `data/interim/row_provenance.csv` because the source response does not expose them.
-
-The registry currently uses `climate_zone=unclassified` until a defensible, cited geographic classification is approved. Do not train on the `unclassified` category as if it were a verified climate zone.
 
 ## Full dataset files (v0.3.0)
 
