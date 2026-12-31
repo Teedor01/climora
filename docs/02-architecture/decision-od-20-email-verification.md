@@ -2,10 +2,9 @@
 
 | Field | Content |
 |---|---|
-| Status | **Technical direction approved by the Project Manager. Architecture sign-off pending.** No implementation until the System Architect and Security Engineer have recorded their review. Current documents stay in force until then |
+| Status | **Approved** by the Project Manager, System Architect and Security Engineer. Implementation may start. The affected documents listed below still need amending |
 | Prepared | 31 December 2026 |
-| Approval so far | Project Manager, 31 December 2026 |
-| Still required | System Architect, Security Engineer |
+| Approvals | Project Manager, System Architect, Security Engineer. See Sign-off |
 | Context | Android is the only client (ADR-03), with Sanctum tokens (ADR-05). No verification or reset code exists. The design image already shows code entry for verification |
 | Options | A: links and web pages. B: links with App Links. C: codes entered in the app. Hybrid: codes to verify, link to reset |
 | Decision | **C.** 6-digit verification codes tied to the signed-in user. 8-digit reset codes tied to a `request_id`. Server-side HMAC storage, expiry, 5 attempts, issue limits, atomic consumption. Reset revokes all tokens and sends a notice. No web forms, deep links or App Links |
@@ -29,7 +28,7 @@ Full analysis: `review-od-20-email-verification.md`.
 
 The authentication flows are **not production-ready** until the transactional mail provider, hosting, sender domain and actual email delivery have been verified.
 
-## Contract changes (to apply only after architecture sign-off)
+## Contract changes (approved, not yet applied)
 
 | Endpoint | Change |
 |---|---|
@@ -41,7 +40,7 @@ The authentication flows are **not production-ready** until the transactional ma
 | Errors | New code `invalid_or_expired_code` |
 | "Verified accounts" convention | `verify` is in the authentication group and works while unverified |
 
-## Documents to amend after architecture sign-off
+## Documents still to amend
 
 | Document | Change |
 |---|---|
@@ -76,5 +75,7 @@ Each needs its own decision. None is approved here, and implementation must not 
 | Role | Name | Decision | Date |
 |---|---|---|---|
 | Project Manager | | Approved Option C as the technical direction | 31 December 2026 |
-| System Architect | | Pending | |
-| Security Engineer | | Pending | |
+| System Architect | | Approved | Reported 31 December 2026 |
+| Security Engineer | | Approved | Reported 31 December 2026 |
+
+The System Architect and Security Engineer approvals are recorded as reported by the Project Manager. Each approver can add their name and date of approval.

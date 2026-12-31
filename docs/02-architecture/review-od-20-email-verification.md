@@ -1,6 +1,6 @@
 # OD-20 technical review: email verification and password reset
 
-Date: 31 December 2026. Status: the Project Manager approved Option C as the technical direction on 31 December 2026. System Architect and Security Engineer sign-off is **pending**. The decision record lists recommendations in this review that are **not** part of OD-20.
+Date: 31 December 2026. Status: the Project Manager approved Option C as the technical direction on 31 December 2026. The System Architect and Security Engineer have since approved it, as reported by the Project Manager on 31 December 2026. The decision record lists recommendations in this review that are **not** part of OD-20.
 
 ## Verdict
 
@@ -243,7 +243,7 @@ SQLite ignores row locks, so T4 and T5 must run with `phpunit.mysql.xml`.
 
 ## 12. Dependencies
 
-**Before coding:** approval of OD-20; merge of the `backend` branch.
+**Before coding:** merge of the `backend` branch (OD-20 is now approved).
 
 **Start now, in parallel, and finish before the flow counts as done:** OD-01 host, OD-02 sender domain, OD-03 provider and transport. Send one real email from the staging host in the first week. Coding can use `Mail::fake()`, but do not leave this integration to the end.
 
