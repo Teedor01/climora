@@ -1,11 +1,13 @@
 package com.climora.app.ui.navigation
 
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -14,7 +16,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavDestination.Companion.hierarchy
-import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.climora.app.AppContainer
@@ -26,9 +27,17 @@ fun ClimoraApp(container: AppContainer) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val current = backStackEntry?.destination
 
+    val topLevel = TopLevelDestination.entries.any { it.route == current?.route }
+
     Scaffold(
+        // Onboarding screens draw edge to edge and handle their own insets.
+        contentWindowInsets = if (topLevel || current?.route == AUTH_ROUTE) {
+            ScaffoldDefaults.contentWindowInsets
+        } else {
+            WindowInsets(0)
+        },
         bottomBar = {
-            if (current?.route != AUTH_ROUTE) {
+            if (topLevel) {
                 NavigationBar {
                     TopLevelDestination.entries.forEach { destination ->
                         NavigationBarItem(
@@ -36,7 +45,7 @@ fun ClimoraApp(container: AppContainer) {
                             selected = current?.hierarchy?.any { it.route == destination.route } == true,
                             onClick = {
                                 navController.navigate(destination.route) {
-                                    popUpTo(navController.graph.findStartDestination().id) {
+                                    popUpTo(TopLevelDestination.HOME.route) {
                                         saveState = true
                                     }
                                     launchSingleTop = true

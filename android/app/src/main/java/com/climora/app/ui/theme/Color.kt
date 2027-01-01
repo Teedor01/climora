@@ -52,3 +52,12 @@ internal val DarkSurfaceLow = Color(0xFF0E2A2E)
 internal val DarkSurfaceMid = Color(0xFF103034)
 internal val DarkSurfaceHighest = Color(0xFF18444A)
 internal val DarkSurfaceBright = Color(0xFF1D474D)
+
+// Welcome screen illustration, sampled by eye from Screen 2 of the design.
+internal val SkyTop = Color(0xFF8CC8EC)
+internal val SkyBottom = Color(0xFFDDF1FA)
+internal val TowerFar = Color(0xFF9FB9CB)
+internal val TowerNear = Color(0xFF6F8FA8)
+internal val LeafDark = Color(0xFF3F6B2E)
+internal val LeafLight = Color(0xFF6E9A45)
+internal val SplashLeaf = Color(0xFF2A7276)
