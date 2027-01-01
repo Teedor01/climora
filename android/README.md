@@ -124,7 +124,7 @@ Variants without a file are built without Firebase configuration. CI must write 
 - Sign-in and registration collect no input.
 - The messaging service ignores tokens and messages. There are no notification channels.
 - Not yet built: caching, resource repositories, location, forced update, API error mapping, the `GET` retry rule, and opening Alerts from a notification.
-- The design system ([`docs/design/design-system.md`](../docs/design/design-system.md)) is in place, but screens do not use most of its components yet.
+- The theme is a placeholder until the design system exists.
 - The skipping of `google-services` tasks for unconfigured variants needs checking once a first real Firebase file is added.
 
 ## Outstanding decisions
