@@ -2,37 +2,32 @@
 
 Climora uses token-based authentication for the Android app with Laravel Sanctum personal access tokens (ADR-05). There are no browser sessions, cookies or CSRF tokens in the API. Diagram: [Authentication flow](../diagrams/10-authentication-flow.md).
 
-## Implementation status — 28 December 2026
+## Implementation status — 1 January 2027
 
-The current backend foundation establishes the initial user model and database
-support for authentication. It does not yet constitute a complete
-end-to-end authentication implementation.
+The current backend implements the core account lifecycle, but not the complete identity and account-management scope.
 
-Implemented:
-- The `User` model uses Laravel Sanctum's `HasApiTokens` trait.
-- The `User` model implements Laravel's `MustVerifyEmail` contract.
-- The user model supports `name`, `email`, `password` and `timezone`
-  mass assignment.
-- The user model casts `email_verified_at`, `password` and `consented_at`
-  appropriately.
-- The users table has the Climora authentication fields, including
-  `timezone`, `consented_at` and `privacy_policy_version`.
-- The initial migrations for user preferences, alert rules and alert states
-  have been applied.
-- Database constraints enforce alert-state ownership by requiring its
-  `user_id` and `alert_rule_id` to identify the same user's alert rule.
+Implemented in the backend source:
+- Registration validates the required fields, records privacy consent, creates default preferences and issues a Sanctum token with a 90-day default (OD-16 assumption).
+- Registration queues a signed, expiring (60-minute default) email-verification notification after the account transaction commits.
+- Registration creates the eight documented warning/critical rules for heat, UV, rain and strong wind from `config/climora.php`. These values are explicitly marked as assumptions in the backend architecture and still require Data Analyst and Business Analyst review. Preventive `info` rules and humidity thresholds remain unconfigured because OD-36 leaves their trigger values open.
+- `POST /auth/email/resend` queues another verification email and is limited to three requests per user per hour.
+- The signed verification link confirms the email address and displays a minimal result page.
+- `GET /me` exposes only the profile and verification fields and remains available to an unverified account.
+- The `verified.api` middleware returns `403 email_unverified` and is available for data and settings routes. Such routes must be registered behind this middleware.
+- Sign-in issues a token even when the account is unverified; the token is limited to the verification and explicitly permitted account flows.
+- Sign-out revokes the current installation token.
+- Password change requires the current password and revokes the user's other tokens.
+- `POST /auth/forgot-password` returns the same accepted response for known and unknown addresses and queues a password-reset email for an existing account.
+- The password-reset page uses Laravel's one-time password broker token. Successful reset changes the password and revokes all access tokens.
+- API requests require a valid `X-App-Version` header. Versions below the configured minimum receive `426 app_update_required`.
 
-Not yet implemented:
-- Registration and sign-in endpoints.
-- Token issuance and revocation workflows.
-- Email verification delivery and handling.
-- Password reset and password change endpoints.
-- Account deletion workflow.
-- Authentication controllers, requests, policies and related API tests.
+Not yet implemented or not fully verified:
+- The production transactional email provider remains unselected (OD-03). The local `.env.example` uses the array mailer to avoid logging signed account links; queued email delivery must be verified after a real provider is configured.
+- Account deletion, data export and push-registration cleanup are not yet implemented.
+- The wider data and settings API endpoints listed in the API specification remain outstanding.
+- End-to-end delivery, queue retries and production mail configuration require environment-level verification.
 
-The account flows and token decisions below describe the intended
-architecture. They must not be interpreted as proof that those API flows
-are already operational.
+The account-flow design below remains authoritative. A feature listed as implemented above is not considered production-verified until its tests and deployment checks pass.
 
 
 ## 1. Token model

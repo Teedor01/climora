@@ -12,6 +12,8 @@ class RegistrationTest extends TestCase
 
     public function test_user_can_register_with_valid_details(): void
     {
+        config(['climora.privacy_policy_version' => '1.0']);
+
         $response = $this->withHeaders([
             'X-App-Version' => '0.1.0',
         ])->postJson('/api/v1/auth/register', [
@@ -47,6 +49,16 @@ class RegistrationTest extends TestCase
         $user = User::where('email', 'newuser@example.com')->firstOrFail();
 
         $this->assertNotNull($user->consented_at);
+        $this->assertSame('1.0', $user->privacy_policy_version);
+        $this->assertDatabaseHas('user_preferences', [
+            'user_id' => $user->id,
+            'temperature_unit' => 'c',
+            'wind_unit' => 'kmh',
+            'time_format' => '24h',
+            'push_enabled' => false,
+            'min_notify_severity' => 'info',
+            'air_quality_enabled' => false,
+        ]);
         $this->assertDatabaseHas('personal_access_tokens', [
             'tokenable_id' => $user->id,
             'name' => 'Test iPhone',
@@ -67,7 +79,8 @@ class RegistrationTest extends TestCase
         ]);
 
         $response->assertUnprocessable()
-            ->assertJsonValidationErrors('accept_privacy');
+            ->assertJsonPath('error.code', 'validation_failed')
+            ->assertJsonStructure(['error' => ['code', 'message', 'details' => ['accept_privacy'], 'request_id']]);
 
         $this->assertDatabaseMissing('users', [
             'email' => 'privacy@example.com',
@@ -92,7 +105,26 @@ class RegistrationTest extends TestCase
         ]);
 
         $response->assertUnprocessable()
-            ->assertJsonValidationErrors('email');
+            ->assertJsonPath('error.code', 'validation_failed')
+            ->assertJsonStructure(['error' => ['details' => ['email']]]);
+    }
+
+    public function test_registration_rejects_passwords_longer_than_bcrypt_byte_limit(): void
+    {
+        $password = str_repeat('a', 73);
+
+        $this->withHeaders([
+            'X-App-Version' => '0.1.0',
+        ])->postJson('/api/v1/auth/register', [
+            'name' => 'Test User',
+            'email' => 'longpassword@example.com',
+            'password' => $password,
+            'password_confirmation' => $password,
+            'accept_privacy' => true,
+            'device_name' => 'Test Android',
+        ])->assertUnprocessable()
+            ->assertJsonPath('error.code', 'validation_failed')
+            ->assertJsonStructure(['error' => ['details' => ['password']]]);
     }
 
     public function test_registration_rejects_password_shorter_than_ten_characters(): void
@@ -109,7 +141,8 @@ class RegistrationTest extends TestCase
         ]);
 
         $response->assertUnprocessable()
-            ->assertJsonValidationErrors('password');
+            ->assertJsonPath('error.code', 'validation_failed')
+            ->assertJsonStructure(['error' => ['details' => ['password']]]);
 
         $this->assertDatabaseMissing('users', [
             'email' => 'shortpassword@example.com',

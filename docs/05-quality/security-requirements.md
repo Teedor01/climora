@@ -11,13 +11,13 @@ Security is layered: HTTPS and token authentication between the app and the API,
 | Input | Eloquent and the query builder use bound parameters. Explicit fillable fields on models. Form Requests on every write endpoint. No raw SQL with concatenated input |
 | Authorisation | Scoped queries through the signed-in user plus policies. Another user's id returns 404 |
 | Rate limiting | Named limiters from the [API specification](../03-technical-specs/api-specification.md#5-rate-limits) return 429 with `Retry-After` |
-| Utility pages | The few server-rendered pages (verification result, reset form, privacy notice) escape all output, set standard security headers and do not accept uploads |
+| Utility pages | The few server-rendered pages (verification result and reset form) escape all output, set restrictive CSP, no-store, no-referrer, frame and content-type headers, and do not accept uploads |
 | Error output | Errors reveal only a request id. `APP_DEBUG` is false in production |
 | Secrets | In server environment files outside the web root with restricted permissions, never committed. Staging and production use different keys. The Firebase service account is limited to sending messages. `APP_KEY` is backed up separately, since losing it invalidates encrypted values |
 | CI secrets | Held in the CI secret store. Secret scanning runs on every push |
 | Database | A dedicated application user with only the privileges the application needs, listening on localhost, no remote root login. Backups are encrypted |
 | Dependencies | Lock files committed. `composer audit` in CI. Updates reviewed before merging |
-| Logging and audit | A `security` channel records sign-in failures and successes, password changes, deletion requests, registration changes and rule changes. Entries hold user id and request id, never passwords, tokens, push registration identifiers or coordinates. A separate audit table is not created. Logs are kept 14 days |
+| Logging and audit | A `security` channel records sign-in failures and successes, password changes, deletion requests, registration changes and rule changes. Entries hold user id and request id, never passwords, tokens, push registration identifiers or coordinates. Password-reset queue payloads are encrypted. A separate audit table is not created. Logs are kept 14 days |
 | Server | Firewall limited to ports 80, 443 and SSH. SSH keys only. Automatic security updates |
 | File uploads | None in the MVP. Any future upload needs its own review |
 
@@ -85,7 +85,7 @@ Registration, sign-in and reset endpoints. Every `/api/v1` endpoint. The emailed
 | T12 | Alerts shown to the next user of a shared phone | Sign-out removes the token, the push registration and cached data. Notifications carry no place name |
 | T13 | Backup leakage | Encrypted backups off the server with limited access |
 | T14 | Repackaged or tampered APK | Single signing key, published checksum, no secret in the app, the backend treats every client as untrusted. App attestation is FUTURE |
-| T15 | Scripted abuse of the API outside the real app | Authentication, rate limits per user and per IP, validation. The app version header is advisory, not a security control |
+| T15 | Scripted abuse of the API outside the real app | Authentication, rate limits per user and per IP, validation. `X-App-Version` is required for API compatibility enforcement but remains client-supplied and is not a security control |
 | T16 | Loss or theft of the release signing key | Offline custody, documented backup, two custodians, a plan to rotate and re-publish (OD-21) |
 | T17 | Pipeline or server compromise | Branch protection, review for deployment changes, SSH keys only, firewall limited to web and SSH |
 | T18 | Tampered or wrong model file | Deploy only reviewed versions, verify a checksum, record `model_version`, keep the previous version |

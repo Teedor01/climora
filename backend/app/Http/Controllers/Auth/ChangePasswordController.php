@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Hash;
@@ -19,6 +20,11 @@ class ChangePasswordController extends Controller
                 'confirmed',
                 'different:current_password',
                 Password::min(10),
+                function (string $attribute, mixed $value, Closure $fail): void {
+                    if (is_string($value) && strlen($value) > 72) {
+                        $fail('The password may not exceed 72 bytes.');
+                    }
+                },
             ],
         ]);
 

@@ -37,6 +37,10 @@ class ChangePasswordTest extends TestCase
             Hash::check('new-password-123', $user->password)
         );
 
+        $this->assertFalse(
+            Hash::check('current-password-123', $user->password)
+        );
+
         $this->assertDatabaseHas('personal_access_tokens', [
             'id' => $currentToken->accessToken->id,
         ]);
@@ -64,11 +68,39 @@ class ChangePasswordTest extends TestCase
         ]);
 
         $response->assertUnprocessable()
-            ->assertJsonValidationErrors('current_password');
+            ->assertJsonPath('error.code', 'validation_failed')
+            ->assertJsonStructure(['error' => ['details' => ['current_password']]]);
 
         $this->assertTrue(
             Hash::check('current-password-123', $user->fresh()->password)
         );
+    }
+
+    public function test_password_change_is_limited_to_five_attempts_per_user_per_minute(): void
+    {
+        $user = User::factory()->create([
+            'password' => 'current-password-123',
+        ]);
+        $token = $user->createToken('Current Android')->plainTextToken;
+
+        for ($attempt = 1; $attempt <= 5; $attempt++) {
+            $this->withToken($token)
+                ->postJson('/api/v1/me/password', [
+                    'current_password' => 'wrong-password',
+                    'password' => 'new-password-123',
+                    'password_confirmation' => 'new-password-123',
+                ])
+                ->assertUnprocessable();
+        }
+
+        $this->withToken($token)
+            ->postJson('/api/v1/me/password', [
+                'current_password' => 'wrong-password',
+                'password' => 'new-password-123',
+                'password_confirmation' => 'new-password-123',
+            ])
+            ->assertTooManyRequests()
+            ->assertJsonPath('error.code', 'rate_limited');
     }
 
     public function test_password_change_requires_authentication(): void
@@ -81,7 +113,9 @@ class ChangePasswordTest extends TestCase
             'password_confirmation' => 'new-password-123',
         ]);
 
-        $response->assertUnauthorized();
+        $response->assertUnauthorized()
+            ->assertJsonPath('error.code', 'unauthenticated')
+            ->assertJsonStructure(['error' => ['code', 'message', 'details', 'request_id']]);
     }
 
     public function test_password_change_requires_matching_confirmation(): void
@@ -102,7 +136,27 @@ class ChangePasswordTest extends TestCase
         ]);
 
         $response->assertUnprocessable()
-            ->assertJsonValidationErrors('password');
+            ->assertJsonPath('error.code', 'validation_failed')
+            ->assertJsonStructure(['error' => ['details' => ['password']]]);
+    }
+
+    public function test_password_change_rejects_passwords_longer_than_bcrypt_byte_limit(): void
+    {
+        $user = User::factory()->create([
+            'password' => 'current-password-123',
+        ]);
+        $token = $user->createToken('Current Android')->plainTextToken;
+        $password = str_repeat('a', 73);
+
+        $this->withToken($token)
+            ->postJson('/api/v1/me/password', [
+                'current_password' => 'current-password-123',
+                'password' => $password,
+                'password_confirmation' => $password,
+            ])
+            ->assertUnprocessable()
+            ->assertJsonPath('error.code', 'validation_failed')
+            ->assertJsonStructure(['error' => ['details' => ['password']]]);
     }
 
     public function test_password_change_requires_at_least_ten_characters(): void
@@ -123,6 +177,7 @@ class ChangePasswordTest extends TestCase
         ]);
 
         $response->assertUnprocessable()
-            ->assertJsonValidationErrors('password');
+            ->assertJsonPath('error.code', 'validation_failed')
+            ->assertJsonStructure(['error' => ['details' => ['password']]]);
     }
 }

@@ -9,7 +9,7 @@ The JSON API under `/api/v1` is the only interface between the Android app and t
 | Base path and format | `/api/v1`, JSON, UTF-8, `Accept: application/json` |
 | Resource style | Plural nouns. `GET` reads, `POST` creates, `PUT` replaces a singleton, `PATCH` changes fields, `DELETE` removes |
 | Authentication | `Authorization: Bearer <token>`. Tokens are Sanctum personal access tokens. No cookies, no CSRF |
-| Client identification | `X-App-Version: <name> (<code>)` on every request |
+| Client identification | `X-App-Version: <name> (<code>)` is required on every API request. Missing or malformed values return `400 invalid_request`. The header is client-supplied and is not a security control |
 | Success envelope | `{ "data": ..., "meta": ... }`. `meta` is present only when it carries something |
 | Instants | ISO 8601 in UTC with a `Z` suffix, for example `2026-12-22T09:30:00Z` |
 | Local dates and times | A local date is `YYYY-MM-DD` and a local time is `HH:MM`, always beside an explicit `timezone` field |
@@ -39,6 +39,8 @@ Auth column: Public means no token. Token means a valid bearer token. Every Toke
 | POST | `/api/v1/auth/forgot-password` | Send a password reset email | Public | Body: email | 202, same response whether or not the email exists | 422 | 5 per IP |
 
 Password reset completion and email verification confirmation use the signed utility pages described in [Authentication](authentication.md#3-email-verification-and-password-reset).
+
+Current implementation note (1 January 2027): registration, sign-in, sign-out, email-verification resend, forgot-password request, app configuration and profile retrieval are present in the backend. The remaining endpoints in this specification are still planned unless their implementation is recorded in the current backend implementation log.
 
 ### Home, weather, briefing, alerts
 
