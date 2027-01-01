@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Deep Teal from the brand sheet in docs/design/climora-logo.png. -->
+    <color name="ic_launcher_background">#FF0B4F5C</color>
+</resources>

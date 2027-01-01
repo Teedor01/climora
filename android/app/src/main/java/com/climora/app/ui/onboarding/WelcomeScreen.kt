@@ -1,5 +1,16 @@
 package com.climora.app.ui.onboarding
 
+import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import kotlinx.coroutines.launch
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -50,16 +61,49 @@ import com.climora.app.ui.theme.SkyTop
 import com.climora.app.ui.theme.TowerFar
 import com.climora.app.ui.theme.TowerNear
 
+private class Slide(@StringRes val heading: Int, @StringRes val body: Int)
+
+private val slides = listOf(
+    Slide(R.string.welcome_heading, R.string.welcome_body),
+    Slide(R.string.welcome_heading_alerts, R.string.welcome_body_alerts),
+    Slide(R.string.welcome_heading_safety, R.string.welcome_body_safety),
+)
+
 @Composable
 fun WelcomeScreen(onGetStarted: () -> Unit) {
-    val surface = MaterialTheme.colorScheme.surface
-    val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
-    val scale by animateFloatAsState(if (pressed) 0.96f else 1f, label = "press")
+    // The pager state is saveable, so the slide survives rotation and returning from registration.
+    val pager = rememberPagerState { slides.size }
+    val scope = rememberCoroutineScope()
+    // Based on targetPage so that quick repeated taps move one slide each and stay in range.
+    fun move(step: Int) {
+        val page = (pager.targetPage + step).coerceIn(0, slides.lastIndex)
+        scope.launch { pager.animateScrollToPage(page) }
+    }
+    // On the first slide this is disabled and Back leaves the app as usual.
+    BackHandler(enabled = pager.currentPage > 0) { move(-1) }
     StatusBarIcons(dark = true)
 
     Column(
-        modifier = Modifier.fillMaxSize().background(surface).verticalScroll(rememberScrollState()),
+        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        HorizontalPager(state = pager, modifier = Modifier.weight(1f).testTag("welcome_pager")) { page ->
+            SlideContent(slides[page])
+        }
+        Controls(
+            pager = pager,
+            onBack = { move(-1) },
+            onNext = { move(1) },
+            onGetStarted = onGetStarted,
+        )
+    }
+}
+
+@Composable
+private fun SlideContent(slide: Slide) {
+    val surface = MaterialTheme.colorScheme.surface
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(Modifier.fillMaxWidth().height(300.dp)) {
@@ -88,13 +132,12 @@ fun WelcomeScreen(onGetStarted: () -> Unit) {
             )
         }
         Column(
-            modifier = Modifier.widthIn(max = 420.dp).padding(horizontal = 24.dp).navigationBarsPadding(),
+            modifier = Modifier.widthIn(max = 420.dp).padding(horizontal = 24.dp, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-            Spacer(Modifier.height(0.dp))
             Text(
-                stringResource(R.string.welcome_heading),
+                stringResource(slide.heading),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
@@ -102,36 +145,62 @@ fun WelcomeScreen(onGetStarted: () -> Unit) {
             )
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Text(
-                stringResource(R.string.welcome_body),
+                stringResource(slide.body),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.entrance(240),
             )
-            Button(
-                onClick = onGetStarted,
-                interactionSource = interaction,
-                shape = CircleShape,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).entrance(320)
-                    .graphicsLayer { scaleX = scale; scaleY = scale },
-            ) {
-                Text(stringResource(R.string.welcome_get_started))
-                Icon(
-                    painterResource(R.drawable.ic_arrow_forward),
-                    contentDescription = null,
-                    modifier = Modifier.padding(start = 8.dp).size(20.dp),
-                )
-            }
-            // Decorative, as drawn in the design. There are no further onboarding pages.
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                repeat(3) { index ->
-                    val colour = MaterialTheme.colorScheme.secondary
-                    Canvas(Modifier.size(8.dp)) {
-                        drawCircle(colour, alpha = if (index == 0) 1f else 0.3f)
-                    }
+        }
+    }
+}
+
+@Composable
+private fun Controls(pager: PagerState, onBack: () -> Unit, onNext: () -> Unit, onGetStarted: () -> Unit) {
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(if (pressed) 0.96f else 1f, label = "press")
+    val isLast = pager.currentPage == slides.lastIndex
+    val position = stringResource(R.string.welcome_position, pager.currentPage + 1, slides.size)
+
+    Column(
+        modifier = Modifier.widthIn(max = 420.dp).navigationBarsPadding()
+            .padding(horizontal = 24.dp, vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(
+            onClick = if (isLast) onGetStarted else onNext,
+            interactionSource = interaction,
+            shape = CircleShape,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).entrance(320)
+                .graphicsLayer { scaleX = scale; scaleY = scale }
+                .testTag("welcome_primary"),
+        ) {
+            Text(stringResource(if (isLast) R.string.welcome_get_started else R.string.welcome_next))
+            Icon(
+                painterResource(R.drawable.ic_arrow_forward),
+                contentDescription = null,
+                modifier = Modifier.padding(start = 8.dp).size(20.dp),
+            )
+        }
+        Box(Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            // Not shown on the first slide. The row keeps its height so nothing jumps.
+            if (pager.currentPage > 0) {
+                TextButton(onClick = onBack, modifier = Modifier.align(Alignment.CenterStart)) {
+                    Text(stringResource(R.string.action_back))
                 }
             }
-            Spacer(Modifier.height(8.dp))
+            Row(
+                modifier = Modifier.align(Alignment.Center).semantics { contentDescription = position },
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                val colour = MaterialTheme.colorScheme.secondary
+                repeat(slides.size) { index ->
+                    val alpha by animateFloatAsState(if (index == pager.currentPage) 1f else 0.3f, label = "dot")
+                    Canvas(Modifier.size(8.dp)) { drawCircle(colour, alpha = alpha) }
+                }
+            }
         }
     }
 }

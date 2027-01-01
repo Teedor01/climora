@@ -66,4 +66,11 @@
     <string name="pending_title">Account created</string>
     <string name="pending_body">Your email address still needs to be verified. Verification is not available in this version of the app yet.</string>
     <string name="pending_discard">Remove this account from this phone</string>
+    <string name="welcome_next">Next</string>
+    <string name="welcome_position">Slide %1$d of %2$d</string>
+    <!-- DRAFT COPY for slides 2 and 3: the design only supplies slide 1. -->
+    <string name="welcome_heading_alerts">Personalised Alerts\nfor Your Location</string>
+    <string name="welcome_body_alerts">Get alerts about environmental conditions that matter where you are.</string>
+    <string name="welcome_heading_safety">Smart Safety\nRecommendations</string>
+    <string name="welcome_body_safety">See clear, practical steps to help you stay safer as conditions change.</string>
 </resources>
