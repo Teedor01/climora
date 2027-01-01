@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\DummyPasswordHash;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -12,6 +13,10 @@ use Illuminate\Validation\ValidationException;
 
 class LoginController extends Controller
 {
+    public function __construct(
+        private readonly DummyPasswordHash $dummyPasswordHash,
+    ) {}
+
     public function __invoke(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -22,7 +27,12 @@ class LoginController extends Controller
 
         $user = User::where('email', $validated['email'])->first();
 
-        if (! $user || ! Hash::check($validated['password'], $user->password)) {
+        $passwordMatches = Hash::check(
+            $validated['password'],
+            $user?->password ?? $this->dummyPasswordHash->get()
+        );
+
+        if (! $user || ! $passwordMatches) {
             Log::channel('security')->warning('auth.login.failed', [
                 'user_id' => $user?->id,
                 'request_id' => $request->attributes->get('request_id'),
