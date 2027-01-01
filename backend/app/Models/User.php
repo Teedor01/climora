@@ -42,11 +42,43 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * Get the user's saved location.
+     */
+    public function userLocation(): HasOne
+    {
+        return $this->hasOne(UserLocation::class);
+    }
+
+    /**
      * Get the user's alert rules.
      */
     public function alertRules(): HasMany
     {
         return $this->hasMany(AlertRule::class);
+    }
+
+    /**
+     * Get the user's daily briefings.
+     */
+    public function dailyBriefings(): HasMany
+    {
+        return $this->hasMany(DailyBriefing::class);
+    }
+
+    /**
+     * Get the user's application notification inbox.
+     */
+    public function inboxNotifications(): HasMany
+    {
+        return $this->hasMany(Notification::class);
+    }
+
+    /**
+     * Get the user's push registrations.
+     */
+    public function pushRegistrations(): HasMany
+    {
+        return $this->hasMany(PushRegistration::class);
     }
 
     /**

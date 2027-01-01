@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class AlertRule extends Model
@@ -49,5 +50,13 @@ class AlertRule extends Model
             ->withAttributes([
                 'user_id' => $this->user_id,
             ]);
+    }
+
+    /**
+     * Get the notifications produced by this alert rule.
+     */
+    public function notifications(): HasMany
+    {
+        return $this->hasMany(Notification::class);
     }
 }

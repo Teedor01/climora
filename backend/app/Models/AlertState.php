@@ -10,6 +10,9 @@ class AlertState extends Model
     protected $fillable = [
         'alert_rule_id',
         'status',
+        'forecast_start_at',
+        'forecast_end_at',
+        'advice_signature',
         'episode_started_at',
         'last_evaluated_at',
         'last_value',
@@ -25,6 +28,8 @@ class AlertState extends Model
     protected function casts(): array
     {
         return [
+            'forecast_start_at' => 'datetime',
+            'forecast_end_at' => 'datetime',
             'episode_started_at' => 'datetime',
             'last_evaluated_at' => 'datetime',
             'last_value' => 'decimal:1',
