@@ -17,12 +17,12 @@ The plan gives the order of work and the dependencies. It gives no calendar date
 | Item | Detail |
 |---|---|
 | Objectives | Sign-in end to end, with the user-isolation test harness in place from the start |
-| Current status | **Database foundation implemented (28 December 2026):** user data model updates, user preferences, alert rules, alert states, database ownership constraints and model relationship tests. Model-level Sanctum and email-verification preparation is present; end-to-end authentication flows and all remaining Phase 2 deliverables are outstanding. |
+| Current status | **Backend authentication slice implemented in source (1 January 2027):** registration, queued signed email verification and resend, sign-in/sign-out, forgot/reset/change password, Sanctum tokens with the configured 90-day default (OD-16 assumption), required app-version header, app configuration, request-ID correlation, security-event logging and documented warning/critical default alert rules. A non-destructive existing-user alert-rule backfill migration and feature tests have been added but have not yet been executed in the developer's environment. This is not Phase 2 completion: production email delivery, Android integration, location schema, policies and endpoint isolation, account deletion/export, the remaining API modules, backup/restore verification and staging acceptance remain outstanding. |
 | Deliverables | Backend: registration, verification, sign-in, sign-out, reset, token expiry, app-version gate, `app-config`. Migrations for users, preferences, locations. Default alert rules at registration. Policies and isolation test helper. Android: navigation shell, theme, API client, Keystore token store, sign-in screens, version check. Backup script and one restore test |
 | Dependencies | Phase 1 |
 | Responsible roles | Backend Developer, Android Developer, QA Engineer, DevOps Engineer |
 | Completion | A user can register, verify, sign in, sign out and reset a password on a real phone against staging. TC-23 to TC-27, TC-34, TC-35 and TC-37 pass for the endpoints that exist. A restore into staging has succeeded |
-| Major risks | Email delivery not configured. Late security findings in authentication. Verification mechanism unresolved (OD-20) |
+| Major risks | Production email provider not selected (OD-03). Default alert values remain assumptions; info and humidity triggers remain open (OD-36). Android/staging end-to-end verification remains outstanding. |
 
 ## Phase 3: Android modules
 
