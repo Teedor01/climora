@@ -6,16 +6,38 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.test.platform.app.InstrumentationRegistry
+import com.climora.app.data.security.KeystoreTokenStore
+import org.junit.rules.ExternalResource
+import org.junit.rules.RuleChain
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.climora.app.ui.navigation.TopLevelDestination
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class NavigationTest {
-    @get:Rule
     val compose = createAndroidComposeRule<MainActivity>()
+
+    // The app now opens on onboarding unless a session exists, so seed one before launch.
+    private val session = object : ExternalResource() {
+        private fun store() = KeystoreTokenStore(InstrumentationRegistry.getInstrumentation().targetContext)
+        override fun before() = store().write("instrumentation-token")
+        override fun after() = store().clear()
+    }
+
+    @get:Rule
+    val rules: RuleChain = RuleChain.outerRule(session).around(compose)
+
+    @Before
+    fun waitForHome() {
+        compose.waitUntil(5_000) {
+            compose.onAllNodesWithTag("nav_home").fetchSemanticsNodes().isNotEmpty()
+        }
+    }
 
     private fun string(id: Int) = compose.activity.getString(id)
 
