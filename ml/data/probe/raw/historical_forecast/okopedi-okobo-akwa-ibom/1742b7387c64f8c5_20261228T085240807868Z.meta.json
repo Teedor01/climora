@@ -1,8 +1,0 @@
-{
-  "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=4.7451673&longitude=8.20871&start_date=2021-01-01&end_date=2021-12-31&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,uv_index,is_day,precipitation,precipitation_probability,wind_speed_10m,wind_gusts_10m&timezone=Africa/Lagos",
-  "retrieved_at": "2026-12-28T08:52:40.807868+00:00",
-  "http_status": 200,
-  "sha256": "882267c8f8dc0606c848625d79a08c39bdac77ea909aa971dc8dd951c6a7ff15",
-  "body_file": "1742b7387c64f8c5_20261228T085240807868Z.json",
-  "credit": "Weather data by Open-Meteo.com (CC BY 4.0)"
-}
