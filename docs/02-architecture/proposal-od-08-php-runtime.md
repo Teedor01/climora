@@ -2,7 +2,7 @@
 
 | Field | Content |
 |---|---|
-| Status | **Proposed. Awaiting System Architect and Project Lead approval** |
+| Status | **Proposed. Project Lead approved on 2 January 2027. Awaiting System Architect approval** |
 | Affects | OD-08, [Deployment](../04-operations/deployment.md) |
 | Date | 30 December 2026 |
 
@@ -32,3 +32,12 @@ The 26.04 option is a reasonable choice if the team prefers distribution package
 ## If approved
 
 Update the OD-08 row and the version history in [Document control](../DOCUMENT-CONTROL.md). Consider adding `"platform": {"php": "8.4.1"}` under `config` in `backend/composer.json` and running `composer update --lock`, so that a developer on PHP 8.5 cannot lock packages that 8.4 cannot install.
+
+## Review requested (2 January 2027)
+
+Staging already installs PHP 8.4 as described in option 1. Approval would confirm it for development, CI and production.
+
+| Role | Name | Decision | Date |
+|---|---|---|---|
+| System Architect | | | |
+| Project Lead | Teedor01 | Approved | 2 January 2027 |

@@ -73,7 +73,7 @@ def collect(root=ML, get=api.http_get, refresh=False):
                     "date": day.isoformat(), "location_id": location["location_id"],
                     **features.daily_features(table, day),
                     "climate_zone": location["climate_zone"],
-                    "data_source": f"open-meteo:{source}:{model}", "data_kind": "modelled",
+                    "data_source": f"open-meteo:{source}:{'best_match_default' if model == 'best_match' else model}", "data_kind": "modelled",
                 })
                 day += timedelta(days=1)
 

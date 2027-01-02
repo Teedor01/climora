@@ -12,8 +12,8 @@ One row per location per day, Africa/Lagos. All values are **modelled** Open-Met
 | temp_min_c | °C | temperature_2m (instant) | minimum | -60 to 60 |
 | temp_max_c | °C | temperature_2m (instant) | maximum | -60 to 60 |
 | feels_like_max_c | °C | apparent_temperature (instant) | maximum | -60 to 80 |
-| humidity_avg_pct | % | relative_humidity_2m (instant) | mean, 1 decimal. **Pending Treasure's confirmation** | 0 to 100 |
-| humidity_max_pct | % | relative_humidity_2m (instant) | maximum. **Pending Treasure's confirmation** | 0 to 100 |
+| humidity_avg_pct | % | relative_humidity_2m (instant) | mean, 1 decimal. Confirmed in the OD-27 review | 0 to 100 |
+| humidity_max_pct | % | relative_humidity_2m (instant) | maximum. Confirmed in the OD-27 review | 0 to 100 |
 | uv_max | index | uv_index (preceding), is_day | maximum over hours with daylight at either end | 0 to 20 |
 | rain_total_mm | mm | precipitation (preceding) | sum (includes showers) | 0 to 300 per hour |
 | rain_max_hourly_mm | mm | precipitation (preceding) | maximum | 0 to 300 |
@@ -30,11 +30,11 @@ One row per location per day, Africa/Lagos. All values are **modelled** Open-Met
 | Column | Meaning |
 |---|---|
 | hydrate, heat_precaution, seek_shade, sun_protection, suitable_clothing, limit_outdoor_activity, rain_wind_precaution | `0` or `1`, assigned by people only |
-| labeller_id | In `labels_raw.csv`, the annotator. In `labels_final.csv`, whoever agreed or settled the row |
+| labeller_id | Annotators enter their own ID here. In `labels_raw.csv` it is that annotator; in `dataset.csv` it lists both annotators and any third reviewer |
 | guideline_version | Version of the labelling guideline used |
 | comment | Free text |
 | review_status | `reviewed` is the only value that gets merged |
-| annotator_ids | In `dataset.csv`, the two independent annotators |
+| annotator_ids | In `label_audit.csv`, the two independent annotators. Filled by the pipeline, never typed by annotators |
 
 `model = best_match` lets Open-Meteo combine weather models, and the mix can change over time and differ by variable. Rain probability comes from coarser ensemble models.
 
@@ -58,7 +58,7 @@ All come from Open-Meteo hourly data (kind: **modelled**). Accepted limits above
 
 - A blank means missing. It is never zero, and nothing is filled or interpolated.
 - A daily value is blank if any hour it needs is missing or outside the accepted limits.
-- In the probe data, 970 of 975 days per location had every feature.
+- In the collection report for 26 April 2024 to 26 December 2026, 971 of 975 days per location had every feature. The other four (3 to 6 December 2024) lack `rain_prob_max_pct`.
 - Rows with a blank feature are not eligible for the labelling pilot; inference rejects them.
 
 ## Candidate variables, not yet collected
@@ -74,11 +74,9 @@ From the Open-Meteo Air Quality API (CAMS global, about 45 km, 3-hourly source, 
 Visibility (NiMet's usual dust measure) has not been verified as available historically.
 
 
-## Pilot source classification note (v0.2.0)
+## Pilot source classification
 
-The current 100-row pilot uses `data_source=open-meteo:historical_forecast:best_match_default` and `data_kind=modelled`. The detailed provenance subtype is `modelled_historical_forecast_stitched_timeseries`. These are archived forecast-model outputs in a stitched series, not direct station observations and not an issue-time-preserving archive of a single forecast run. `forecast_issue_time` and `forecast_lead_time` are intentionally blank in `data/interim/row_provenance.csv` because the source response does not expose them.
-
-The registry currently uses `climate_zone=unclassified` until a defensible, cited geographic classification is approved. Do not train on the `unclassified` category as if it were a verified climate zone.
+Open-Meteo is approved for the **pilot only**, described as modelled data and credited (pull request review). `labelling_sheet.csv` and `weather_daily.csv` use `data_source=open-meteo:historical_forecast:best_match_default` and `data_kind=modelled`. `best_match_default` means the requests did not send a `models` parameter, so Open-Meteo applied its default. The detailed provenance subtype is `modelled_historical_forecast_stitched_timeseries`. These are archived forecast-model outputs in a stitched series, not direct station observations and not an issue-time-preserving archive of a single forecast run. `forecast_issue_time` and `forecast_lead_time` are intentionally blank in `data/interim/row_provenance.csv` because the source response does not expose them.
 
 ## Full dataset files (v0.3.0)
 

@@ -12,10 +12,10 @@ Hosting (OD-01) and domain (OD-02) are left for a later proposal. Prices and pla
 
 | ID | Proposal | Check before it is final |
 |---|---|---|
-| OD-13 Ownership | The DevOps Engineer owns servers, CI/CD, backups and monitoring. The Project Lead is the backup and holds recovery access | Name both people and confirm their capacity |
+| OD-13 Ownership | The DevOps Engineer owns servers, CI/CD, backups and monitoring. The Backend Developer is the backup and holds recovery access | Confirm the Backend Developer's name and capacity |
 | OD-14 Schedule | No date is proposed: the course deadline is not recorded. The Project Lead records it and each member's weekly hours. Stop adding features two weeks before it | Deadline: ______ |
 | OD-19 Distribution | Signed APK on GitHub Releases with a SHA-256 checksum and the forced-update check. Register for Android developer verification: a free limited distribution account covers up to 50 authorised devices; wider distribution needs a full account (US$25 once) | Confirm the repository's releases are reachable by testers |
-| OD-21 Signing key | Release key kept offline, with two encrypted copies held separately. Custodians: Project Lead and DevOps Engineer. Never committed. Passwords in the team password manager | Test restoring from a backup copy |
+| OD-21 Signing key | Release key kept offline, with two encrypted copies held separately. Custodians: Teedor01 and the Backend Developer. Never committed. Passwords in the team password manager | Test restoring from a backup copy |
 
 Android developer verification starts its global rollout in January 2027 ([Android Developers Blog](https://developer.android.com/blog/posts/android-developer-verification-2027)), so OD-19 and OD-21 should be settled before the first release.
 
@@ -34,10 +34,10 @@ Android developer verification starts its global rollout in January 2027 ([Andro
 
 | Role | Name | Decision | Date |
 |---|---|---|---|
-| Project Lead (OD-13, 14, 19, 21) | | | |
-| System Architect (OD-03, 07, 15) | gabrielgamble484-star| Email, Monitoring, Compatibility Approved| 2 January 2027|
-| DevOps Engineer (OD-19, 21) | | | |
-| Backend Developer (OD-04, 06) | | | |
-| Android Developer (OD-06, 18) | | | |
+| Project Lead (OD-13, 14, 19, 21) | Teedor01 | Approved | 2 January 2027 |
+| System Architect (OD-03, 07, 15) | gabrielgamble484-star | Email, monitoring and compatibility approved | 2 January 2027 |
+| DevOps Engineer (OD-19, 21) | Teedor01 | Approved | 2 January 2027 |
+| Backend Developer (OD-04, 06, 13, 21) | | | |
+| Android Developer (OD-06, 18) | Teedor01 | Approved | 2 January 2027 |
 | Data Analyst (OD-04) | | | |
 | Business Analyst (OD-18) | knightking999 | Approved, subject to the phone survey | 2 January 2027 |

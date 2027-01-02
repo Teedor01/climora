@@ -1,0 +1,8 @@
+{
+  "url": "https://api.open-meteo.com/v1/forecast?latitude=6.924429&longitude=3.718381&start_date=2027-01-01&end_date=2027-01-09&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,uv_index,is_day,precipitation,precipitation_probability,wind_speed_10m,wind_gusts_10m&timezone=Africa/Lagos",
+  "retrieved_at": "2027-01-01T21:42:32.648904+00:00",
+  "http_status": 200,
+  "sha256": "de95ef0ea92d85ff01e620150b525b318dc7582d4ebf79d7c881fcf0e729768b",
+  "body_file": "4be6b42fe68286e7_20270101T214232648904Z.json",
+  "credit": "Weather data by Open-Meteo.com (CC BY 4.0)"
+}
