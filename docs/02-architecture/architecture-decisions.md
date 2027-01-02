@@ -208,6 +208,8 @@ These are selections and verifications made during delivery. They do not reopen 
 
 > **OD-08 pending review:** the "otherwise 8.3" fallback below no longer works with the locked dependencies. See the [proposed resolution](proposal-od-08-php-runtime.md). It is not approved yet.
 
+> **Under review:** proposals for OD-03, 04, 06, 07, 13 to 15, 18, 19 and 21 are in [Phase 1 decisions](proposal-phase1-decisions.md). They are not approved yet.
+
 | ID | Item | Recommendation or options | Owner role | Needed by |
 |---|---|---|---|---|
 | OD-01 | Backend hosting provider, region and budget | One VPS (ADR-11). Select provider and compare cost, latency to Nigeria, backups, and acceptability of hosting abroad | Project Lead, System Architect | Phase 1 |
