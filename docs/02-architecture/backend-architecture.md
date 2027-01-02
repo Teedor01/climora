@@ -190,6 +190,8 @@ Each user receives these rules at registration, copied from `config/climora.php`
 | `rain` (warning and critical) | Total precipitation over 4 hours, millimetres | 10 | 30 | Half the threshold | Warning 5 to 30, critical 15 to 80 |
 | `strong_wind` | Highest gust, kilometres per hour | 50 | 70 | Threshold minus 10 | Warning 35 to 70, critical 55 to 100 |
 
+Current implementation note (1 January 2027): registration creates the eight warning/critical rows above. A non-destructive existing-user backfill migration has been added but still needs to be run by the developer. Their documented values remain assumptions for Data Analyst and Business Analyst review. The preventive `info` rules and humidity thresholds are not populated until OD-36 is resolved.
+
 Users can enable or disable a rule, move its threshold within the range and change its cooldown (default 180 minutes, allowed 60 to 720). A critical threshold must stay above its warning threshold. Air quality has no alert rule in the MVP. Preventive rain advice uses forecast precipitation probability and totals.
 
 ### State machine

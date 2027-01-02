@@ -1,7 +1,0 @@
-location_id,name,latitude,longitude,climate_zone,climate_zone_source
-abuja,Abuja,9.103691,7.4025974,Aw,"PROPOSED: Koppen-Geiger 1986-2010, Rubel et al. 2017 (doi:10.1127/metz/2016/0816), via kgcpy 1.1.8"
-akaka-remo-ogun,"Akaka-Remo, Ogun",6.924429,3.718381,Aw,"PROPOSED: Koppen-Geiger 1986-2010, Rubel et al. 2017 (doi:10.1127/metz/2016/0816), via kgcpy 1.1.8"
-awomukwu-abia,"Awomukwu, Abia",5.377856,7.5993376,Am,"PROPOSED: Koppen-Geiger 1986-2010, Rubel et al. 2017 (doi:10.1127/metz/2016/0816), via kgcpy 1.1.8"
-lagos,Lagos,6.5026364,3.397651,Aw,"PROPOSED: Koppen-Geiger 1986-2010, Rubel et al. 2017 (doi:10.1127/metz/2016/0816), via kgcpy 1.1.8"
-mkpanak-ibeno-akwa-ibom,"Mkpanak, Ibeno, Akwa Ibom",4.534271,7.6721315,Am,"PROPOSED: Koppen-Geiger 1986-2010, Rubel et al. 2017 (doi:10.1127/metz/2016/0816), via kgcpy 1.1.8"
-okopedi-okobo-akwa-ibom,"Okopedi, Okobo, Akwa Ibom",4.7451673,8.20871,Am,"PROPOSED: Koppen-Geiger 1986-2010, Rubel et al. 2017 (doi:10.1127/metz/2016/0816), via kgcpy 1.1.8"
