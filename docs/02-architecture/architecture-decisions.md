@@ -228,7 +228,7 @@ These are selections and verifications made during delivery. They do not reopen 
 | OD-16 | Access token lifetime (90 days default, ASSUMPTION) and whether critical alerts may bypass quiet hours (default no) | Review with security | System Architect, Security Engineer | Phase 2 |
 | OD-18 | Minimum SDK, target devices and whether the target audience has Google Play services | Check device coverage for the intended users | Android Developer, Business Analyst | Phase 1 |
 | OD-19 | APK distribution channel and update mechanism | ADR-13 | Project Lead, DevOps Engineer | Phase 1 |
-| OD-20 | Email verification and password reset mechanism | Signed email links that open minimal server-rendered pages. Alternatives: in-app one-time codes, or Android app links | System Architect, Security Engineer | Phase 1 |
+| OD-20 | Email verification and password reset mechanism | **Settled (approved 1 January 2027):** one-time codes typed into the Android app, no email links or web forms. See [decision record](decision-od-20-email-verification.md) | System Architect, Security Engineer | Settled |
 | OD-21 | Release signing key custody and backup | Offline key, documented backup, two custodians | Project Lead, DevOps Engineer | Phase 1 |
 | OD-22 | Fallback for devices without push (periodic fetch) | FUTURE. Not in the MVP | System Architect | After Phase 7 |
 | OD-23 | Languages | English only is assumed | Business Analyst | Phase 1 |

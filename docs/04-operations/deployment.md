@@ -62,7 +62,7 @@ How the model is served (OD-29) and where it is trained (OD-33) are open. The se
 
 ## Domain, TLS and email
 
-A domain name is required for the API's HTTPS certificate and for the verification and reset links (OD-02). DNS points the domain at the server. Certificate renewal is automatic and verified in staging before HSTS is switched on. Account email needs a transactional email provider or an institutional mail server (OD-03).
+A domain name is required for the API's HTTPS certificate and for the email sender address, including SPF, DKIM and DMARC (OD-02). DNS points the domain at the server. Certificate renewal is automatic and verified in staging before HSTS is switched on. Account email needs a transactional email provider or an institutional mail server (OD-03).
 
 ## Backend CI/CD
 

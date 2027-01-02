@@ -21,6 +21,7 @@ This document defines how the system behaves when parts fail. Component-level fa
 | Stale weather data | Snapshot age above 90 minutes | Responses carry the stale state. Briefings add a notice. New alerts paused | Amber badge and "alerts paused", never an all-clear | Count of stale cells in the daily log summary | As for provider outage |
 | Unsupported app version | `X-App-Version` below the minimum | `426 app_update_required` | A blocking update screen | Counter only | The user installs the new APK |
 | Email provider failure | Mail job fails | Retries 3 times. The failure is visible in `failed_jobs` | A resend control, throttled | Warning | Resend. Fix the provider |
+| Wrong or expired account code | Code check fails | None | Same message for every cause, with an option to request a new code | Info | Request a new code |
 
 ## 2. Timeouts, retries and fallbacks
 
