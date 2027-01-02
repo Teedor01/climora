@@ -45,3 +45,4 @@ Secondary sources should be replaced by NiMet originals when available.
 3. Check overlap between `seek_shade` and `sun_protection`, and between `heat_precaution` and `hydrate`, on `batch_000`.
 4. **Climate zone** (Köppen-Geiger, Rubel et al. 2017) stays proposed, not approved.
 5. Third reviewer: Daniel Eniefiok Luke (`REV-001`). Dust has no feature or label (OD-35).
+6. **Expert reviewer:** Imo-owo Treasure Aloysius (ROLE), reviewed on 2026-12-31.
