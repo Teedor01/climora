@@ -1,0 +1,299 @@
+﻿geonameid,name,state,admin1_code,admin2_code,latitude,longitude,issue,details
+7730013,Yauri,Kebbi State,40,520,10.77643,4.74197,DUPLICATE_NAME_WITHIN_STATE,Same normalized name as: Yauri Local Government Area
+9492098,Yauri Local Government Area,Kebbi State,40,9492098,11.0214,4.51491,DUPLICATE_NAME_WITHIN_STATE,Same normalized name as: Yauri
+7730136,Ogu Bolo,Rivers State,50,33017,4.64774,7.18648,DUPLICATE_NAME_WITHIN_STATE,Same normalized name as: Ogu/Bolo Local Government Area
+9485477,Ogu/Bolo Local Government Area,Rivers State,50,9485477,4.66943,7.20268,DUPLICATE_NAME_WITHIN_STATE,Same normalized name as: Ogu Bolo
+7730382,Isiala-Ngwa South,Abia State,45,1007,5.36241,7.39998,DUPLICATE_NAME_WITHIN_STATE,Same normalized name as: Isiala Ngwa South Local Government Area
+9485481,Isiala Ngwa South Local Government Area,Abia State,45,9485481,5.32707,7.39233,DUPLICATE_NAME_WITHIN_STATE,Same normalized name as: Isiala-Ngwa South
+7873915,Koko-Besse,Kebbi State,40,513,11.45855,4.43782,DUPLICATE_NAME_WITHIN_STATE,Same normalized name as: Koko/Besse Local Government Area
+9485472,Koko/Besse Local Government Area,Kebbi State,40,9485472,11.48762,4.42445,DUPLICATE_NAME_WITHIN_STATE,Same normalized name as: Koko-Besse
+7910352,Oshodi/Isolo,Lagos State,05,25016,6.55923,3.30242,DUPLICATE_NAME_WITHIN_STATE,Same normalized name as: Oshodi-Isolo Local Government Area
+9485473,Oshodi-Isolo Local Government Area,Lagos State,05,9485473,6.56068,3.33531,DUPLICATE_NAME_WITHIN_STATE,Same normalized name as: Oshodi/Isolo
+7932087,Isiala-Ngwa North,Abia State,45,1006,5.26783,7.39057,DUPLICATE_NAME_WITHIN_STATE,Same normalized name as: Isiala Ngwa North Local Government Area
+9485480,Isiala Ngwa North Local Government Area,Abia State,45,9485480,5.40305,7.41986,DUPLICATE_NAME_WITHIN_STATE,Same normalized name as: Isiala-Ngwa North
+7871280,Shomolu,Lagos State,05,25017,6.55606,3.3695,NEARBY_COORDINATES,Mushin is 3.37 km away
+7910351,Mushin,Lagos State,05,25014,6.52641,3.36305,NEARBY_COORDINATES,Shomolu is 3.37 km away
+7871280,Shomolu,Lagos State,05,25017,6.55606,3.3695,NEARBY_COORDINATES,Oshodi-Isolo Local Government Area is 3.81 km away
+9485473,Oshodi-Isolo Local Government Area,Lagos State,05,9485473,6.56068,3.33531,NEARBY_COORDINATES,Shomolu is 3.81 km away
+7871290,Apapa,Lagos State,05,25005,6.42926,3.3493,NEARBY_COORDINATES,Ajeromi/Ifelodun is 2.25 km away
+7932527,Ajeromi/Ifelodun,Lagos State,05,25002,6.44939,3.3472,NEARBY_COORDINATES,Apapa is 2.25 km away
+7873904,Agege,Lagos State,05,25001,6.63937,3.30757,NEARBY_COORDINATES,Ifako/Ijaye is 2.16 km away
+7910346,Ifako/Ijaye,Lagos State,05,25010,6.65822,3.31231,NEARBY_COORDINATES,Agege is 2.16 km away
+7873904,Agege,Lagos State,05,25001,6.63937,3.30757,NEARBY_COORDINATES,Ikeja is 4.51 km away
+7910350,Ikeja,Lagos State,05,25011,6.61857,3.34259,NEARBY_COORDINATES,Agege is 4.51 km away
+7873904,Agege,Lagos State,05,25001,6.63937,3.30757,NEARBY_COORDINATES,Ifako-Ijaiye Local Government Area is 2.90 km away
+9485475,Ifako-Ijaiye Local Government Area,Lagos State,05,9485475,6.66503,3.30279,NEARBY_COORDINATES,Agege is 2.90 km away
+7910346,Ifako/Ijaye,Lagos State,05,25010,6.65822,3.31231,SIMILAR_NAME,Ifako-Ijaiye Local Government Area (similarity 0.95)
+9485475,Ifako-Ijaiye Local Government Area,Lagos State,05,9485475,6.66503,3.30279,SIMILAR_NAME,Ifako/Ijaye (similarity 0.95)
+7910346,Ifako/Ijaye,Lagos State,05,25010,6.65822,3.31231,NEARBY_COORDINATES,Ifako-Ijaiye Local Government Area is 1.30 km away
+9485475,Ifako-Ijaiye Local Government Area,Lagos State,05,9485475,6.66503,3.30279,NEARBY_COORDINATES,Ifako/Ijaye is 1.30 km away
+7910351,Mushin,Lagos State,05,25014,6.52641,3.36305,NEARBY_COORDINATES,Surulere is 4.17 km away
+7932526,Surulere,Lagos State,05,25018,6.49167,3.34893,NEARBY_COORDINATES,Mushin is 4.17 km away
+7910351,Mushin,Lagos State,05,25014,6.52641,3.36305,NEARBY_COORDINATES,Oshodi-Isolo Local Government Area is 4.89 km away
+9485473,Oshodi-Isolo Local Government Area,Lagos State,05,9485473,6.56068,3.33531,NEARBY_COORDINATES,Mushin is 4.89 km away
+7910352,Oshodi/Isolo,Lagos State,05,25016,6.55923,3.30242,SIMILAR_NAME,Oshodi-Isolo Local Government Area (similarity 1.00)
+9485473,Oshodi-Isolo Local Government Area,Lagos State,05,9485473,6.56068,3.33531,SIMILAR_NAME,Oshodi/Isolo (similarity 1.00)
+7910352,Oshodi/Isolo,Lagos State,05,25016,6.55923,3.30242,NEARBY_COORDINATES,Oshodi-Isolo Local Government Area is 3.64 km away
+9485473,Oshodi-Isolo Local Government Area,Lagos State,05,9485473,6.56068,3.33531,NEARBY_COORDINATES,Oshodi/Isolo is 3.64 km away
+7932526,Surulere,Lagos State,05,25018,6.49167,3.34893,NEARBY_COORDINATES,Ajeromi/Ifelodun is 4.71 km away
+7932527,Ajeromi/Ifelodun,Lagos State,05,25002,6.44939,3.3472,NEARBY_COORDINATES,Surulere is 4.71 km away
+7932526,Surulere,Lagos State,05,25018,6.49167,3.34893,NEARBY_COORDINATES,Lagos Mainland Local Government Area is 2.98 km away
+9485474,Lagos Mainland Local Government Area,Lagos State,05,9485474,6.47941,3.37292,NEARBY_COORDINATES,Surulere is 2.98 km away
+7932527,Ajeromi/Ifelodun,Lagos State,05,25002,6.44939,3.3472,NEARBY_COORDINATES,Lagos Mainland Local Government Area is 4.38 km away
+9485474,Lagos Mainland Local Government Area,Lagos State,05,9485474,6.47941,3.37292,NEARBY_COORDINATES,Ajeromi/Ifelodun is 4.38 km away
+7932527,Ajeromi/Ifelodun,Lagos State,05,25002,6.44939,3.3472,NEARBY_COORDINATES,Lagos Island Local Government Area is 4.95 km away
+9485476,Lagos Island Local Government Area,Lagos State,05,9485476,6.46113,3.39037,NEARBY_COORDINATES,Ajeromi/Ifelodun is 4.95 km away
+9485474,Lagos Mainland Local Government Area,Lagos State,05,9485474,6.47941,3.37292,SIMILAR_NAME,Lagos Island Local Government Area (similarity 0.83)
+9485476,Lagos Island Local Government Area,Lagos State,05,9485476,6.46113,3.39037,SIMILAR_NAME,Lagos Mainland Local Government Area (similarity 0.83)
+9485474,Lagos Mainland Local Government Area,Lagos State,05,9485474,6.47941,3.37292,NEARBY_COORDINATES,Lagos Island Local Government Area is 2.80 km away
+9485476,Lagos Island Local Government Area,Lagos State,05,9485476,6.46113,3.39037,NEARBY_COORDINATES,Lagos Mainland Local Government Area is 2.80 km away
+7701336,Aba North,Abia State,45,1001,5.09386,7.39479,SIMILAR_NAME,Aba South (similarity 0.75)
+7701374,Aba South,Abia State,45,1002,5.1,7.35,SIMILAR_NAME,Aba North (similarity 0.75)
+7701380,Ukwa East,Abia State,45,1013,4.9,7.36667,SIMILAR_NAME,Ukwa West (similarity 0.88)
+7730386,Ukwa West,Abia State,45,1014,4.95401,7.23927,SIMILAR_NAME,Ukwa East (similarity 0.88)
+7730382,Isiala-Ngwa South,Abia State,45,1007,5.36241,7.39998,SIMILAR_NAME,Isiala-Ngwa North (similarity 0.87)
+7932087,Isiala-Ngwa North,Abia State,45,1006,5.26783,7.39057,SIMILAR_NAME,Isiala-Ngwa South (similarity 0.87)
+7730382,Isiala-Ngwa South,Abia State,45,1007,5.36241,7.39998,SIMILAR_NAME,Isiala Ngwa North Local Government Area (similarity 0.87)
+9485480,Isiala Ngwa North Local Government Area,Abia State,45,9485480,5.40305,7.41986,SIMILAR_NAME,Isiala-Ngwa South (similarity 0.87)
+7730382,Isiala-Ngwa South,Abia State,45,1007,5.36241,7.39998,SIMILAR_NAME,Isiala Ngwa South Local Government Area (similarity 1.00)
+9485481,Isiala Ngwa South Local Government Area,Abia State,45,9485481,5.32707,7.39233,SIMILAR_NAME,Isiala-Ngwa South (similarity 1.00)
+7730382,Isiala-Ngwa South,Abia State,45,1007,5.36241,7.39998,NEARBY_COORDINATES,Isiala Ngwa South Local Government Area is 4.02 km away
+9485481,Isiala Ngwa South Local Government Area,Abia State,45,9485481,5.32707,7.39233,NEARBY_COORDINATES,Isiala-Ngwa South is 4.02 km away
+7730388,Umuahia South,Abia State,45,1017,5.46234,7.43997,SIMILAR_NAME,Umuahia North (similarity 0.83)
+7932085,Umuahia North,Abia State,45,1016,5.558,7.46869,SIMILAR_NAME,Umuahia South (similarity 0.83)
+7932087,Isiala-Ngwa North,Abia State,45,1006,5.26783,7.39057,SIMILAR_NAME,Isiala Ngwa North Local Government Area (similarity 1.00)
+9485480,Isiala Ngwa North Local Government Area,Abia State,45,9485480,5.40305,7.41986,SIMILAR_NAME,Isiala-Ngwa North (similarity 1.00)
+7932087,Isiala-Ngwa North,Abia State,45,1006,5.26783,7.39057,SIMILAR_NAME,Isiala Ngwa South Local Government Area (similarity 0.87)
+9485481,Isiala Ngwa South Local Government Area,Abia State,45,9485481,5.32707,7.39233,SIMILAR_NAME,Isiala-Ngwa North (similarity 0.87)
+9485480,Isiala Ngwa North Local Government Area,Abia State,45,9485480,5.40305,7.41986,SIMILAR_NAME,Isiala Ngwa South Local Government Area (similarity 0.87)
+9485481,Isiala Ngwa South Local Government Area,Abia State,45,9485481,5.32707,7.39233,SIMILAR_NAME,Isiala Ngwa North Local Government Area (similarity 0.87)
+7701409,Anambra East,Anambra State,25,4002,6.26667,6.81667,SIMILAR_NAME,Anambra West (similarity 0.91)
+7701530,Anambra West,Anambra State,25,4003,6.35931,6.74968,SIMILAR_NAME,Anambra East (similarity 0.91)
+7701412,Awka North,Anambra State,25,4005,6.33333,7,SIMILAR_NAME,Awka South (similarity 0.78)
+7701413,Awka South,Anambra State,25,4006,6.20694,7.06778,SIMILAR_NAME,Awka North (similarity 0.78)
+7701531,Idemili North,Anambra State,25,4010,6.1285,6.93342,SIMILAR_NAME,Idemili South (similarity 0.83)
+7701532,Idemili South,Anambra State,25,4011,6.04769,6.94992,SIMILAR_NAME,Idemili North (similarity 0.83)
+7701534,Nnewi South,Anambra State,25,4015,5.93321,6.92306,SIMILAR_NAME,Nnewi North (similarity 0.80)
+8638038,Nnewi North,Anambra State,25,4014,5.99994,6.90177,SIMILAR_NAME,Nnewi South (similarity 0.80)
+7701536,Orumba North,Anambra State,25,4019,6.06667,7.08333,SIMILAR_NAME,Orumba South (similarity 0.82)
+7701537,Orumba South,Anambra State,25,4020,5.96667,7.21667,SIMILAR_NAME,Orumba North (similarity 0.82)
+7873887,Onitsha North,Anambra State,25,4017,6.16081,6.79968,SIMILAR_NAME,Onitsha South (similarity 0.83)
+8638046,Onitsha South,Anambra State,25,4018,6.1267,6.77736,SIMILAR_NAME,Onitsha North (similarity 0.83)
+7873887,Onitsha North,Anambra State,25,4017,6.16081,6.79968,NEARBY_COORDINATES,Onitsha South is 4.52 km away
+8638046,Onitsha South,Anambra State,25,4018,6.1267,6.77736,NEARBY_COORDINATES,Onitsha North is 4.52 km away
+7871270,Fagge,Kano State,29,20030,12.02704,8.53363,NEARBY_COORDINATES,Nassarawa is 3.37 km away
+8633818,Nassarawa,Kano State,29,20037,12.00507,8.55492,NEARBY_COORDINATES,Fagge is 3.37 km away
+7871270,Fagge,Kano State,29,20030,12.02704,8.53363,NEARBY_COORDINATES,Dala is 3.22 km away
+8633819,Dala,Kano State,29,20024,12.01397,8.50719,NEARBY_COORDINATES,Fagge is 3.22 km away
+8633817,Tarauni,Kano State,29,20001,11.95862,8.54429,NEARBY_COORDINATES,Kano Municipal is 3.75 km away
+8633821,Kano Municipal,Kano State,29,20043,11.98157,8.51898,NEARBY_COORDINATES,Tarauni is 3.75 km away
+8633818,Nassarawa,Kano State,29,20037,12.00507,8.55492,NEARBY_COORDINATES,Kano Municipal is 4.70 km away
+8633821,Kano Municipal,Kano State,29,20043,11.98157,8.51898,NEARBY_COORDINATES,Nassarawa is 4.70 km away
+8633819,Dala,Kano State,29,20024,12.01397,8.50719,NEARBY_COORDINATES,Gwale is 3.68 km away
+8633820,Gwale,Kano State,29,20012,11.98211,8.49819,NEARBY_COORDINATES,Dala is 3.68 km away
+8633819,Dala,Kano State,29,20024,12.01397,8.50719,NEARBY_COORDINATES,Kano Municipal is 3.82 km away
+8633821,Kano Municipal,Kano State,29,20043,11.98157,8.51898,NEARBY_COORDINATES,Dala is 3.82 km away
+8633820,Gwale,Kano State,29,20012,11.98211,8.49819,NEARBY_COORDINATES,Kano Municipal is 2.26 km away
+8633821,Kano Municipal,Kano State,29,20043,11.98157,8.51898,NEARBY_COORDINATES,Gwale is 2.26 km away
+7729980,Yagba East,Kogi State,41,23020,8.16411,5.76131,SIMILAR_NAME,Yagba West (similarity 0.89)
+7729981,Yagba West,Kogi State,41,23021,8.29641,5.52748,SIMILAR_NAME,Yagba East (similarity 0.89)
+7871248,Tafa,Niger State,31,27024,9.232,7.23,NEARBY_COORDINATES,Suleja is 4.94 km away
+8634915,Suleja,Niger State,31,27023,9.21446,7.18864,NEARBY_COORDINATES,Tafa is 4.94 km away
+7701466,Ede North,Osun State,42,30007,7.7069,4.50922,SIMILAR_NAME,Ede South (similarity 0.75)
+8636370,Ede South,Osun State,42,30008,7.65824,4.45762,SIMILAR_NAME,Ede North (similarity 0.75)
+7701466,Ede North,Osun State,42,30007,7.7069,4.50922,SIMILAR_NAME,Ife North (similarity 0.75)
+8636377,Ife North,Osun State,42,30013,7.26686,4.44748,SIMILAR_NAME,Ede North (similarity 0.75)
+7701472,Ife South,Osun State,42,30014,7.2,4.6,SIMILAR_NAME,Ede South (similarity 0.75)
+8636370,Ede South,Osun State,42,30008,7.65824,4.45762,SIMILAR_NAME,Ife South (similarity 0.75)
+7701472,Ife South,Osun State,42,30014,7.2,4.6,SIMILAR_NAME,Ife North (similarity 0.75)
+8636377,Ife North,Osun State,42,30013,7.26686,4.44748,SIMILAR_NAME,Ife South (similarity 0.75)
+7701474,Ifelodun,Osun State,42,30016,7.91667,4.66667,SIMILAR_NAME,Irepodun (similarity 0.75)
+7701476,Irepodun,Osun State,42,30020,7.83333,4.48333,SIMILAR_NAME,Ifelodun (similarity 0.75)
+7730030,Atakunmosa East,Osun State,42,30003,7.45916,4.77562,SIMILAR_NAME,Atakunmosa West (similarity 0.93)
+7730042,Atakunmosa West,Osun State,42,30004,7.49206,4.67521,SIMILAR_NAME,Atakunmosa East (similarity 0.93)
+8636368,Aiyedire,Osun State,42,30002,7.58118,4.23455,SIMILAR_NAME,Aiyedade (similarity 0.75)
+8636369,Aiyedade,Osun State,42,30001,7.33378,4.34913,SIMILAR_NAME,Aiyedire (similarity 0.75)
+8636375,Ilesha West,Osun State,42,30019,7.64202,4.71922,SIMILAR_NAME,Ilesha East (similarity 0.90)
+8636376,Ilesha East,Osun State,42,30018,7.60146,4.7618,SIMILAR_NAME,Ilesha West (similarity 0.90)
+7730055,Ibarapa North,Oyo State,32,31013,7.64615,3.15918,SIMILAR_NAME,Ibadan North (similarity 0.78)
+7873892,Ibadan North,Oyo State,32,31006,7.40922,3.89011,SIMILAR_NAME,Ibarapa North (similarity 0.78)
+7730061,Oyo East,Oyo State,32,31029,7.87878,4.02132,SIMILAR_NAME,Oyo West (similarity 0.86)
+7730062,Oyo West,Oyo State,32,31030,7.94157,3.8218,SIMILAR_NAME,Oyo East (similarity 0.86)
+7730066,Saki West,Oyo State,32,31032,8.5698,3.14718,SIMILAR_NAME,Saki East (similarity 0.88)
+8636065,Saki East,Oyo State,32,31031,8.70467,3.58944,SIMILAR_NAME,Saki West (similarity 0.88)
+7873892,Ibadan North,Oyo State,32,31006,7.40922,3.89011,SIMILAR_NAME,Ibadan North East (similarity 0.85)
+7873910,Ibadan North East,Oyo State,32,31007,7.36919,3.92753,SIMILAR_NAME,Ibadan North (similarity 0.85)
+7873892,Ibadan North,Oyo State,32,31006,7.40922,3.89011,SIMILAR_NAME,Ibadan North West (similarity 0.85)
+8555718,Ibadan North West,Oyo State,32,31008,7.39272,3.87967,SIMILAR_NAME,Ibadan North (similarity 0.85)
+7873892,Ibadan North,Oyo State,32,31006,7.40922,3.89011,NEARBY_COORDINATES,Ibadan North West is 2.17 km away
+8555718,Ibadan North West,Oyo State,32,31008,7.39272,3.87967,NEARBY_COORDINATES,Ibadan North is 2.17 km away
+7873907,Ibadan South West,Oyo State,32,31010,7.35069,3.86551,SIMILAR_NAME,Ibadan South East (similarity 0.93)
+7873908,Ibadan South East,Oyo State,32,31009,7.33437,3.90359,SIMILAR_NAME,Ibadan South West (similarity 0.93)
+7873907,Ibadan South West,Oyo State,32,31010,7.35069,3.86551,NEARBY_COORDINATES,Ibadan South East is 4.57 km away
+7873908,Ibadan South East,Oyo State,32,31009,7.33437,3.90359,NEARBY_COORDINATES,Ibadan South West is 4.57 km away
+7873907,Ibadan South West,Oyo State,32,31010,7.35069,3.86551,SIMILAR_NAME,Ibadan North East (similarity 0.80)
+7873910,Ibadan North East,Oyo State,32,31007,7.36919,3.92753,SIMILAR_NAME,Ibadan South West (similarity 0.80)
+7873907,Ibadan South West,Oyo State,32,31010,7.35069,3.86551,SIMILAR_NAME,Ibadan North West (similarity 0.87)
+8555718,Ibadan North West,Oyo State,32,31008,7.39272,3.87967,SIMILAR_NAME,Ibadan South West (similarity 0.87)
+7873907,Ibadan South West,Oyo State,32,31010,7.35069,3.86551,NEARBY_COORDINATES,Ibadan North West is 4.93 km away
+8555718,Ibadan North West,Oyo State,32,31008,7.39272,3.87967,NEARBY_COORDINATES,Ibadan South West is 4.93 km away
+7873908,Ibadan South East,Oyo State,32,31009,7.33437,3.90359,SIMILAR_NAME,Ibadan North East (similarity 0.87)
+7873910,Ibadan North East,Oyo State,32,31007,7.36919,3.92753,SIMILAR_NAME,Ibadan South East (similarity 0.87)
+7873908,Ibadan South East,Oyo State,32,31009,7.33437,3.90359,NEARBY_COORDINATES,Ibadan North East is 4.69 km away
+7873910,Ibadan North East,Oyo State,32,31007,7.36919,3.92753,NEARBY_COORDINATES,Ibadan South East is 4.69 km away
+7873908,Ibadan South East,Oyo State,32,31009,7.33437,3.90359,SIMILAR_NAME,Ibadan North West (similarity 0.80)
+8555718,Ibadan North West,Oyo State,32,31008,7.39272,3.87967,SIMILAR_NAME,Ibadan South East (similarity 0.80)
+7873910,Ibadan North East,Oyo State,32,31007,7.36919,3.92753,SIMILAR_NAME,Ibadan North West (similarity 0.93)
+8555718,Ibadan North West,Oyo State,32,31008,7.39272,3.87967,SIMILAR_NAME,Ibadan North East (similarity 0.93)
+8636068,Ogbomosho North,Oyo State,32,31021,8.1567,4.26441,SIMILAR_NAME,Ogbomosho South (similarity 0.86)
+8636321,Ogbomosho South,Oyo State,32,31022,8.0732,4.23658,SIMILAR_NAME,Ogbomosho North (similarity 0.86)
+7701495,Ahoada West,Rivers State,50,33003,5.0858,6.47089,SIMILAR_NAME,Ahoada East (similarity 0.90)
+8638107,Ahoada East,Rivers State,50,33002,5.07027,6.64302,SIMILAR_NAME,Ahoada West (similarity 0.90)
+7730136,Ogu Bolo,Rivers State,50,33017,4.64774,7.18648,SIMILAR_NAME,Ogu/Bolo Local Government Area (similarity 1.00)
+9485477,Ogu/Bolo Local Government Area,Rivers State,50,9485477,4.66943,7.20268,SIMILAR_NAME,Ogu Bolo (similarity 1.00)
+7730136,Ogu Bolo,Rivers State,50,33017,4.64774,7.18648,NEARBY_COORDINATES,Ogu/Bolo Local Government Area is 3.01 km away
+9485477,Ogu/Bolo Local Government Area,Rivers State,50,9485477,4.66943,7.20268,NEARBY_COORDINATES,Ogu Bolo is 3.01 km away
+7701527,Sokoto North,Sokoto State,51,616,13.0656,5.26804,SIMILAR_NAME,Sokoto South (similarity 0.82)
+7701528,Sokoto South,Sokoto State,51,617,13.04012,5.25937,SIMILAR_NAME,Sokoto North (similarity 0.82)
+7701527,Sokoto North,Sokoto State,51,616,13.0656,5.26804,NEARBY_COORDINATES,Sokoto South is 2.98 km away
+7701528,Sokoto South,Sokoto State,51,617,13.04012,5.25937,NEARBY_COORDINATES,Sokoto North is 2.98 km away
+7729905,Gwer East,Benue State,26,7007,7.3,8.48333,SIMILAR_NAME,Gwer West (similarity 0.88)
+7730399,Gwer West,Benue State,26,7008,7.63211,8.21656,SIMILAR_NAME,Gwer East (similarity 0.88)
+7932059,Markurdi,Benue State,26,7013,7.7042,8.53588,SIMILAR_NAME,Makurdi Local Government Area (similarity 0.93)
+9485482,Makurdi Local Government Area,Benue State,26,9485482,7.73753,8.52296,SIMILAR_NAME,Markurdi (similarity 0.93)
+7932059,Markurdi,Benue State,26,7013,7.7042,8.53588,NEARBY_COORDINATES,Makurdi Local Government Area is 3.97 km away
+9485482,Makurdi Local Government Area,Benue State,26,9485482,7.73753,8.52296,NEARBY_COORDINATES,Markurdi is 3.97 km away
+7729910,Kankia,Katsina State,24,420,12.46667,7.8,SIMILAR_NAME,Kankara (similarity 0.77)
+8633652,Kankara,Katsina State,24,419,11.97384,7.36266,SIMILAR_NAME,Kankia (similarity 0.77)
+8633557,Bindawa,Katsina State,24,405,12.7108,7.83199,SIMILAR_NAME,Ingawa (similarity 0.77)
+8633642,Ingawa,Katsina State,24,415,12.62408,8.05139,SIMILAR_NAME,Bindawa (similarity 0.77)
+8633561,Dutsi,Katsina State,24,411,12.91285,8.14852,SIMILAR_NAME,Dutsin Ma (similarity 0.77)
+8633645,Dutsin Ma,Katsina State,24,412,12.45411,7.52241,SIMILAR_NAME,Dutsi (similarity 0.77)
+7729915,Aniocha South,Delta State,36,10002,6.12829,6.48334,SIMILAR_NAME,Aniocha North (similarity 0.83)
+7873883,Aniocha North,Delta State,36,10001,6.35447,6.48737,SIMILAR_NAME,Aniocha South (similarity 0.83)
+7729917,Ethiope West,Delta State,36,10006,5.91996,5.72939,SIMILAR_NAME,Ethiope East (similarity 0.91)
+7729918,Ethiope East,Delta State,36,10005,5.68799,5.98414,SIMILAR_NAME,Ethiope West (similarity 0.91)
+7729921,Ika South,Delta State,36,10008,6.17084,6.12881,SIMILAR_NAME,Isoko South (similarity 0.78)
+7729923,Isoko South,Delta State,36,10010,5.38209,6.21417,SIMILAR_NAME,Ika South (similarity 0.78)
+7729922,Isoko North,Delta State,36,10009,5.52493,6.23414,SIMILAR_NAME,Isoko South (similarity 0.80)
+7729923,Isoko South,Delta State,36,10010,5.38209,6.21417,SIMILAR_NAME,Isoko North (similarity 0.80)
+7729925,Ndokwa East,Delta State,36,10011,5.67029,6.50771,SIMILAR_NAME,Ndokwa West (similarity 0.90)
+7729927,Ndokwa West,Delta State,36,10012,5.77323,6.39223,SIMILAR_NAME,Ndokwa East (similarity 0.90)
+7729931,Oshimili North,Delta State,36,10014,6.32273,6.64445,SIMILAR_NAME,Oshimili South (similarity 0.85)
+7729934,Oshimili South,Delta State,36,10015,6.09213,6.68172,SIMILAR_NAME,Oshimili North (similarity 0.85)
+7729938,Ughelli North,Delta State,36,10019,5.51122,6.04821,SIMILAR_NAME,Ughelli South (similarity 0.83)
+7729939,Ughelli South,Delta State,36,10020,5.3435,5.95108,SIMILAR_NAME,Ughelli North (similarity 0.83)
+7729942,Warri North,Delta State,36,10023,5.88243,5.27687,SIMILAR_NAME,Warri South (similarity 0.80)
+7729943,Warri South,Delta State,36,10024,5.61326,5.61063,SIMILAR_NAME,Warri North (similarity 0.80)
+7729943,Warri South,Delta State,36,10024,5.61326,5.61063,SIMILAR_NAME,Warri South-West (similarity 0.83)
+7729946,Warri South-West,Delta State,36,10025,5.49686,5.37418,SIMILAR_NAME,Warri South (similarity 0.83)
+7729953,Mbatoli,Imo State,28,17011,5.58953,7.03938,SIMILAR_NAME,Mbaitoli Local Government Area (similarity 0.93)
+9485478,Mbaitoli Local Government Area,Imo State,28,9485478,5.58998,7.02124,SIMILAR_NAME,Mbatoli (similarity 0.93)
+7729953,Mbatoli,Imo State,28,17011,5.58953,7.03938,NEARBY_COORDINATES,Mbaitoli Local Government Area is 2.01 km away
+9485478,Mbaitoli Local Government Area,Imo State,28,9485478,5.58998,7.02124,NEARBY_COORDINATES,Mbatoli is 2.01 km away
+7729959,Orsu,Imo State,28,17021,5.86149,6.99759,SIMILAR_NAME,Orlu (similarity 0.75)
+8638292,Orlu,Imo State,28,17020,5.80718,7.03886,SIMILAR_NAME,Orsu (similarity 0.75)
+7729960,Oru East,Imo State,28,17022,5.70557,6.96015,SIMILAR_NAME,Oru West (similarity 0.86)
+7729961,Oru West,Imo State,28,17023,5.74224,6.91093,SIMILAR_NAME,Oru East (similarity 0.86)
+8638293,Ideato North,Imo State,28,17005,5.88537,7.13136,SIMILAR_NAME,Ideato South (similarity 0.82)
+8638294,Ideato South,Imo State,28,17006,5.80608,7.13906,SIMILAR_NAME,Ideato North (similarity 0.82)
+8659799,Mubi North,Adamawa State,35,2014,10.3498,13.40646,SIMILAR_NAME,Mubi South (similarity 0.78)
+8659800,Mubi South,Adamawa State,35,2015,10.1874,13.39576,SIMILAR_NAME,Mubi North (similarity 0.78)
+8659801,Hong,Adamawa State,35,2007,10.31016,12.92473,SIMILAR_NAME,Song (similarity 0.75)
+8659804,Song,Adamawa State,35,2018,9.85468,12.62692,SIMILAR_NAME,Hong (similarity 0.75)
+8659811,Yola North,Adamawa State,35,2020,9.26628,12.25113,SIMILAR_NAME,Yola South (similarity 0.78)
+8659812,Yola South,Adamawa State,35,2021,9.25286,12.43618,SIMILAR_NAME,Yola North (similarity 0.78)
+7730004,Afikpo North,Ebonyi State,53,11002,5.89312,7.93735,SIMILAR_NAME,Afikpo South (similarity 0.82)
+8643695,Afikpo South,Ebonyi State,53,11003,5.8493,7.7987,SIMILAR_NAME,Afikpo North (similarity 0.82)
+8659713,Ezza North,Ebonyi State,53,11005,6.27078,7.97127,SIMILAR_NAME,Ezza South (similarity 0.78)
+8659716,Ezza South,Ebonyi State,53,11006,6.11661,8.001,SIMILAR_NAME,Ezza North (similarity 0.78)
+7730008,Igbo-Eze-North,Enugu State,47,14008,6.98333,7.45,SIMILAR_NAME,Igbo-Eze-South (similarity 0.83)
+8659737,Igbo-Eze-South,Enugu State,47,14009,6.93368,7.36673,SIMILAR_NAME,Igbo-Eze-North (similarity 0.83)
+7873926,Enugu South,Enugu State,47,14005,6.39173,7.51096,SIMILAR_NAME,Enugu North (similarity 0.80)
+8659740,Enugu North,Enugu State,47,14004,6.44476,7.53521,SIMILAR_NAME,Enugu South (similarity 0.80)
+7873938,Nkanu East,Enugu State,47,14011,6.31519,7.62422,SIMILAR_NAME,Nkanu West (similarity 0.89)
+7932082,Nkanu West,Enugu State,47,14012,6.31098,7.50902,SIMILAR_NAME,Nkanu East (similarity 0.89)
+7730013,Yauri,Kebbi State,40,520,10.77643,4.74197,SIMILAR_NAME,Yauri Local Government Area (similarity 1.00)
+9492098,Yauri Local Government Area,Kebbi State,40,9492098,11.0214,4.51491,SIMILAR_NAME,Yauri (similarity 1.00)
+7730014,Zuru,Kebbi State,40,521,11.44638,5.28717,SIMILAR_NAME,Suru (similarity 0.75)
+8631810,Suru,Kebbi State,40,518,11.82999,4.09665,SIMILAR_NAME,Zuru (similarity 0.75)
+7873915,Koko-Besse,Kebbi State,40,513,11.45855,4.43782,SIMILAR_NAME,Koko/Besse Local Government Area (similarity 1.00)
+9485472,Koko/Besse Local Government Area,Kebbi State,40,9485472,11.48762,4.42445,SIMILAR_NAME,Koko-Besse (similarity 1.00)
+7873915,Koko-Besse,Kebbi State,40,513,11.45855,4.43782,NEARBY_COORDINATES,Koko/Besse Local Government Area is 3.55 km away
+9485472,Koko/Besse Local Government Area,Kebbi State,40,9485472,11.48762,4.42445,NEARBY_COORDINATES,Koko-Besse is 3.55 km away
+8634507,Langtang North,Plateau State,49,32009,9.05651,9.82247,SIMILAR_NAME,Langtang South (similarity 0.85)
+8634539,Langtang South,Plateau State,49,32010,8.60247,9.81029,SIMILAR_NAME,Langtang North (similarity 0.85)
+8634513,Jos South,Plateau State,49,32006,9.75497,8.83524,SIMILAR_NAME,Jos North (similarity 0.75)
+8634514,Jos North,Plateau State,49,32005,9.93937,8.90221,SIMILAR_NAME,Jos South (similarity 0.75)
+7730050,Borsari,Yobe State,44,702,12.69929,11.42578,SIMILAR_NAME,Bursari Local Government Area (similarity 0.86)
+9485484,Bursari Local Government Area,Yobe State,44,9485484,12.71578,11.41272,SIMILAR_NAME,Borsari (similarity 0.86)
+7730050,Borsari,Yobe State,44,702,12.69929,11.42578,NEARBY_COORDINATES,Bursari Local Government Area is 2.32 km away
+9485484,Bursari Local Government Area,Yobe State,44,9485484,12.71578,11.41272,NEARBY_COORDINATES,Borsari is 2.32 km away
+8659863,Yusufari,Yobe State,44,717,13.22046,10.8827,SIMILAR_NAME,Yunusari (similarity 0.75)
+8659864,Yunusari,Yobe State,44,716,13.10432,11.78648,SIMILAR_NAME,Yusufari (similarity 0.75)
+7871253,Kaduna South,Kaduna State,23,19010,10.468,7.421,SIMILAR_NAME,Kaduna North (similarity 0.82)
+7871255,Kaduna North,Kaduna State,23,19009,10.568,7.452,SIMILAR_NAME,Kaduna South (similarity 0.82)
+7871259,Kudan,Kaduna State,23,19016,11.273,7.799,SIMILAR_NAME,Kuban (similarity 0.80)
+8634565,Kuban,Kaduna State,23,19015,10.87876,8.38294,SIMILAR_NAME,Kudan (similarity 0.80)
+8634541,Kaura,Kaduna State,23,19013,9.61232,8.46992,SIMILAR_NAME,Kauru (similarity 0.80)
+8634544,Kauru,Kaduna State,23,19014,10.22988,8.29422,SIMILAR_NAME,Kaura (similarity 0.80)
+8634541,Kaura,Kaduna State,23,19013,9.61232,8.46992,SIMILAR_NAME,Ikara (similarity 0.80)
+8634546,Ikara,Kaduna State,23,19005,11.24755,8.20028,SIMILAR_NAME,Kaura (similarity 0.80)
+8634544,Kauru,Kaduna State,23,19014,10.22988,8.29422,SIMILAR_NAME,Kajuru (similarity 0.91)
+8634545,Kajuru,Kaduna State,23,19012,10.27704,7.85783,SIMILAR_NAME,Kauru (similarity 0.91)
+7871272,Nasarawa,Nasarawa State,56,26009,8.26937,7.59744,SIMILAR_NAME,Nasarawa Egon (similarity 0.80)
+8635059,Nasarawa Egon,Nasarawa State,56,26010,8.74947,8.44035,SIMILAR_NAME,Nasarawa (similarity 0.80)
+7873873,Ijebu East,Ogun State,16,28008,6.805,4.258,SIMILAR_NAME,Ijebu North East (similarity 0.78)
+8636334,Ijebu North East,Ogun State,16,28010,6.88809,4.0226,SIMILAR_NAME,Ijebu East (similarity 0.78)
+8636323,Egbado North,Ogun State,16,28004,7.14729,2.91795,SIMILAR_NAME,Egbado South (similarity 0.82)
+8636324,Egbado South,Ogun State,16,28005,6.79763,2.96144,SIMILAR_NAME,Egbado North (similarity 0.82)
+8636329,Abeokuta North,Ogun State,16,28001,7.23079,3.16845,SIMILAR_NAME,Abeokuta South (similarity 0.85)
+8636330,Abeokuta South,Ogun State,16,28002,7.15425,3.35459,SIMILAR_NAME,Abeokuta North (similarity 0.85)
+8636333,Ijebu North,Ogun State,16,28009,6.99551,3.97085,SIMILAR_NAME,Ijebu North East (similarity 0.83)
+8636334,Ijebu North East,Ogun State,16,28010,6.88809,4.0226,SIMILAR_NAME,Ijebu North (similarity 0.83)
+7871293,Ifelodun,Kwara State,30,24005,8.55971,5.01072,SIMILAR_NAME,Irepodun (similarity 0.75)
+8635164,Irepodun,Kwara State,30,24009,8.14654,4.91294,SIMILAR_NAME,Ifelodun (similarity 0.75)
+7873899,Oyun,Kwara State,30,24015,8.16827,4.65212,NEARBY_COORDINATES,Offa is 4.86 km away
+8635163,Offa,Kwara State,30,24013,8.14279,4.68796,NEARBY_COORDINATES,Oyun is 4.86 km away
+7873900,Ilorin West,Kwara State,30,24008,8.48752,4.5235,SIMILAR_NAME,Ilorin East (similarity 0.90)
+8635064,Ilorin East,Kwara State,30,24006,8.5712,4.72827,SIMILAR_NAME,Ilorin West (similarity 0.90)
+7873900,Ilorin West,Kwara State,30,24008,8.48752,4.5235,SIMILAR_NAME,Ilorin South (similarity 0.76)
+8635162,Ilorin South,Kwara State,30,24007,8.44156,4.68018,SIMILAR_NAME,Ilorin West (similarity 0.76)
+8635064,Ilorin East,Kwara State,30,24006,8.5712,4.72827,SIMILAR_NAME,Ilorin South (similarity 0.76)
+8635162,Ilorin South,Kwara State,30,24007,8.44156,4.68018,SIMILAR_NAME,Ilorin East (similarity 0.76)
+8636750,Ondo West,Ondo State,48,29016,7.01642,4.74558,SIMILAR_NAME,Ondo East (similarity 0.88)
+8636751,Ondo East,Ondo State,48,29015,7.09145,4.96053,SIMILAR_NAME,Ondo West (similarity 0.88)
+8636754,Akure South,Ondo State,48,29006,7.20501,5.18766,SIMILAR_NAME,Akure North (similarity 0.80)
+8636755,Akure North,Ondo State,48,29005,7.26382,5.31136,SIMILAR_NAME,Akure South (similarity 0.80)
+8636758,Akoko South West,Ondo State,48,29004,7.39766,5.69463,SIMILAR_NAME,Akoko South East (similarity 0.93)
+8636759,Akoko South East,Ondo State,48,29003,7.41794,5.91161,SIMILAR_NAME,Akoko South West (similarity 0.93)
+8636758,Akoko South West,Ondo State,48,29004,7.39766,5.69463,SIMILAR_NAME,Akoko North East (similarity 0.79)
+8636760,Akoko North East,Ondo State,48,29001,7.52744,5.81022,SIMILAR_NAME,Akoko South West (similarity 0.79)
+8636758,Akoko South West,Ondo State,48,29004,7.39766,5.69463,SIMILAR_NAME,Akoko North West (similarity 0.86)
+8636761,Akoko North West,Ondo State,48,29002,7.641,5.79399,SIMILAR_NAME,Akoko South West (similarity 0.86)
+8636759,Akoko South East,Ondo State,48,29003,7.41794,5.91161,SIMILAR_NAME,Akoko North East (similarity 0.86)
+8636760,Akoko North East,Ondo State,48,29001,7.52744,5.81022,SIMILAR_NAME,Akoko South East (similarity 0.86)
+8636759,Akoko South East,Ondo State,48,29003,7.41794,5.91161,SIMILAR_NAME,Akoko North West (similarity 0.79)
+8636761,Akoko North West,Ondo State,48,29002,7.641,5.79399,SIMILAR_NAME,Akoko South East (similarity 0.79)
+8636760,Akoko North East,Ondo State,48,29001,7.52744,5.81022,SIMILAR_NAME,Akoko North West (similarity 0.93)
+8636761,Akoko North West,Ondo State,48,29002,7.641,5.79399,SIMILAR_NAME,Akoko North East (similarity 0.93)
+7873877,Ovia South-West,Edo,37,12015,6.396,5.272,SIMILAR_NAME,Ovia North-East (similarity 0.77)
+7873878,Ovia North-East,Edo,37,12014,6.64465,5.57989,SIMILAR_NAME,Ovia South-West (similarity 0.77)
+7873878,Ovia North-East,Edo,37,12014,6.64465,5.57989,SIMILAR_NAME,Esan North-East (similarity 0.77)
+8636768,Esan North-East,Edo,37,12003,6.75495,6.39676,SIMILAR_NAME,Ovia North-East (similarity 0.77)
+8636766,Esan West,Edo,37,12006,6.66166,6.12908,SIMILAR_NAME,Owan West (similarity 0.75)
+8636770,Owan West,Edo,37,12017,6.92934,5.89385,SIMILAR_NAME,Esan West (similarity 0.75)
+8636766,Esan West,Edo,37,12006,6.66166,6.12908,SIMILAR_NAME,Etsako West (similarity 0.78)
+8636774,Etsako West,Edo,37,12009,6.99829,6.30145,SIMILAR_NAME,Esan West (similarity 0.78)
+8636767,Esan Central,Edo,37,12004,6.70969,6.19313,SIMILAR_NAME,Etsako Central (similarity 0.83)
+8636775,Etsako Central,Edo,37,12007,6.97193,6.51235,SIMILAR_NAME,Esan Central (similarity 0.83)
+8636768,Esan North-East,Edo,37,12003,6.75495,6.39676,SIMILAR_NAME,Esan South-East (similarity 0.85)
+8636769,Esan South-East,Edo,37,12005,6.58663,6.47585,SIMILAR_NAME,Esan North-East (similarity 0.85)
+8636770,Owan West,Edo,37,12017,6.92934,5.89385,SIMILAR_NAME,Owan East (similarity 0.88)
+8636771,Owan East,Edo,37,12016,7.03162,6.07942,SIMILAR_NAME,Owan West (similarity 0.88)
+8636773,Etsako East,Edo,37,12008,7.20919,6.49613,SIMILAR_NAME,Etsako West (similarity 0.90)
+8636774,Etsako West,Edo,37,12009,6.99829,6.30145,SIMILAR_NAME,Etsako East (similarity 0.90)
+8636731,Ekiti West,Ekiti State,54,13005,7.68663,5.02847,SIMILAR_NAME,Ekiti East (similarity 0.89)
+8636738,Ekiti East,Ekiti State,54,13003,7.7353,5.66928,SIMILAR_NAME,Ekiti West (similarity 0.89)
+8636731,Ekiti West,Ekiti State,54,13005,7.68663,5.02847,SIMILAR_NAME,Ekiti South-West (similarity 0.78)
+8636745,Ekiti South-West,Ekiti State,54,13004,7.51325,5.05179,SIMILAR_NAME,Ekiti West (similarity 0.78)

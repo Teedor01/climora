@@ -1,0 +1,5 @@
+geonames_id,place_name,latitude,longitude,nearest_lga,nearest_lga_code,nearest_state,nearest_state_code,distance_to_boundary_km
+2321393,Tungan Chafa,13.16702,4.12708,Arewa-Dandi,NGA.022.002,Kebbi,NGA.022,0.789
+2338665,Igbo Otun,6.88333,2.73333,Egbado North,NGA.028.004,Ogun,NGA.028,1.805
+2348235,Baide,8.81667,12.81667,Jada,NGA.002.008,Adamawa,NGA.002,0.634
+6968910,Maikatako Hills,12.31873,3.64389,Arewa-Dandi,NGA.022.002,Kebbi,NGA.022,0.651
