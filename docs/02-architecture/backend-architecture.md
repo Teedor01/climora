@@ -30,7 +30,7 @@ app/
 bootstrap/app.php    Middleware, exception handling, routing registration
 config/              climora.php (tunables), services.php (provider settings)
 database/            migrations, factories, seeders
-routes/              api.php, web.php (utility pages and health), console.php (schedule)
+routes/              api.php, web.php (privacy notice and health), console.php (schedule)
 tests/               Unit, Feature, Integration
 ```
 
@@ -56,7 +56,7 @@ Modules are folders, not packages. Migrations stay in one directory so their ord
 |---|---|---|
 | Public authentication and `app-config` | `routes/api.php` | Throttle, app version gate |
 | Authenticated API `/api/v1` | `routes/api.php` | `auth:sanctum`, `verified`, throttle, app version gate |
-| Utility pages (email verification result, password reset form, privacy notice) | `routes/web.php` | Signed URLs and throttle. Needs a session only for the reset form (see OD-20) |
+| Privacy notice page | `routes/web.php` | Public, static. Account email uses codes and needs no web page (OD-20) |
 | Health (`HealthController`, checks in `Support/HealthCheck`) | `routes/web.php` | none, returns status only |
 
 Custom middleware: the app version gate (reads `X-App-Version`, returns `426` below the minimum supported version), a request identifier for log correlation, and the throttle limiters from the [API specification](../03-technical-specs/api-specification.md#5-rate-limits).

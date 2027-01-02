@@ -1,6 +1,6 @@
 # OD-20 technical review: email verification and password reset
 
-Date: 31 December 2026. Status: the Project Manager approved Option C as the technical direction on 31 December 2026. The System Architect and Security Engineer have since approved it, as reported by the Project Manager on 31 December 2026. The decision record lists recommendations in this review that are **not** part of OD-20.
+Date: 31 December 2026. Status: the Project Manager approved Option C on 31 December 2026. The System Architect and Security Engineer approved it on 1 January 2027. The decision record lists recommendations in this review that are **not** part of OD-20. This review describes the code as it was on 31 December. Its password notes are superseded: the minimum is now 8 characters.
 
 ## Verdict
 

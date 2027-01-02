@@ -18,6 +18,7 @@
 | 2.0 | Trained ML model as primary recommendation engine (ADR-14 supersedes ADR-09) |
 | 3.0 | Proactive Smart Alerts (ADR-15), model outputs kept in the backend and failure responses (ADR-16), single repository (OD-25) |
 | 3.1 (proposed, 30 December 2026) | PHP 8.4.1 minimum recorded (OD-08 still pending). Staging environment with mandatory HTTPS, pre-migration backup and rollback. Health check placement and clock skew. Worker listens on `default` until other queues have jobs. Notification default approval recorded as pending. Historical implementation log restored |
+| 3.2 (proposed, 2 January 2027) | OD-20 settled: verification and reset use emailed codes (approved 1 January 2027). Password minimum 8. New `email_codes` table and two endpoints |
 
 ## Change control
 

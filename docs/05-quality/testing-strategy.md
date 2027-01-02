@@ -55,7 +55,7 @@ Backend checklist follows the OWASP Top 10:2025 (access control first on that li
 | Cryptographic failures | HTTPS only, tokens hashed, passwords hashed, app token encrypted with a Keystore key |
 | Injection | Attempted injection strings in every input produce validation errors |
 | Insecure design | Review of cooldown and dedupe rules, and of what an attacker can trigger |
-| Authentication failures | Throttling works, reset tokens expire and are single use, revoked tokens fail |
+| Authentication failures | Throttling works, reset codes expire and are single use, revoked tokens fail |
 | Mishandling of exceptional conditions | Provider failure, database failure and queue stop are exercised on staging |
 
 Category names for items 7 to 9 are given from earlier editions and are UNVERIFIED for 2025.
@@ -108,7 +108,7 @@ After each backend deployment: `/health` returns 200, an API sign-in works, the 
 | TC-24 | User data isolation | Delete a user | Every user-owned row removed, tokens revoked. Snapshots remain |
 | TC-25 | Authentication | Repeated failed sign-in | Throttled with 429 |
 | TC-26 | Authentication | Unverified account calls a data endpoint | 403 `email_unverified`. The app shows the verification screen |
-| TC-27 | Authentication | Password reset | Old tokens revoked, new password works |
+| TC-27 | Authentication | Password reset with a code | All old tokens revoked, new password works, notice sent |
 | TC-28 | API failure handling | Provider times out | Job retries, data ages to stale, then the expired state |
 | TC-29 | API failure handling | `weather_unavailable` before any snapshot exists | 503 with the documented code. The app shows the preparing state |
 | TC-30 | Location | Coordinates outside range, or 0,0 | 422 |
@@ -121,6 +121,9 @@ After each backend deployment: `/health` returns 200, an API sign-in works, the 
 | TC-37 | Token expiry | Expired or revoked token | 401. Token and cache cleared. Sign-in shown |
 | TC-38 | Push in power-saving state | Send a critical alert to a dozing phone | The notification appears promptly on a real device (manual) |
 | TC-39 | Recommendations | Model fails or returns incomplete output | `503 briefing_unavailable`, failed record, no rule-generated advice |
+| TC-40 | Authentication | Expired, used, replaced or unknown code, and a fifth wrong attempt | Same `422 invalid_or_expired_code`. The counter survives failed requests |
+| TC-41 | Authentication | Parallel code submissions, and parallel sign-in and reset, on MySQL | One success only. No token issued with the old password |
+| TC-42 | Authentication | Passwords of 7 and 8 characters | 7 rejected without using a code attempt. 8 accepted |
 | TC-40 | Recommendations | Language layer off or failing | Briefing complete from templates |
 | TC-41 | Recommendations and alerts | Alert active while no related label is selected | Both shown; no text claims conditions are safe |
 | TC-42 | Recommendations | Valid prediction with no label | Notice states this is not an all-clear |

@@ -16,5 +16,5 @@ The architecture is approved. These items are verified or selected during delive
 | Alert trigger values, timing, combining, briefing alignment and advice templates | OD-36 to OD-40 |
 | Privacy and legal obligations; retention periods | OD-11, OD-12 |
 | APK distribution channel and signing key custody | OD-19, OD-21 |
-| Token lifetime, verification mechanism, cache behaviour | OD-16, OD-20, OD-24 |
+| Token lifetime, cache behaviour | OD-16, OD-24 |
 | Fixed-interval hydration reminder: not specified. Condition-based hydration advice is covered by Smart Alerts | [Product overview](01-product/product-overview.md#solutions) |

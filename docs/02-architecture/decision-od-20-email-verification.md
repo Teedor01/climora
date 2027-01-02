@@ -2,9 +2,9 @@
 
 | Field | Content |
 |---|---|
-| Status | **Approved** by the Project Manager, System Architect and Security Engineer. Implementation may start. The affected documents listed below still need amending |
+| Status | **Approved** by the Project Manager, System Architect and Security Engineer. Implementation may start. The affected documents were amended on 2 January 2027 |
 | Prepared | 31 December 2026 |
-| Approvals | Project Manager, System Architect, Security Engineer. See Sign-off |
+| Approvals | Project Manager (31 December 2026), System Architect and Security Engineer (1 January 2027). See Sign-off |
 | Context | Android is the only client (ADR-03), with Sanctum tokens (ADR-05). No verification or reset code exists. The design image already shows code entry for verification |
 | Options | A: links and web pages. B: links with App Links. C: codes entered in the app. Hybrid: codes to verify, link to reset |
 | Decision | **C.** 6-digit verification codes tied to the signed-in user. 8-digit reset codes tied to a `request_id`. Server-side HMAC storage, expiry, 5 attempts, issue limits, atomic consumption. Reset revokes all tokens and sends a notice. No web forms, deep links or App Links |
@@ -40,7 +40,7 @@ The authentication flows are **not production-ready** until the transactional ma
 | Errors | New code `invalid_or_expired_code` |
 | "Verified accounts" convention | `verify` is in the authentication group and works while unverified |
 
-## Documents still to amend
+## Documents amended on 2 January 2027
 
 | Document | Change |
 |---|---|
@@ -60,7 +60,7 @@ Each needs its own decision. None is approved here, and implementation must not 
 
 | Item | Until decided |
 |---|---|
-| Raise the password minimum from 10 to 15 | Keep 10, the current documented value |
+| Password minimum | **Settled separately on 2 January 2027: 8 characters**, replacing 10. No composition rules. See below |
 | Breached-password check and its behaviour when the service is down | Optional, as `authentication.md` says now. Not added |
 | Change the password hasher to Argon2id | Keep the current hasher. Rejecting input over 72 bytes may be proposed with it |
 | Delete unverified accounts after 7 days | No deletion |
@@ -75,7 +75,11 @@ Each needs its own decision. None is approved here, and implementation must not 
 | Role | Name | Decision | Date |
 |---|---|---|---|
 | Project Manager | | Approved Option C as the technical direction | 31 December 2026 |
-| System Architect | | Approved | Reported 31 December 2026 |
-| Security Engineer | | Approved | Reported 31 December 2026 |
+| System Architect | | Approved | 1 January 2027 |
+| Security Engineer | | Approved | 1 January 2027 |
 
-The System Architect and Security Engineer approvals are recorded as reported by the Project Manager. Each approver can add their name and date of approval.
+The System Architect and Security Engineer approvals are recorded as reported by the Project Manager. Each approver can add their name.
+
+## Password minimum
+
+The minimum is **8 characters**. This is a deliberate deviation from NIST SP 800-63B-4, which asks for at least 15 where a password is the only factor. Sign-in throttling applies. It was decided after OD-20 and is not part of the 1 January approval.

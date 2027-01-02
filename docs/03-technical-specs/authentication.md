@@ -4,6 +4,8 @@ Climora uses token-based authentication for the Android app with Laravel Sanctum
 
 ## Implementation status — 1 January 2027
 
+> **The code does not yet follow the approved design.** OD-20 (approved 1 January 2027) replaces emailed links with codes, and the password minimum is now 8. The backend described below still uses signed links, web reset pages and a 10-character minimum. Sections 1 to 7 describe the approved design.
+
 The current backend implements the core account lifecycle, but not the complete identity and account-management scope.
 
 Implemented in the backend source:
@@ -27,7 +29,7 @@ Not yet implemented or not fully verified:
 - The wider data and settings API endpoints listed in the API specification remain outstanding.
 - End-to-end delivery, queue retries and production mail configuration require environment-level verification.
 
-The account-flow design below remains authoritative. A feature listed as implemented above is not considered production-verified until its tests and deployment checks pass.
+The design below is authoritative. A feature listed as implemented above is not considered production-verified until its tests and deployment checks pass.
 
 
 ## 1. Token model
@@ -38,7 +40,7 @@ The account-flow design below remains authoritative. A feature listed as impleme
 | Scope | One token per app installation, named with the device name sent at sign-in |
 | Abilities | Not used. All tokens belong to the user and carry the same rights |
 | Expiry | A token expiry is configured. 90 days is the default (ASSUMPTION, OD-16). Expiry ends the session and the app shows sign-in |
-| Revocation | Sign-out revokes that installation's token. Password change and password reset revoke the user's other tokens. Account deletion revokes all |
+| Revocation | Sign-out revokes that installation's token. Password change revokes the user's other tokens. Password reset revokes **all** tokens. Account deletion revokes all |
 | Push link | An installation's push registration is tied to its token, so revoking the token removes the registration |
 | Pruning | Expired tokens are pruned on a schedule |
 
@@ -46,35 +48,42 @@ The account-flow design below remains authoritative. A feature listed as impleme
 
 | Flow | Steps | Notes |
 |---|---|---|
-| Register | `POST /auth/register` validates input, hashes the password, records privacy consent, creates default preferences and alert rules, queues the verification email, returns a token | The token only unlocks the verification flow until the address is verified |
-| Verify email | The emailed signed link opens a minimal page that confirms the address. The app detects the change with `GET /me` on resume, or the user taps a refresh control | Resend is throttled |
+| Register | `POST /auth/register` validates input, hashes the password, records privacy consent, creates default preferences and alert rules, queues a verification code, returns a token | The token only unlocks the verification flow until the address is verified |
+| Verify email | The user types the 6-digit code; `POST /auth/email/verify` | Resend replaces the code and is throttled |
 | Sign in | `POST /auth/login` checks credentials, returns a token | Throttled per email and IP. One generic failure message |
 | Use | Every request carries the bearer token | Unverified accounts get `403 email_unverified` on data endpoints |
 | Expired or revoked token | `401 unauthenticated` | The app clears the token and the cache and shows sign-in |
 | Sign out | `POST /auth/logout` revokes the token and push registration | The app also clears local data |
-| Forgot password | `POST /auth/forgot-password` sends an email whatever the address | Same response for known and unknown emails |
-| Reset password | The emailed link opens a minimal page with a form. Submitting sets the password and revokes all tokens | One-time, expiring token from the password broker |
-| Change password | `POST /me/password` with the current password | Other installations are signed out |
+| Forgot password | `POST /auth/forgot-password` returns a `request_id` and queues the account lookup and email | Same response and same work for known and unknown emails |
+| Reset password | The user types the 8-digit code and a new password; `POST /auth/reset-password` | Revokes all tokens and sends a notice |
+| Change password | `POST /me/password` with the current password | Other installations are signed out, open reset codes are consumed, a notice is sent |
 | Delete account | `DELETE /me` with the password, then a queued deletion job | See [Data architecture](../02-architecture/data-architecture.md#5-deletion-and-user-data-isolation) |
 
 ## 3. Email verification and password reset
 
-Both flows start from an emailed link. There is no web application, so the backend serves only the minimum server-rendered pages these links need (OD-20):
+Both flows use one-time codes typed into the app (OD-20). Emails are plain text with **no links**. There are no deep links, App Links or web forms. The only web page is the privacy notice and terms.
 
-| Page | Purpose |
+| Parameter | Verification | Reset |
+|---|---|---|
+| Code | 6 digits, cryptographically random | 8 digits, cryptographically random |
+| Lifetime | 30 minutes | 15 minutes |
+| Wrong attempts per code | 5 | 5 |
+| Bound to | Signed-in user | `request_id` (UUID v4) held by the requesting app |
+| Active codes | Latest only | Up to 3 |
+| Issue limit per account | 1 per 60 s, 3 per hour, 10 per day | Same |
+
+| Rule | Detail |
 |---|---|
-| Verification result | Opened by the signed link. Confirms the address and tells the user to return to the app |
-| Password reset form | Opened by the reset link. Accepts the new password |
-| Privacy notice and terms | Linked from registration and Settings |
+| Storage | Table `email_codes`. Only an HMAC-SHA-256 of purpose, request ID and code, with a server-side key. Compared in constant time |
+| Consumption | Atomic, under a row lock. A failed attempt is committed so the counter survives |
+| Failure | Wrong, expired, used, replaced or unknown values all give `422 invalid_or_expired_code` |
+| Password check | Validated before the code, so a weak password does not use an attempt |
+| Sign-in and reset | Sign-in locks the user row and rechecks the password hash before issuing a token |
+| Enumeration | Forgot-password behaves identically for any address. Registration still reveals a taken email (open risk) |
+| Delivery | Queued, encrypted notifications, sent after commit |
+| Logs | Codes, passwords, tokens and request bodies of these routes are never logged or put in URLs |
 
-Alternatives, none selected:
-
-| Alternative | Trade-off |
-|---|---|
-| One-time codes typed into the app | No web pages and no links, but custom code to write, store, expire and throttle |
-| Android app links that open the app from the email | Smoother experience, but needs a hosted verification file and a fallback page for phones without the app |
-
-Whichever option is chosen, emailed tokens are single use, expire, and are throttled, and responses do not reveal whether an address has an account. The reset form posts over HTTPS. Whether it needs a session for form protection is to be confirmed in implementation (UNVERIFIED).
+These flows are not production-ready until the mail provider, hosting, sender domain and real delivery are verified (OD-01 to OD-03).
 
 ## 4. Token storage on the phone
 
@@ -90,7 +99,7 @@ Whichever option is chosen, emailed tokens are single use, expire, and are throt
 
 | Item | Decision |
 |---|---|
-| Password rules | At least 10 characters (ASSUMPTION). An optional breached-password check |
+| Password rules | At least 8 characters, no composition rules. An optional breached-password check |
 | Hashing | The framework hasher (bcrypt by default in Laravel, UNVERIFIED for 13). Argon2 is acceptable if configured |
 | Brute force | Throttling per email and IP, generic error message |
 | Device checks | App attestation or integrity checks are FUTURE. They are not required. The backend treats every client as untrusted |
@@ -110,4 +119,4 @@ A user asking for a record that is not theirs gets 404. There is no administrato
 
 ## 7. Open items
 
-OD-16 (token lifetime), OD-20 (verification and reset mechanism), OD-24 (cache after expiry).
+OD-16 (token lifetime), OD-24 (cache after expiry).
