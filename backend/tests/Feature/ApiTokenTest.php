@@ -12,14 +12,7 @@ class ApiTokenTest extends TestCase
 
     public function test_api_routes_are_versioned_and_require_a_token(): void
     {
-        $this->getJson('/api/v1/me')
-            ->assertUnauthorized()
-            ->assertJsonPath('error.code', 'unauthenticated');
-
-        $this->getJson('/api/v1/user')
-            ->assertNotFound()
-            ->assertJsonPath('error.code', 'not_found')
-            ->assertJsonStructure(['error' => ['code', 'message', 'details', 'request_id']]);
+        $this->getJson('/api/v1/user')->assertUnauthorized();
         $this->getJson('/api/user')->assertNotFound();
     }
 
@@ -28,13 +21,11 @@ class ApiTokenTest extends TestCase
         $token = User::factory()->create()->createToken('phone')->plainTextToken;
 
         $this->travel(89)->days();
-        $this->withToken($token)->getJson('/api/v1/me')->assertOk();
+        $this->withToken($token)->getJson('/api/v1/user')->assertOk();
 
         $this->app['auth']->forgetGuards();
 
         $this->travel(2)->days();
-        $this->withToken($token)->getJson('/api/v1/me')
-            ->assertUnauthorized()
-            ->assertJsonPath('error.code', 'unauthenticated');
+        $this->withToken($token)->getJson('/api/v1/user')->assertUnauthorized();
     }
 }

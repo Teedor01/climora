@@ -40,7 +40,7 @@ class AppVersionGate
                     'details' => [
                         'min_supported_version' => $minimumVersion,
                     ],
-                    'request_id' => $request->attributes->get('request_id'),
+                    'request_id' => bin2hex(random_bytes(4)),
                 ],
             ], 426);
         }

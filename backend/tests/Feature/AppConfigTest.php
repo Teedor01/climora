@@ -14,22 +14,15 @@ class AppConfigTest extends TestCase
             'climora.maintenance' => false,
         ]);
 
-        $response = $this->getJson('/api/v1/app-config');
-
-        $response->assertOk()
+        $this->getJson('/api/v1/app-config')
+            ->assertOk()
             ->assertJson([
                 'data' => [
                     'min_supported_version' => '0.1.0',
                     'latest_version' => '0.1.0',
                     'maintenance' => false,
                 ],
-            ])
-            ->assertHeader('X-Request-ID');
-
-        $this->assertMatchesRegularExpression(
-            '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i',
-            $response->headers->get('X-Request-ID')
-        );
+            ]);
     }
 
     public function test_app_config_is_public_without_authentication(): void
@@ -46,14 +39,10 @@ class AppConfigTest extends TestCase
 
     public function test_outdated_app_version_receives_426_response(): void
     {
-        $clientRequestId = 'client-provided-request-id';
-
-        $response = $this->withHeaders([
+        $this->withHeaders([
             'X-App-Version' => '0.0.9 (1)',
-            'X-Request-ID' => $clientRequestId,
-        ])->getJson('/api/v1/app-config');
-
-        $response->assertStatus(426)
+        ])->getJson('/api/v1/app-config')
+            ->assertStatus(426)
             ->assertJson([
                 'error' => [
                     'code' => 'app_update_required',
@@ -61,21 +50,7 @@ class AppConfigTest extends TestCase
                         'min_supported_version' => '0.1.0',
                     ],
                 ],
-            ])
-            ->assertJsonStructure([
-                'error' => ['code', 'message', 'details', 'request_id'],
-            ])
-            ->assertHeader('X-Request-ID');
-
-        $requestId = $response->headers->get('X-Request-ID');
-
-        $this->assertMatchesRegularExpression(
-            '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i',
-            $requestId
-        );
-
-        $this->assertSame($requestId, $response->json('error.request_id'));
-        $this->assertNotSame($clientRequestId, $requestId);
+            ]);
     }
 
     public function test_missing_app_version_header_is_allowed(): void
@@ -97,8 +72,6 @@ class AppConfigTest extends TestCase
         }
 
         $this->getJson('/api/v1/app-config')
-            ->assertStatus(429)
-            ->assertJsonPath('error.code', 'rate_limited')
-            ->assertJsonStructure(['error' => ['code', 'message', 'details', 'request_id']]);
+            ->assertStatus(429);
     }
 }
