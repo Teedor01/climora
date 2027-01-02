@@ -125,7 +125,7 @@ Components are defined in [System architecture](../02-architecture/system-archit
 | AP-01 | All | Signed release build | none | none | none | none | Release verification checklist | Android Developer, DevOps Engineer |
 | AP-02 | All | Last-response cache | none | none | none | none | TC-32 | Android Developer |
 | AP-04 | All | Version check at launch, update screen | App-version middleware, `GET /app-config` | none | `GET /app-config`, `426 app_update_required` | none | TC-35 | Android Developer, Backend Developer |
-| AU-01 | Identity | Sign-in screens, token store | Identity | `users`, `personal_access_tokens`, `password_reset_tokens` | `/auth/*` | queued account mail | TC-25 to TC-27, TC-34, TC-37 | Android Developer, Backend Developer |
+| AU-01 | Identity | Sign-in screens, token store | Identity | `users`, `personal_access_tokens`, `email_codes` | `/auth/*` | queued account mail | TC-25 to TC-27, TC-34, TC-37, TC-40 to TC-42 | Android Developer, Backend Developer |
 | NFR-01 | All | Token store, network security configuration | Policies, scoped queries | all user-owned tables | every endpoint | none | TC-23 | all developer roles, QA Engineer verifies |
 | NFR-02 | All | Consent screens, permission prompts | LocationService, PrivacyService | `users.consented_at`, `user_locations.consented_at` | `/location`, `/me` | prune command | TC-24, TC-30 | Business Analyst (notice), Backend Developer |
 | NFR-03, NFR-07 | All | Stale and error states | Health checks | `failed_jobs` | `GET /health` | heartbeats, queue monitor | TC-28, deployment checks | System Architect, Backend Developer |

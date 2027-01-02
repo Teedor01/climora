@@ -10,7 +10,7 @@ Status tags are defined in the [root README](../README.md#status-tags). Versions
 | Language | PHP 8.4.1 or later on the 8.4 series (OD-08) | Required by the locked dependencies, and inside Laravel 13's supported range of 8.3 to 8.5 | 8.5: newest, package support UNVERIFIED | Extensions listed in [Deployment](../04-operations/deployment.md#server-requirements) |
 | API style | JSON over HTTPS, REST conventions, versioned under `/api/v1` | Native to Laravel and simple for a mobile client | GraphQL: unnecessary | HTTPS |
 | Authentication | Laravel Sanctum personal access tokens, one per installation | Documented mobile pattern, revocable, hashed at rest | JWT, OAuth: not needed. Cookie sessions: not suited to a mobile client | Sanctum |
-| Account flows | Laravel primitives: hasher, password broker, email verification, throttling | Avoids a package whose Laravel 13 compatibility is UNVERIFIED | Headless auth package, hand-rolled crypto | Mail provider |
+| Account flows | Laravel hasher, throttling and queued notifications, with a small custom code service for verification and reset (OD-20) | Codes need no web pages or links | Password broker with signed links | Mail provider |
 | Database | MySQL 8.4 LTS (minimum for Laravel 13 UNVERIFIED) | Relational data with clear constraints | PostgreSQL, SQLite, MongoDB | InnoDB, utf8mb4 |
 | Migrations and ORM | Laravel migrations and Eloquent | Single source of schema | Raw SQL schemas | MySQL |
 | Cache | `database` driver in the MVP | No extra infrastructure. Lock support to be confirmed (UNVERIFIED) | Redis: scale step | MySQL |
@@ -23,7 +23,7 @@ Status tags are defined in the [root README](../README.md#status-tags). Versions
 | Language model | Optional, not in the MVP (OD-34) | Templates are sufficient | n/a | n/a |
 | Testing | PHPUnit through Laravel's test tooling, MySQL in CI | Built in | Pest: preference only | PHPUnit |
 | Web server | Nginx with PHP-FPM | Standard for Laravel | Apache | Linux |
-| Utility pages | Minimal server-rendered pages for email verification result, password reset form and privacy notice (OD-20) | Needed by emailed links | In-app one-time codes or Android app links | Blade views |
+| Utility pages | A static privacy notice page | Linked from registration and Settings | Hosting the notice elsewhere | Blade view |
 
 ## 2. Android app (ADR-12)
 

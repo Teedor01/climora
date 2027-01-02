@@ -26,10 +26,51 @@
 
     <string name="auth_sign_in_title">Sign in</string>
     <string name="auth_register_title">Create an account</string>
-    <string name="auth_not_available">Accounts are not available in this build yet.</string>
+    <string name="auth_not_available">Sign in is not available in this build yet.</string>
     <string name="auth_switch_to_register">New here? Register</string>
     <string name="auth_switch_to_sign_in">Already have an account? Sign in</string>
     <string name="action_back">Back</string>
     <string name="action_retry">Try again</string>
     <string name="state_loading">Loading</string>
+
+    <string name="password_show">Show password</string>
+    <string name="password_hide">Hide password</string>
+    <string name="weather_stale">This data may be out of date</string>
+    <string name="weather_expired">Out of date. Do not rely on these conditions.</string>
+
+    <string name="splash_tagline">Know the conditions.\nStay safer.</string>
+    <string name="welcome_heading">Environmental Intelligence\nfor a Safer Tomorrow</string>
+    <string name="welcome_body">Get real-time insights, personalised alerts and smart safety recommendations.</string>
+    <string name="welcome_get_started">Get Started</string>
+    <string name="register_title">Create Account</string>
+    <string name="register_subtitle">Join Climora today</string>
+    <string name="register_name">Full Name</string>
+    <string name="register_email">Email Address</string>
+    <string name="register_password">Password</string>
+    <string name="register_confirm">Confirm Password</string>
+    <string name="register_privacy">I agree to the Climora privacy notice</string>
+    <string name="register_submit">Register Account</string>
+    <string name="register_have_account">Already have an account?</string>
+    <string name="register_login">Login</string>
+    <string name="error_required">This field is required.</string>
+    <string name="error_too_long">This is too long.</string>
+    <string name="error_email">Enter a valid email address.</string>
+    <string name="error_password_short">Use at least 10 characters.</string>
+    <string name="error_mismatch">The passwords do not match.</string>
+    <string name="error_privacy">Agree to the privacy notice to continue.</string>
+    <string name="error_offline">Could not reach Climora. Check your connection and try again. If your email is then reported as taken, your account was already created.</string>
+    <string name="error_too_many">Too many attempts. Wait a minute and try again.</string>
+    <string name="error_update">Update Climora to create an account.</string>
+    <string name="error_not_saved">Your account was created, but this phone could not save your sign-in.</string>
+    <string name="error_server">Climora could not create your account. Try again later.</string>
+    <string name="pending_title">Account created</string>
+    <string name="pending_body">Your email address still needs to be verified. Verification is not available in this version of the app yet.</string>
+    <string name="pending_discard">Remove this account from this phone</string>
+    <string name="welcome_next">Next</string>
+    <string name="welcome_position">Slide %1$d of %2$d</string>
+    <!-- DRAFT COPY for slides 2 and 3: the design only supplies slide 1. -->
+    <string name="welcome_heading_alerts">Personalised Alerts\nfor Your Location</string>
+    <string name="welcome_body_alerts">Get alerts about environmental conditions that matter where you are.</string>
+    <string name="welcome_heading_safety">Smart Safety\nRecommendations</string>
+    <string name="welcome_body_safety">See clear, practical steps to help you stay safer as conditions change.</string>
 </resources>

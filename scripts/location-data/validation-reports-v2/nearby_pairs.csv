@@ -1,0 +1,37 @@
+﻿state,name_1,id_1,name_2,id_2,distance_km,name_similarity
+Lagos State,Shomolu,7871280,Mushin,7910351,3.37,0.31
+Lagos State,Shomolu,7871280,Oshodi-Isolo Local Government Area,9485473,3.81,0.53
+Lagos State,Apapa,7871290,Ajeromi/Ifelodun,7932527,2.25,0.1
+Lagos State,Agege,7873904,Ifako/Ijaye,7910346,2.16,0.25
+Lagos State,Agege,7873904,Ikeja,7910350,4.51,0.2
+Lagos State,Agege,7873904,Ifako-Ijaiye Local Government Area,9485475,2.9,0.24
+Lagos State,Ifako/Ijaye,7910346,Ifako-Ijaiye Local Government Area,9485475,1.3,0.96
+Lagos State,Mushin,7910351,Surulere,7932526,4.17,0.14
+Lagos State,Mushin,7910351,Oshodi-Isolo Local Government Area,9485473,4.89,0.33
+Lagos State,Oshodi/Isolo,7910352,Oshodi-Isolo Local Government Area,9485473,3.64,1.0
+Lagos State,Surulere,7932526,Ajeromi/Ifelodun,7932527,4.71,0.25
+Lagos State,Surulere,7932526,Lagos Mainland Local Government Area,9485474,2.98,0.18
+Lagos State,Ajeromi/Ifelodun,7932527,Lagos Mainland Local Government Area,9485474,4.38,0.4
+Lagos State,Ajeromi/Ifelodun,7932527,Lagos Island Local Government Area,9485476,4.95,0.43
+Lagos State,Lagos Mainland Local Government Area,9485474,Lagos Island Local Government Area,9485476,2.8,0.85
+Abia State,Isiala-Ngwa South,7730382,Isiala Ngwa South Local Government Area,9485481,4.02,1.0
+Anambra State,Onitsha North,7873887,Onitsha South,8638046,4.52,0.85
+Kano State,Fagge,7871270,Nassarawa,8633818,3.37,0.14
+Kano State,Fagge,7871270,Dala,8633819,3.22,0.22
+Kano State,Tarauni,8633817,Kano Municipal,8633821,3.75,0.38
+Kano State,Nassarawa,8633818,Kano Municipal,8633821,4.7,0.17
+Kano State,Dala,8633819,Gwale,8633820,3.68,0.44
+Kano State,Dala,8633819,Kano Municipal,8633821,3.82,0.22
+Kano State,Gwale,8633820,Kano Municipal,8633821,2.26,0.21
+Niger State,Tafa,7871248,Suleja,8634915,4.94,0.2
+Oyo State,Ibadan North,7873892,Ibadan North West,8555718,2.17,0.83
+Oyo State,Ibadan South West,7873907,Ibadan South East,7873908,4.57,0.94
+Oyo State,Ibadan South West,7873907,Ibadan North West,8555718,4.93,0.88
+Oyo State,Ibadan South East,7873908,Ibadan North East,7873910,4.69,0.88
+Rivers State,Ogu Bolo,7730136,Ogu/Bolo Local Government Area,9485477,3.01,1.0
+Sokoto State,Sokoto North,7701527,Sokoto South,7701528,2.98,0.83
+Benue State,Markurdi,7932059,Makurdi Local Government Area,9485482,3.97,0.93
+Imo State,Mbatoli,7729953,Mbaitoli Local Government Area,9485478,2.01,0.93
+Kebbi State,Koko-Besse,7873915,Koko/Besse Local Government Area,9485472,3.55,1.0
+Yobe State,Borsari,7730050,Bursari Local Government Area,9485484,2.32,0.86
+Kwara State,Oyun,7873899,Offa,8635163,4.86,0.25

@@ -4,6 +4,7 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
@@ -101,6 +102,48 @@ class ChangePasswordTest extends TestCase
             ])
             ->assertTooManyRequests()
             ->assertJsonPath('error.code', 'rate_limited');
+    }
+
+    public function test_password_change_rate_limit_is_isolated_by_authenticated_user(): void
+    {
+        $firstUser = User::factory()->create([
+            'password' => 'current-password-123',
+        ]);
+        $secondUser = User::factory()->create([
+            'password' => 'current-password-123',
+        ]);
+        $firstToken = $firstUser->createToken('First Android')->plainTextToken;
+        $secondToken = $secondUser->createToken('Second Android')->plainTextToken;
+
+        for ($attempt = 1; $attempt <= 5; $attempt++) {
+            $this->withToken($firstToken)
+                ->postJson('/api/v1/me/password', [
+                    'current_password' => 'wrong-password',
+                    'password' => 'new-password-123',
+                    'password_confirmation' => 'new-password-123',
+                ])
+                ->assertUnprocessable();
+        }
+
+        $this->withToken($firstToken)
+            ->postJson('/api/v1/me/password', [
+                'current_password' => 'wrong-password',
+                'password' => 'new-password-123',
+                'password_confirmation' => 'new-password-123',
+            ])
+            ->assertTooManyRequests()
+            ->assertJsonPath('error.code', 'rate_limited');
+
+        Auth::forgetGuards();
+
+        $this->withToken($secondToken)
+            ->postJson('/api/v1/me/password', [
+                'current_password' => 'wrong-password',
+                'password' => 'new-password-123',
+                'password_confirmation' => 'new-password-123',
+            ])
+            ->assertUnprocessable()
+            ->assertJsonPath('error.code', 'validation_failed');
     }
 
     public function test_password_change_requires_authentication(): void

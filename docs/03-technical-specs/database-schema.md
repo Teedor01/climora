@@ -27,7 +27,7 @@ MySQL 8.4 LTS, InnoDB, utf8mb4. Relationships are shown in [Diagram 05](../diagr
 | `notifications` | The inbox and history |
 | `push_registrations` | FCM registration per app installation |
 | `notification_deliveries` | Delivery status per notification and registration |
-| Framework tables | `personal_access_tokens`, `password_reset_tokens`, `cache`, `cache_locks`, `jobs`, `failed_jobs`. A `sessions` table is created only if the utility pages need it (OD-20) |
+| Framework tables | `personal_access_tokens`, `password_reset_tokens` (unused under OD-20), `cache`, `cache_locks`, `jobs`, `failed_jobs`. No `sessions` table is needed for account email |
 
 Two tables go beyond a minimal list. `air_quality_snapshots` exists because air quality has its own source, refresh rate and labelling. `notification_deliveries` exists because one notification can go to several installations, so delivery status needs its own rows.
 
@@ -242,11 +242,28 @@ Unique on (`user_id`, `dedupe_key`).
 
 `accepted` means FCM accepted the message. It does not prove the phone displayed it. Unique on (`notification_id`, `push_registration_id`).
 
+### email_codes (OD-20, not yet migrated)
+
+| Column | Type | Null | Notes |
+|---|---|---|---|
+| id | bigint unsigned | no | Primary key |
+| request_id | char(36) | no | UUID v4, unique |
+| user_id | bigint unsigned | no | Foreign key to users, cascade |
+| purpose | varchar(20) | no | Verification or reset |
+| code_hash | char(64) | no | HMAC-SHA-256, never the code |
+| expires_at | timestamp | no | |
+| attempts | tinyint unsigned | no | Default 0, maximum 5 |
+| consumed_at | timestamp | yes | |
+| created_at | timestamp | no | |
+
+Expired and consumed codes are pruned on a schedule.
+
 ## 5. Indexing strategy
 
 | Table | Index | Serves |
 |---|---|---|
 | users | Unique `email` | Sign-in |
+| email_codes | Unique `request_id`. Index (`user_id`, `purpose`, `created_at`) | Code lookup, issue limits |
 | user_locations | Unique `user_id`. Index (`cell_lat`, `cell_lon`) | Owner lookup. Listing active cells and users in a cell |
 | user_preferences | Unique `user_id` | Owner lookup |
 | weather_snapshots, air_quality_snapshots | The unique key above, plus index on `fetched_at` | Latest snapshot per cell (order by `observed_at` descending), idempotent inserts, pruning |
@@ -264,5 +281,5 @@ Other indexes are added only for a named slow query, confirmed with `EXPLAIN`.
 | Table | Note |
 |---|---|
 | `personal_access_tokens` | Created by the Sanctum install. Token column holds a hash. The `name` column holds the device name given at sign-in. The `expires_at` column is set from the configured expiration |
-| `password_reset_tokens` | Used by the password broker |
+| `password_reset_tokens` | Unused once OD-20 is implemented. Left in place |
 | `notifications` name clash | Laravel's own database notification channel would create a table with the same name. That channel is not used and its migration is not run |

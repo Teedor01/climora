@@ -35,12 +35,14 @@ Auth column: Public means no token. Token means a valid bearer token. Every Toke
 | POST | `/api/v1/auth/register` | Create an account | Public | Body: name, email, password, password_confirmation, accept_privacy, device_name | 201 `data`: token, expires_at, user (`email_verified` false). The token only unlocks the verification flow until the address is verified | 422 | 5 per IP |
 | POST | `/api/v1/auth/login` | Sign in and issue a token | Public | Body: email, password, device_name | 200 `data`: token, expires_at, user | 422 generic failure | 5 per email and IP |
 | POST | `/api/v1/auth/logout` | Revoke this installation's token and push registration | Token | none | 204 | none | 10 |
-| POST | `/api/v1/auth/email/resend` | Resend the verification email | Token | none | 202 | none | 3 per hour |
-| POST | `/api/v1/auth/forgot-password` | Send a password reset email | Public | Body: email | 202, same response whether or not the email exists | 422 | 5 per IP |
+| POST | `/api/v1/auth/email/resend` | Send a new verification code | Token | none | 202 | none | 3 per hour, 1 per 60 s, 10 per day |
+| POST | `/api/v1/auth/email/verify` | Verify the email with a code | Token | Body: code | 204, also when already verified | 422 `invalid_or_expired_code` | 10 per IP |
+| POST | `/api/v1/auth/forgot-password` | Send a password reset code | Public | Body: email | 202 with `data.request_id`, same whether or not the email exists | 422 | 5 per IP |
+| POST | `/api/v1/auth/reset-password` | Set a new password with a code | Public | Body: request_id, code, password, password_confirmation | 204. All tokens are revoked | 422 `invalid_or_expired_code` or `validation_failed` | 10 per IP |
 
-Password reset completion and email verification confirmation use the signed utility pages described in [Authentication](authentication.md#3-email-verification-and-password-reset).
+Verification and reset use codes typed into the app (OD-20). See [Authentication](authentication.md#3-email-verification-and-password-reset). Passwords need at least 8 characters.
 
-Current implementation note (1 January 2027): registration, sign-in, sign-out, email-verification resend, forgot-password request, app configuration and profile retrieval are present in the backend. The remaining endpoints in this specification are still planned unless their implementation is recorded in the current backend implementation log.
+Current implementation note (1 January 2027): registration, sign-in, sign-out, email-verification resend, forgot-password, password change, app configuration and profile retrieval are present in the backend, but verification and reset still use emailed links and the password minimum is still 10. `email/verify`, `reset-password` and `request_id` are not built. Other endpoints are planned unless the backend implementation log records them.
 
 ### Home, weather, briefing, alerts
 
@@ -215,6 +217,7 @@ An empty list means no alert is current, not that conditions are safe. When `fre
 | 404 | `not_found` | Missing resource, or one owned by another user |
 | 409 | `location_required` | The endpoint needs a saved location |
 | 422 | `validation_failed` | Input failed validation, with `details` per field |
+| 422 | `invalid_or_expired_code` | A verification or reset code is wrong, expired, used, replaced or unknown |
 | 426 | `app_update_required` | The app version is below the minimum supported version |
 | 429 | `rate_limited` | Throttled. A `Retry-After` header is sent |
 | 500 | `server_error` | Unexpected failure. Only the `request_id` is returned |
