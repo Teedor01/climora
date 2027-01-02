@@ -11,7 +11,8 @@ Security is layered: HTTPS and token authentication between the app and the API,
 | Input | Eloquent and the query builder use bound parameters. Explicit fillable fields on models. Form Requests on every write endpoint. No raw SQL with concatenated input |
 | Authorisation | Scoped queries through the signed-in user plus policies. Another user's id returns 404 |
 | Rate limiting | Named limiters from the [API specification](../03-technical-specs/api-specification.md#5-rate-limits) return 429 with `Retry-After` |
-| Utility pages | The few server-rendered pages (verification result and reset form) escape all output, set restrictive CSP, no-store, no-referrer, frame and content-type headers, and do not accept uploads |
+| Account codes | One-time codes stored as HMAC, expiring, 5 attempts, issue limits, atomic consumption. Never logged or placed in URLs. Account emails contain no links |
+| Utility pages | The privacy notice page is static and sets restrictive CSP, frame and content-type headers |
 | Error output | Errors reveal only a request id. `APP_DEBUG` is false in production |
 | Secrets | In server environment files outside the web root with restricted permissions, never committed. Staging and production use different keys. The Firebase service account is limited to sending messages. `APP_KEY` is backed up separately, since losing it invalidates encrypted values |
 | CI secrets | Held in the CI secret store. Secret scanning runs on every push |
@@ -65,7 +66,7 @@ Security is layered: HTTPS and token authentication between the app and the API,
 
 ### Attack surfaces
 
-Registration, sign-in and reset endpoints. Every `/api/v1` endpoint. The emailed links and utility pages. The push path. Provider responses. The CI pipeline and third-party packages for both the backend and the app. The server and its SSH access. The release signing key. Backups. Log files. The distribution channel for the APK.
+Registration, sign-in and reset endpoints. Every `/api/v1` endpoint. The emailed codes and the privacy page. The push path. Provider responses. The CI pipeline and third-party packages for both the backend and the app. The server and its SSH access. The release signing key. Backups. Log files. The distribution channel for the APK.
 
 ### Threats and mitigations
 
@@ -74,14 +75,14 @@ Registration, sign-in and reset endpoints. Every `/api/v1` endpoint. The emailed
 | T1 | Brute force or credential stuffing on sign-in | Throttling per email and IP, generic failure message, optional breached-password check |
 | T2 | Token theft from the phone or its backups | Keystore-encrypted token, backup disabled, short enough expiry, revocation on sign-out and password change |
 | T3 | Access to another user's records by changing an id | Scoped queries, policies, 404 for foreign ids, automated isolation tests on every endpoint |
-| T4 | Injection through any input | Parameter binding, validation, output escaping on utility pages |
+| T4 | Injection through any input | Parameter binding, validation, output escaping |
 | T5 | Wrong or malicious provider data | Validation and plausibility bounds, no provider text rendered as markup, alerts only from fresh snapshots |
 | T6 | Fake alerts or hijacked push messages | Only server code creates notifications, FCM is authenticated by the service account, the app maps only known routes and message types |
 | T7 | Theft of environment files or the service account | File permissions, secrets out of Git, secret scanning, least-privilege service account, documented rotation |
 | T8 | Malicious or vulnerable dependency (backend or app) | Lock files, audits in CI, reviewed updates |
 | T9 | Denial of service on expensive endpoints | Throttles, heavy work in the queue, provider calls impossible to trigger from a request |
 | T10 | Exposure of location data | Coarse storage, no location history, no coordinates in logs or push payloads, deletion on request |
-| T11 | Account takeover through password reset | One-time expiring token, throttling, identical responses for known and unknown emails, all tokens revoked after reset |
+| T11 | Account takeover through password reset | One-time expiring code bound to a `request_id`, attempt and issue limits, identical responses for known and unknown emails, all tokens revoked after reset, notice email. A user can still be tricked into reading out a code |
 | T12 | Alerts shown to the next user of a shared phone | Sign-out removes the token, the push registration and cached data. Notifications carry no place name |
 | T13 | Backup leakage | Encrypted backups off the server with limited access |
 | T14 | Repackaged or tampered APK | Single signing key, published checksum, no secret in the app, the backend treats every client as untrusted. App attestation is FUTURE |

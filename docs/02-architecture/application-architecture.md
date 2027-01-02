@@ -44,7 +44,7 @@ Dependencies point downwards. A dependency injection framework is not selected. 
 
 | Screen | Module | Data source | States handled |
 |---|---|---|---|
-| Sign-in, register, verify email, reset password | Identity | `/auth/*`, `GET /me` | Validation errors, unverified account, throttled, offline |
+| Sign-in, register, verify email (code entry), reset password (code entry) | Identity | `/auth/*`, `GET /me` | Validation errors, unverified account, throttled, offline |
 | Home | Home Dashboard | `GET /dashboard` | Loading, no location, no data yet, stale, expired, error, offline |
 | Briefing | Daily Briefing | `GET /briefings/{date}` | No briefing for the date, generation failed, partial, error, offline |
 | Alerts | Smart Alerts | `GET /alerts`, `GET /alert-rules`, `PATCH /alert-rules/{id}` | Empty history, failed-push marker, push not enabled |
@@ -148,4 +148,4 @@ app/
 
 ## Open items
 
-OD-18 (minimum SDK and device coverage), OD-19 (distribution and update mechanism), OD-20 (email verification and reset mechanism), OD-24 (cached data after token expiry). See [implementation decisions](architecture-decisions.md#implementation-decisions).
+OD-18 (minimum SDK and device coverage), OD-19 (distribution and update mechanism), OD-24 (cached data after token expiry). See [implementation decisions](architecture-decisions.md#implementation-decisions).

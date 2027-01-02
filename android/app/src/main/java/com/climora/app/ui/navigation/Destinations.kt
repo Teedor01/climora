@@ -18,3 +18,7 @@ enum class TopLevelDestination(
 }
 
 const val AUTH_ROUTE = "auth"
+const val SPLASH_ROUTE = "splash"
+const val WELCOME_ROUTE = "welcome"
+const val REGISTER_ROUTE = "register"
+const val VERIFY_ROUTE = "verify_pending"
