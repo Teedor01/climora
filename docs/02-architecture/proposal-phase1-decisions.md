@@ -40,4 +40,4 @@ Android developer verification starts its global rollout in January 2027 ([Andro
 | Backend Developer (OD-04, 06) | | | |
 | Android Developer (OD-06, 18) | | | |
 | Data Analyst (OD-04) | | | |
-| Business Analyst (OD-18) | | | |
+| Business Analyst (OD-18) | knightking999 | Approved, subject to the phone survey | 2 January 2027 |
