@@ -26,8 +26,8 @@ Review requested on 2 January 2027. Until both roles approve, 3.0 remains the ap
 
 | Version | System Architect (name, decision, date) | Project Lead (name, decision, date) |
 |---|---|---|
-| 3.1 | | |
-| 3.2 | | |
+| 3.1 | | Teedor01, approved, 2 January 2027 |
+| 3.2 | | Teedor01, approved, 2 January 2027 |
 
 ## Change control
 

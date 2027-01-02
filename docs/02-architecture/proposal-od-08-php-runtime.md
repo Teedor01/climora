@@ -2,7 +2,7 @@
 
 | Field | Content |
 |---|---|
-| Status | **Proposed. Awaiting System Architect and Project Lead approval** |
+| Status | **Proposed. Project Lead approved on 2 January 2027. Awaiting System Architect approval** |
 | Affects | OD-08, [Deployment](../04-operations/deployment.md) |
 | Date | 30 December 2026 |
 
@@ -40,4 +40,4 @@ Staging already installs PHP 8.4 as described in option 1. Approval would confir
 | Role | Name | Decision | Date |
 |---|---|---|---|
 | System Architect | | | |
-| Project Lead | | | |
+| Project Lead | Teedor01 | Approved | 2 January 2027 |
