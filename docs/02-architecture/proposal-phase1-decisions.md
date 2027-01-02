@@ -35,7 +35,7 @@ Android developer verification starts its global rollout in January 2027 ([Andro
 | Role | Name | Decision | Date |
 |---|---|---|---|
 | Project Lead (OD-13, 14, 19, 21) | | | |
-| System Architect (OD-03, 07, 15) | | | |
+| System Architect (OD-03, 07, 15) | gabrielgamble484-star| Email, Monitoring, Compatibility Approved| 2 January 2027|
 | DevOps Engineer (OD-19, 21) | | | |
 | Backend Developer (OD-04, 06) | | | |
 | Android Developer (OD-06, 18) | | | |
